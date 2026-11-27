@@ -1,0 +1,216 @@
+[
+  {
+    "slug": "cipher",
+    "kind": "games",
+    "name": "Cipher",
+    "category": "Android puzzle game",
+    "summary": "A daily cryptography puzzle game for Android. Decode a new message, build a streak, and learn how each cipher works. Available worldwide on Google Play.",
+    "featured": true,
+    "showcaseOrder": 2,
+    "cover": "cipher/hacker/main-screen.webp",
+    "socialImage": "cipher/cipher-app-icon.webp",
+    "coverAlt": "Cipher home screen showing the daily puzzle and current streak",
+    "width": 1280,
+    "height": 2700,
+    "action": { "label": "Get it on Google Play", "url": "https://play.google.com/store/apps/details?id=ca.metergames.cipher" },
+    "stack": ["Kotlin", "Jetpack Compose", "Room"],
+    "contribution": "Puzzle engine, Android app, and release",
+    "context": "Independent project",
+    "slides": [
+      { "title": "The daily puzzle", "text": "I built Cipher for people who like a daily word puzzle and want to try codebreaking.", "themeImage": "main-screen", "alt": "Cipher home screen showing today’s challenge and the current streak", "width": 1280, "height": 2700 },
+      { "title": "Work through the clue", "text": "Each day gives you a new message to decode. Use a hint or the working notes if you get stuck.", "themeImage": "challenge", "alt": "A Cipher puzzle with hints and the working notes panel", "width": 1280, "height": 2700 },
+      { "title": "See how it works", "text": "After solving, see the answer, your results, and how the cipher worked. Practice other techniques in lessons and puzzle packs.", "themeImage": "completed-challenge", "alt": "A solved Cipher challenge with the answer and explanation", "width": 1280, "height": 2700 },
+      { "title": "Themed puzzle packs", "text": "Pick a themed collection and solve a series of related puzzles.", "themeImage": "puzzle-pack", "alt": "Themed Cipher puzzle packs", "width": 1280, "height": 2700 },
+      { "title": "Cipher lessons", "text": "Explore examples, guides, and tools for practicing each technique.", "themeImage": "learn", "alt": "Cipher’s lesson and practice screen", "width": 1280, "height": 2700 },
+      { "title": "Puzzle archive", "text": "Find past puzzles by category and play them again.", "themeImage": "archive", "alt": "The archive of past Cipher challenges", "width": 1280, "height": 2700 },
+      { "title": "Progress and statistics", "text": "Check streaks, solve times, and advanced stats.", "themeImage": "stats", "alt": "Cipher’s statistics and streak history", "width": 1280, "height": 2700 }
+    ],
+    "notes": [
+      {
+        "title": "Daily puzzles and packs",
+        "items": [
+          { "label": "Daily challenge", "text": "A fresh cipher each day, with five attempts, three hints, and an interactive tutorial. After solving, see the answer and how the cipher works." },
+          { "label": "Puzzle packs", "text": "Play beginner sets or try themed collections about spy stories, history, and space, as well as chains for expert solvers." },
+          { "label": "Archive", "text": "Replay past puzzles by category. The last seven days are free, and Pro opens the full history." },
+          { "label": "Streaks", "text": "Build a daily solving streak and use streak freezes to protect it." }
+        ]
+      },
+      {
+        "title": "Learn, track, and personalize",
+        "items": [
+          { "label": "Lessons", "text": "Work through examples for each cipher and use the interactive practice tool." },
+          { "label": "Progress", "text": "Track solve rate, current streak, best times, and average attempts. Pro adds detailed breakdowns and a full-year heatmap." },
+          { "label": "Themes", "text": "Choose Hacker, Dark, or Light, or follow your system setting." },
+          { "label": "Offline play", "text": "You can play without an internet connection or an account." }
+        ]
+      },
+      {
+        "title": "Cipher types",
+        "text": "Puzzles use Caesar and ROT letter shifts, Binary, Decimal, and Hex ASCII decoding, Vigenère and Autokey keyword ciphers, Morse, Atbash, Affine, rail fence, XOR, and more."
+      },
+      {
+        "title": "Pro, purchases, and achievements",
+        "text": "Pro adds the full archive, unlimited hints, advanced stats, ad-free play, and a toolbox that encodes and decodes any supported cipher. Pro is available monthly, yearly, or as a lifetime purchase. Hint packs and ad removal are also available separately. Google Play Games achievements cover first solves, streaks, flawless runs, and other milestones."
+      },
+      {
+        "title": "Engineering highlights",
+        "text": "I built Cipher with Kotlin, Jetpack Compose, and Room, and integrated Google Play Billing, Play Games, AdMob, consent management, and in-app review.",
+        "items": [
+          { "text": "More than 3,100 test vectors for the cipher engine." },
+          { "text": "Automated puzzle validation, answer-leak checks, database migration guards, and daily challenge uniqueness checks through 2027." }
+        ]
+      }
+    ],
+    "galleryTitle": "The Cipher experience",
+    "changelog": "cipher-changelog.njk"
+  },
+  {
+    "slug": "parker",
+    "kind": "games",
+    "showcaseOrder": 1,
+    "name": "Parker",
+    "category": "Unity game & editor tools",
+    "summary": "A PC parking sim with distinct vehicle handling and a custom Unity tool that generates level layouts.",
+    "cover": "parker-banner.webp",
+    "coverAlt": "A blue car approaching parking spots in Parker",
+    "width": 1909,
+    "height": 847,
+    "action": { "label": "Download for Windows", "url": "https://meter-g-a-m-e-s.itch.io/parker" },
+    "stack": ["C#", "Unity", "Unity Editor"],
+    "contribution": "Vehicle systems, level design, and tooling",
+    "context": "Independent PC game",
+    "slides": [
+      { "title": "Make the perfect park", "text": "Parker turns a parking space into a driving challenge. Make a tight turn, check your mirrors, and get into the space without a collision.", "image": "parker-banner.webp", "alt": "A blue car entering a marked parking area in Parker", "width": 1909, "height": 847 },
+      { "title": "Different cars, different handling", "text": "I tuned the handling across dozens of cars and added alternate camera views for tight spots.", "image": "parker-banner-2.webp", "alt": "A red car taking a tight turn in a Parker level", "width": 1919, "height": 839 },
+      { "title": "Build levels in Unity", "text": "I built a Unity editor tool to set up parked cars, open spaces, and start positions. It cut level design time by about 90 percent.", "image": "parker-tooling-screenshot.webp", "alt": "The Parker level generator running in the Unity Editor", "width": 1619, "height": 881 }
+    ],
+    "notes": [
+      {
+        "title": "Core gameplay",
+        "items": [
+          { "label": "Progression", "text": "Earn money, buy cars, and unlock the test drive area." },
+          { "label": "Timed runs", "text": "Start with three hearts. Collisions reduce your reward." },
+          { "label": "Camera modes", "text": "Switch between an orthographic main view, first-person view, and four side cameras." },
+          { "label": "Parking assists", "text": "Follow navigation arrows and use the Mini Camera window to check blind spots." }
+        ]
+      },
+      {
+        "title": "Vehicle physics",
+        "items": [
+          { "label": "45 drivable cars", "text": "Each car handles differently." },
+          { "label": "Vehicle controls", "text": "Headlights, brake lights, reverse lights, and horns. The police car also has toggleable sirens." },
+          { "label": "Drifting", "text": "Skid marks and audio help you judge what the car is doing." }
+        ]
+      },
+      {
+        "id": "behind-the-scenes",
+        "title": "Behind the scenes",
+        "text": "To build more than 200 levels, I wrote a Unity Editor tool that places parked vehicles, reserves empty spots, and configures start and finish points, including spaces that require reversing. It cut my level design time by about 90%. Opt-in gameplay analytics help balance difficulty.",
+        "link": {
+          "label": "Read the tooling write-up",
+          "url": "https://www.linkedin.com/posts/ryan-morov_%F0%9D%97%95%F0%9D%98%82%F0%9D%97%B6%F0%9D%97%B9%F0%9D%97%B1%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%97%B0%F0%9D%98%82%F0%9D%98%80%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%BA-%F0%9D%97%BD%F0%9D%97%B6%F0%9D%97%BD%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B2%F0%9D%98%80-activity-7413429429395165184-LWlc"
+        }
+      }
+    ],
+    "changelog": "parker-changelog.njk"
+  },
+  {
+    "slug": "pitwall",
+    "kind": "apps",
+    "showcaseOrder": 3,
+    "name": "Pit Wall",
+    "category": "React web app",
+    "summary": "A React dashboard I built to explore Formula 1 race results, driver standings, and past seasons.",
+    "availability": { "title": "Live data unavailable", "description": "Pit Wall previously loaded live Formula 1 data from f1api.dev. The API’s deployment is paused, and there’s no confirmed date for its return." },
+    "cover": "pitwall-dashboard.webp",
+    "coverAlt": "Pit Wall dashboard with Formula 1 standings and a race countdown",
+    "width": 1248,
+    "height": 638,
+    "repository": "https://github.com/metergames/f1-pit-wall",
+    "action": { "label": "Open demo", "url": "https://metergames.github.io/f1-pit-wall/" },
+    "stack": ["TypeScript", "React", "Vite", "REST APIs", "f1api.dev"],
+    "contribution": "Dashboard, data fetching, and responsive layout",
+    "context": "Independent Formula 1 project",
+    "notes": [
+      { "title": "One place for race data", "text": "I built Pit Wall to follow a season without jumping between pages for the schedule, standings, and individual drivers. I designed the responsive React dashboard to support browsing past seasons and race results as well." },
+      { "title": "Data fetching and routing", "text": "Pit Wall fetches data asynchronously from multiple f1api.dev community API endpoints. I modeled seasons, drivers, and races in TypeScript and kept API requests out of the presentation components. Parsing and state management help limit calls and avoid throttling. Loading, empty, and error states handle incomplete responses." }
+    ],
+    "galleryTitle": "Interface deep dive",
+    "gallery": [
+      { "image": "pitwall-schedule.webp", "caption": "Season schedule and results", "width": 1198, "height": 810 },
+      { "image": "pitwall-driver.webp", "caption": "Driver profile and statistics", "width": 1286, "height": 976 },
+      { "image": "pitwall-standings.webp", "caption": "Previous race results and championship standings", "width": 805, "height": 542 }
+    ]
+  },
+  {
+    "slug": "studysnap",
+    "kind": "apps",
+    "name": "StudySnap",
+    "category": "C# desktop app",
+    "summary": "A Windows app for turning notes into editable flashcards and tracking how well you recall them.",
+    "cover": "studysnap-dashboard.webp",
+    "coverAlt": "StudySnap dashboard showing flashcard decks and progress",
+    "width": 986,
+    "height": 793,
+    "repository": "https://github.com/metergames/study-snap",
+    "action": { "label": "Download for Windows", "url": "https://github.com/metergames/study-snap/releases/download/v1.0.0/StudySnap-v1.0.0-Windows.zip" },
+    "launch": "StudySnap.exe",
+    "stack": ["C#", "WPF (Windows Presentation Foundation)", "OpenAI API", "JSON serialization"],
+    "contribution": "Deck editing, study sessions, and local storage",
+    "context": "School project continued independently",
+    "notes": [
+      { "title": "From notes to active recall", "text": "StudySnap helps students review with flashcards. They can make, edit, search, and filter decks or use the OpenAI API to generate a draft deck from an attached PDF or Word document." },
+      { "title": "Decks and study sessions", "text": "The deck editor makes it easy to review and fix generated cards before studying. Study mode tracks accuracy and session history. I used an object-oriented design, with decks and progress stored locally in JSON." },
+      {
+        "title": "Project status",
+        "text": "StudySnap began as a school assignment and continues as an independent project.",
+        "items": [
+          { "label": "Current focus", "text": "Refining the interface and improving performance." },
+          { "label": "Planned", "text": "Cloud sync, backups, and advanced analytics." }
+        ]
+      }
+    ],
+    "galleryTitle": "Application overview",
+    "galleryIntro": "Follow the flow from creating and editing a deck to reviewing cards in a study session.",
+    "gallery": [
+      { "image": "studysnap-editor.webp", "caption": "Deck editor and flashcard preview", "width": 986, "height": 786 },
+      { "image": "studysnap-session.webp", "caption": "Flashcard review session", "width": 900, "height": 700 },
+      { "image": "studysnap-ai.webp", "caption": "Draft deck generation from uploaded notes", "width": 550, "height": 624 }
+    ]
+  },
+  {
+    "slug": "slicestack",
+    "kind": "games",
+    "name": "Slice Stack",
+    "category": "Unity mobile game",
+    "summary": "An Android stacking game built around timing, real-time mesh slicing, and haptic feedback.",
+    "cover": "slice-stack-1.webp",
+    "coverAlt": "A tower of layered blocks in Slice Stack",
+    "width": 1080,
+    "height": 2340,
+    "repository": "https://github.com/metergames/slice-stack-code",
+    "status": "No Google Play release is scheduled.",
+    "stack": ["C#", "Unity", "Android"],
+    "contribution": "Mesh slicing, game feel, and progression",
+    "context": "Independent mobile game",
+    "notes": [
+      {
+        "title": "How it plays",
+        "text": "Time each drop to keep your tower wide enough for the next block. Overhangs slice away at runtime. There are no ads, and the game uses calm music, sound effects, haptics, and quick transitions to make new attempts easy."
+      },
+      {
+        "title": "Progression",
+        "items": [
+          { "label": "Shop", "text": "Unlock skins, backgrounds, and music tracks." },
+          { "label": "Missions and daily rewards", "text": "Work toward structured goals and earn bonuses for coming back." },
+          { "label": "Power-ups", "text": "Slow time, use perfect-placement magnets, double coins, or add an extra life." }
+        ]
+      }
+    ],
+    "gallery": [
+      { "image": "slice-stack-1.webp", "caption": "A tower during a run", "width": 1080, "height": 2340 },
+      { "image": "slice-stack-2.webp", "caption": "Alternate game screen", "width": 1080, "height": 2340 },
+      { "image": "slice-stack-3.webp", "caption": "Slice Stack progression screen", "width": 1080, "height": 2340 }
+    ]
+  }
+]

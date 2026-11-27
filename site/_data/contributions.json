@@ -1,0 +1,22 @@
+[
+  {
+    "repository": "nextcloud/passman-android",
+    "description": "Android app for Passman.",
+    "descriptionFr": "Application Android pour Passman.",
+    "languages": ["C++", "Java", "Shell", "CMake"],
+    "pulls": [
+      { "number": 199, "title": "Add per-class highlighting for revealed passwords", "date": "2026-10-27" },
+      { "number": 192, "title": "Add password digit highlighting and settings toggle", "date": "2026-06-19", "landed": true }
+    ]
+  },
+  {
+    "repository": "petertzy/markdown-reader",
+    "description": "Cross-platform Markdown editor with tabs, live preview, document import and export, and AI-assisted tools.",
+    "descriptionFr": "Éditeur Markdown multiplateforme avec onglets, aperçu en direct, importation et exportation de documents et outils assistés par l’IA.",
+    "languages": ["Python", "TypeScript", "JavaScript", "Shell"],
+    "pulls": [
+      { "number": 131, "title": "Add keyboard shortcuts and shortcut menu bar", "date": "2026-03-19" }
+    ],
+    "other": 157
+  }
+]

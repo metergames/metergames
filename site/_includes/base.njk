@@ -1,0 +1,90 @@
+{% set ui = ui or entry.ui or locales[0] -%}
+<!doctype html>
+<html lang="{{ ui.lang }}"{% if ui.assets %} data-asset-root="{{ ui.assets }}"{% endif %}>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ title }}{% if not home %} · Ryan Morov{% endif %}</title>
+    <meta name="description" content="{{ description }}">
+    <meta name="author" content="Ryan Morov">
+    {% set publishedBase = "https://metergames.github.io/metergames" %}
+    {% set canonical = publishedBase + (page.url | localeRoute(ui.prefix)) %}
+    <link rel="canonical" href="{{ canonical }}">
+    {% for language in locales %}
+    <link rel="alternate" hreflang="{{ language.lang }}" href="{{ publishedBase }}{{ page.url | localeRoute(language.prefix) }}">
+    {% endfor %}
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="{{ title }}">
+    <meta property="og:description" content="{{ description }}">
+    <meta property="og:url" content="{{ canonical }}">
+    <meta property="og:image" content="https://metergames.github.io/metergames/images/{{ socialImage or 'profile-banner.webp' }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#101116">
+    <style>html{background:#101116}html[data-theme=light]{background:#f3f4f7}</style>
+    <script>
+        try {
+            const theme = localStorage.getItem("theme");
+            if (theme === "light") {
+                document.documentElement.dataset.theme = theme;
+                document.querySelector('meta[name="theme-color"]').content = "#f3f4f7";
+            }
+        } catch {}
+    </script>
+    <link rel="icon" href="{{ ui.assets }}images/favicon-light.ico" sizes="any">
+    <link rel="icon" href="{{ ui.assets }}images/favicon-dark.ico" sizes="any" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="{{ ui.assets }}images/logo.webp" as="image" fetchpriority="high">
+    <link rel="preload" href="{{ ui.assets }}fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ ui.assets }}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ ui.assets }}style.css">
+    {% if entry.project.slides or workIndex %}
+    <noscript>
+        <style>
+            {% if entry.project.slides %}
+            .walkthrough-controls, .gallery-themes { display: none; }
+            .walkthrough-slides { display: grid; gap: .75rem; overflow: visible; }
+            {% endif %}
+            {% if workIndex %}.project-filters { display: none; }{% endif %}
+        </style>
+    </noscript>
+    {% endif %}
+    <script src="{{ ui.assets }}script.js" defer></script>
+    {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}" defer></script>{% endif %}
+</head>
+<body>
+    <a class="skip-link" href="#main">{{ ui.skip }}</a>
+    <header class="site-header">
+        <div class="shell header-inner">
+            <a class="brand" href="./" aria-label="{{ ui.brandLabel }}">
+                <img src="{{ ui.assets }}images/logo.webp" alt="" width="400" height="150" fetchpriority="high">
+            </a>
+            <nav class="main-nav" aria-label="{{ ui.navLabel }}">
+                <a href="./"{% if home %} aria-current="page"{% endif %}>{{ ui.home }}</a>
+                <a href="projects"{% if workIndex %} aria-current="page"{% elif entry.project %} aria-current="location"{% endif %}>{{ ui.work }}</a>
+                <a href="about"{% if aboutPage %} aria-current="page"{% endif %}>{{ ui.about }}</a>
+            </nav>
+            <div class="header-tools">
+                <a class="nav-resume" href="{{ ui.assets }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+                {% set relativePage = (page.url | localeRoute).slice(1) %}
+                <a class="language-switch" href="{{ ('../' if ui.fr else 'fr/') + relativePage }}" hreflang="{{ 'en' if ui.fr else 'fr-CA' }}" lang="{{ 'en' if ui.fr else 'fr-CA' }}" aria-label="{{ ui.switchLabel }}">{{ 'EN' if ui.fr else 'FR' }}</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main" class="shell{% if not home %} page-entrance{% endif %}" tabindex="-1">
+        {{ content | safe }}
+    </main>
+
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <div class="footer-name"><strong>Ryan Morov</strong><span>Meter Games</span></div>
+            <nav aria-label="{{ ui.footerLabel }}">
+                <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="privacy">{{ ui.privacy }}</a>
+                <a href="terms">{{ ui.terms }}</a>
+                <button class="theme-toggle" type="button" aria-pressed="false" hidden>{{ ui.theme }}</button>
+            </nav>
+        </div>
+    </footer>
+</body>
+</html>

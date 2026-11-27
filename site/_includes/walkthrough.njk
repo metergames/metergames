@@ -1,0 +1,43 @@
+<section class="project-walkthrough" id="pitch" aria-labelledby="pitch-title" data-walkthrough>
+    <div class="section-heading">
+        <h2 id="pitch-title">{{ project.galleryTitle or ui.walkthrough }}</h2>
+        {% if project.featured %}
+        <div class="gallery-themes" role="group" aria-label="{{ ui.galleryThemes }}">
+            <button type="button" data-gallery-theme="hacker" aria-pressed="true">Hacker</button>
+            <button type="button" data-gallery-theme="dark" aria-pressed="false">{{ ui.dark }}</button>
+            <button type="button" data-gallery-theme="light" aria-pressed="false">{{ ui.light }}</button>
+        </div>
+        {% endif %}
+    </div>
+
+    <div class="walkthrough-controls">
+        <div class="slide-steps" role="group" aria-label="{{ ui.slides }}">
+            {% for slide in project.slides %}
+            <button type="button" data-slide-step aria-label="{{ slide.title }}" aria-controls="slide-{{ loop.index }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">
+                <span class="slide-progress" aria-hidden="true">
+                    <span class="slide-progress-body"></span>
+                    <span class="slide-progress-cap slide-progress-start"></span>
+                    <span class="slide-progress-cap slide-progress-end"></span>
+                </span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="walkthrough-slides" id="walkthrough-slides">
+        {% for slide in project.slides %}
+        {% set image = ("cipher/hacker/" + slide.themeImage + ".webp") if slide.themeImage else slide.image %}
+        <section class="walkthrough-slide" id="slide-{{ loop.index }}" aria-labelledby="slide-title-{{ loop.index }}">
+            <div class="walkthrough-copy">
+                <h3 id="slide-title-{{ loop.index }}">{{ slide.title }}</h3>
+                <p>{{ slide.text }}</p>
+            </div>
+            <a class="walkthrough-visual gallery-link" href="{{ ui.assets }}images/{{ image }}"{% if slide.themeImage %} data-cipher-image="{{ slide.themeImage }}"{% endif %} aria-label="{{ ui.enlarge }} · {{ slide.title }}">
+                {% if slide.themeImage %}<span class="walkthrough-phone">{% endif %}
+                <img src="{{ ui.assets }}images/{{ image }}" alt="{{ slide.alt }}" width="{{ slide.width }}" height="{{ slide.height }}" draggable="false"{% if loop.first %} fetchpriority="high"{% else %} loading="lazy"{% endif %} decoding="async">
+                {% if slide.themeImage %}</span>{% endif %}
+            </a>
+        </section>
+        {% endfor %}
+    </div>
+</section>

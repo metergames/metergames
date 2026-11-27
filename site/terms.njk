@@ -1,0 +1,114 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: ui
+eleventyComputed:
+  title: "{{ ui.terms }}"
+  description: "{{ 'Conditions d’utilisation des applications Meter Games.' if ui.fr else 'Terms of Use for Meter Games apps.' }}"
+permalink: "/{{ ui.prefix }}terms.html"
+---
+{% if ui.fr %}<p class="legal-language">Texte officiel en anglais.</p><div lang="en">{% endif %}
+<header class="page-heading legal-heading"><h1>Terms of Use</h1><p><em>Last Updated: June 2, 2026</em></p>
+                <p>
+                    <em
+                        >Effective for: Parker, Slice Stack, StudySnap, Pit Wall, Cipher, and any future Meter Games
+                        applications</em
+                    >
+                </p></header>
+<div class="legal-copy">
+<div class="terms-content">
+    <p>
+        These Terms of Use ("Terms") govern your use of all applications published by Meter Games, operated by Ryan
+        Morov ("Meter Games", "we", "us"). By downloading or using any of our apps, you agree to these Terms.
+    </p>
+
+    <h2>1. License</h2>
+    <p>
+        Meter Games grants you a personal, non-exclusive, non-transferable, revocable license to use our applications
+        for personal, non-commercial purposes, subject to these Terms.
+    </p>
+
+    <h2>2. Prohibited Use</h2>
+    <p>You may not:</p>
+    <ul>
+        <li>Reverse engineer, decompile, or disassemble any application</li>
+        <li>Use the application for any unlawful purpose</li>
+        <li>Attempt to gain unauthorized access to any part of the application or its infrastructure</li>
+        <li>Exploit, cheat, or manipulate any game mechanic in a way not intended by the app</li>
+    </ul>
+
+    <h2>3. In-App Purchases and Subscriptions (Cipher)</h2>
+    <ul>
+        <li>
+            <strong>Subscriptions</strong> (Pro Monthly, Pro Yearly) automatically renew unless cancelled at least 24
+            hours before the end of the current billing period. Pricing is displayed in the Google Play Store in your
+            local currency at the time of purchase.
+        </li>
+        <li><strong>Lifetime Pro</strong> is a one-time purchase tied to your Google Play account.</li>
+        <li>
+            <strong>Ad-Free</strong> is a one-time purchase tied to your Google Play account. It removes all
+            advertisements from Cipher without granting Pro subscription features.
+        </li>
+        <li>
+            <strong>Hint Packs</strong> (3, 9, or 15 hints) and <strong>Streak Restore</strong> are consumable
+            purchases. They are applied to your account immediately upon purchase and are spent on use. Consumed items
+            cannot be restored. These purchases are subject to Google Play's standard refund policy; however, items
+            that have already been consumed may not be eligible for refund.
+        </li>
+        <li>
+            All purchases are processed by Google Play. We do not store payment information. Refund requests are
+            subject to
+            <a href="https://support.google.com/googleplay/answer/2479637" target="_blank" rel="noreferrer"
+                >Google Play's refund policy</a
+            >.
+        </li>
+        <li>
+            To manage or cancel a subscription: open Google Play → Profile → Payments & subscriptions → Subscriptions.
+            You can also use the <strong>Manage / Cancel Subscription</strong> button in Cipher's Settings screen.
+        </li>
+        <li>
+            Cancelling a subscription stops future charges; access remains until the end of the current paid period.
+        </li>
+        <li>
+            Cipher's achievement system is powered by Google Play Games. Use of achievements requires a Google Play
+            Games account and is subject to Google Play's Terms of Service. Achievement data (including unlock history
+            and progress) is managed by Google's platform.
+        </li>
+    </ul>
+
+    <h2>4. Disclaimer of Warranties</h2>
+    <p>
+        Our applications are provided "as is" and "as available" without warranties of any kind, express or implied,
+        including but not limited to fitness for a particular purpose, merchantability, or non-infringement. We do not
+        warrant that the apps will be error-free or uninterrupted.
+    </p>
+
+    <h2>5. Limitation of Liability</h2>
+    <p>
+        To the maximum extent permitted by applicable law, Meter Games shall not be liable for any indirect,
+        incidental, special, consequential, or punitive damages arising from your use of or inability to use our
+        applications, even if advised of the possibility of such damages. Our total liability for any claim shall not
+        exceed the amount you paid to us in the twelve months preceding the claim.
+    </p>
+
+    <h2>6. Changes to the Apps and Terms</h2>
+    <p>
+        We reserve the right to modify, suspend, or discontinue any application or feature at any time. We may update
+        these Terms from time to time; continued use of our apps after changes constitutes acceptance of the new
+        Terms.
+    </p>
+
+    <h2>7. Governing Law</h2>
+    <p>
+        These Terms are governed by the laws of the Province of Quebec and the applicable federal laws of Canada,
+        without regard to conflict of law principles. Any disputes shall be resolved in the courts of Quebec, Canada.
+    </p>
+
+    <h2>8. Contact</h2>
+    <p>Email: <a href="mailto:metergames.help@gmail.com">metergames.help@gmail.com</a></p>
+    <p>Location: Quebec, Canada</p>
+</div>
+</div>
+{% if ui.fr %}</div>{% endif %}

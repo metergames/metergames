@@ -1,0 +1,154 @@
+{
+  "cipher": {
+    "category": "Jeu de cryptographie pour Android",
+    "summary": "Un jeu de cryptographie quotidien sur Android. Déchiffrez un nouveau message, maintenez votre série et découvrez comment chaque méthode fonctionne. Offert partout dans le monde sur Google Play.",
+    "coverAlt": "Écran d’accueil de Cipher avec le défi du jour et la série en cours",
+    "actionLabel": "Sur Google Play",
+    "contribution": "Moteur de cryptographie, application Android et lancement",
+    "context": "Projet indépendant",
+    "slides": [
+      { "title": "Le défi du jour", "text": "J’ai créé Cipher pour les personnes qui aiment les jeux de lettres quotidiens et veulent s’essayer au déchiffrement.", "alt": "Écran d’accueil de Cipher avec le défi du jour et la série en cours" },
+      { "title": "Décoder le message", "text": "Un nouveau message à décoder vous attend chaque jour. En cas de blocage, utilisez un indice ou le bloc-notes intégré.", "alt": "Un défi de Cipher avec des indices et le bloc-notes intégré" },
+      { "title": "Comprendre la solution", "text": "Après avoir résolu le défi, découvrez la réponse, vos résultats et le fonctionnement du chiffrement. Les leçons et les séries d’énigmes permettent d’essayer d’autres méthodes.", "alt": "Un défi résolu dans Cipher avec la réponse et l’explication" },
+      { "title": "Séries d’énigmes thématiques", "text": "Choisissez un thème et résolvez une série d’énigmes liées entre elles.", "alt": "Séries d’énigmes thématiques dans Cipher" },
+      { "title": "Leçons de cryptographie", "text": "Explorez les exemples, les guides et les outils de pratique pour chaque méthode.", "alt": "Écran des leçons et des exercices de Cipher" },
+      { "title": "Archives des énigmes", "text": "Retrouvez les défis par catégorie et rejouez-y.", "alt": "Archives des anciens défis de Cipher" },
+      { "title": "Progression et statistiques", "text": "Consultez vos séries, vos temps de résolution et vos statistiques avancées.", "alt": "Statistiques et historique des séries dans Cipher" }
+    ],
+    "notes": [
+      {
+        "title": "Défis du jour et séries d’énigmes",
+        "items": [
+          { "label": "Défi du jour", "text": "Un nouveau message chiffré chaque jour, avec cinq essais, trois indices et un tutoriel interactif. Une fois le défi résolu, découvrez comment le message a été encodé." },
+          { "label": "Séries d’énigmes", "text": "Commencez par les séries pour débutants ou essayez les thèmes d’espionnage, d’histoire et d’espace, ainsi que les défis en chaîne pour les joueurs experts." },
+          { "label": "Archives", "text": "Retrouvez les anciennes énigmes par catégorie. Les sept derniers jours sont gratuits et Pro donne accès à toutes les archives." },
+          { "label": "Séries de réussites", "text": "Enchaînez les réussites quotidiennes et utilisez des protections de série pour conserver votre progression." }
+        ]
+      },
+      {
+        "title": "Apprendre, suivre et personnaliser",
+        "items": [
+          { "label": "Leçons", "text": "Suivez des exemples pour chaque méthode de chiffrement, puis essayez l’outil de pratique interactif." },
+          { "label": "Progression", "text": "Suivez votre taux de réussite, votre série, vos meilleurs temps et votre nombre moyen d’essais. Pro ajoute des statistiques détaillées et une carte d’activité annuelle." },
+          { "label": "Thèmes", "text": "Choisissez Hacker, Sombre ou Clair, ou suivez le réglage de votre appareil." },
+          { "label": "Jeu hors ligne", "text": "Vous pouvez jouer sans connexion Internet ni compte." }
+        ]
+      },
+      { "title": "Méthodes de chiffrement", "text": "Les énigmes couvrent les décalages César et ROT, le décodage ASCII binaire, décimal et hexadécimal, les chiffrements à mot-clé Vigenère et Autokey, ainsi que le Morse, Atbash, le chiffrement affine, le chiffrement en zigzag et XOR, entre autres." },
+      { "title": "Pro, achats et succès", "text": "Pro donne accès à toutes les archives, à des indices illimités, à des statistiques avancées, au jeu sans publicité et à un outil pour encoder ou décoder avec chaque méthode prise en charge. L’offre est disponible au mois, à l’année ou à vie. Les lots d’indices et la suppression des publicités sont aussi offerts séparément. Google Play Jeux propose des succès pour les premières résolutions, les séries, les parties sans erreur et d’autres étapes." },
+      {
+        "title": "Développement et tests",
+        "text": "J’ai créé Cipher avec Kotlin, Jetpack Compose et Room. J’y ai intégré la facturation Google Play, Play Jeux, AdMob, la gestion du consentement et la demande d’avis dans l’application.",
+        "items": [
+          { "text": "Plus de 3 100 cas de test pour le moteur de cryptographie." },
+          { "text": "Validation automatisée des énigmes, vérification des indices qui pourraient révéler les réponses, contrôles de migration de la base de données et vérification de l’unicité des défis quotidiens jusqu’en 2027." }
+        ]
+      }
+    ],
+    "galleryTitle": "Cipher en images"
+  },
+  "parker": {
+    "category": "Jeu et outils Unity",
+    "summary": "Un jeu de stationnement sur PC avec une conduite propre à chaque véhicule et un outil Unity qui génère la disposition des niveaux.",
+    "coverAlt": "Une voiture bleue s’approche d’un espace de stationnement dans Parker",
+    "actionLabel": "Télécharger pour Windows",
+    "contribution": "Conduite des véhicules, conception des niveaux et outils",
+    "context": "Jeu indépendant sur PC",
+    "slides": [
+      { "title": "Réussir son stationnement", "text": "Parker transforme une place de stationnement en défi de conduite. Négociez un virage serré, vérifiez vos rétroviseurs et garez-vous sans collision.", "alt": "Une voiture bleue entre dans une zone de stationnement dans Parker" },
+      { "title": "Une conduite propre à chaque voiture", "text": "J’ai réglé la conduite de dizaines de voitures et ajouté d’autres angles de caméra pour les espaces étroits.", "alt": "Une voiture rouge négocie un virage serré dans un niveau de Parker" },
+      { "title": "Créer des niveaux dans Unity", "text": "J’ai créé un outil dans l’éditeur Unity pour placer les voitures stationnées, les espaces libres et les points de départ. Il a réduit mon temps de conception des niveaux d’environ 90 %.", "alt": "Le générateur de niveaux de Parker dans l’éditeur Unity" }
+    ],
+    "notes": [
+      {
+        "title": "Déroulement d’une partie",
+        "items": [
+          { "label": "Progression", "text": "Gagnez de l’argent, achetez des voitures et débloquez la zone d’essai." },
+          { "label": "Épreuves chronométrées", "text": "Vous commencez avec trois cœurs. Chaque collision réduit votre récompense." },
+          { "label": "Caméras", "text": "Passez de la vue orthographique à la vue à la première personne, ou choisissez parmi quatre caméras latérales." },
+          { "label": "Aide au stationnement", "text": "Suivez les flèches et utilisez la fenêtre Mini Camera pour vérifier les angles morts." }
+        ]
+      },
+      {
+        "title": "Physique des véhicules",
+        "items": [
+          { "label": "45 voitures à conduire", "text": "Chaque voiture se conduit différemment." },
+          { "label": "Commandes", "text": "Phares, feux de freinage, feux de recul et klaxon. La voiture de police a aussi une sirène activable." },
+          { "label": "Dérapages", "text": "Les traces de pneus et le son aident à comprendre la réaction de la voiture." }
+        ]
+      },
+      {
+        "id": "behind-the-scenes",
+        "title": "Dans les coulisses",
+        "text": "Pour créer plus de 200 niveaux, j’ai développé un outil dans l’éditeur Unity. Il place les véhicules stationnés, réserve des espaces libres et configure les points de départ et d’arrivée, y compris pour les places où il faut se garer en marche arrière. L’outil a réduit mon temps de conception d’environ 90 %. Les données de jeu recueillies avec le consentement des joueurs aident à ajuster la difficulté.",
+        "linkLabel": "Lire la présentation de l’outil sur LinkedIn"
+      }
+    ]
+  },
+  "pitwall": {
+    "category": "Application Web React",
+    "summary": "J’ai créé ce tableau de bord React pour explorer les résultats de Formule 1, le classement des pilotes et les saisons précédentes.",
+    "availability": { "title": "Données en direct indisponibles", "description": "Pit Wall utilisait f1api.dev pour afficher les données de Formule 1 en direct. Le déploiement de l’API est en pause et aucune date de remise en service n’a été confirmée." },
+    "coverAlt": "Tableau de bord Pit Wall avec le classement de Formule 1 et le compte à rebours d’une course",
+    "actionLabel": "Ouvrir la démo",
+    "contribution": "Tableau de bord, récupération des données et mise en page adaptative",
+    "context": "Projet indépendant sur la Formule 1",
+    "notes": [
+      { "title": "Toutes les données de course au même endroit", "text": "J’ai créé Pit Wall pour suivre une saison sans changer de site pour consulter le calendrier, le classement ou les fiches des pilotes. J’ai conçu l’interface React pour qu’elle s’adapte aux différentes tailles d’écran et permette de parcourir les saisons et résultats précédents." },
+      { "title": "Récupération et traitement des données", "text": "Pit Wall récupère les données de façon asynchrone auprès de plusieurs points d’accès de l’API communautaire f1api.dev. J’ai modélisé les saisons, les pilotes et les courses avec TypeScript et séparé les requêtes de l’interface. Le traitement des données et la gestion de l’état limitent les appels pour éviter de dépasser les quotas. L’interface gère le chargement, les erreurs et les résultats vides." }
+    ],
+    "galleryTitle": "Aperçu de l’interface",
+    "gallery": [
+      { "caption": "Calendrier de la saison et résultats" },
+      { "caption": "Fiche du pilote et statistiques" },
+      { "caption": "Résultats des dernières courses et classement du championnat" }
+    ]
+  },
+  "studysnap": {
+    "category": "Application de bureau en C#",
+    "summary": "Une application Windows pour transformer des notes en cartes mémoire modifiables et suivre ses progrès.",
+    "coverAlt": "Tableau de bord StudySnap avec les paquets de cartes mémoire et la progression",
+    "actionLabel": "Télécharger pour Windows",
+    "stack": ["C#", "WPF (Windows Presentation Foundation)", "API OpenAI", "Sérialisation JSON"],
+    "contribution": "Édition des cartes, séances de révision et stockage local",
+    "context": "Projet scolaire poursuivi de façon indépendante",
+    "notes": [
+      { "title": "Des notes aux cartes mémoire", "text": "StudySnap permet de réviser avec des cartes mémoire. Les étudiants peuvent créer, modifier, chercher et filtrer les paquets, ou générer un premier paquet avec l’API OpenAI à partir d’un document PDF ou Word joint." },
+      { "title": "Paquets de cartes et séances de révision", "text": "L’éditeur permet de vérifier et de corriger les cartes générées avant la révision. Le mode Révision enregistre le taux de bonnes réponses et l’historique des séances. L’application suit une conception orientée objet et enregistre les paquets et la progression localement en JSON." },
+      { "title": "État du projet", "text": "StudySnap a commencé comme travail scolaire et se poursuit comme projet indépendant.", "items": [
+          { "label": "Priorités actuelles", "text": "Affiner l’interface et améliorer les performances." },
+          { "label": "À venir", "text": "Synchronisation infonuagique, sauvegardes et statistiques avancées." }
+        ]
+      }
+    ],
+    "galleryTitle": "Aperçu de l’application",
+    "galleryIntro": "Suivez le parcours de la création d’un paquet de cartes jusqu’à sa révision.",
+    "gallery": [
+      { "caption": "Éditeur de paquets et aperçu d’une carte mémoire" },
+      { "caption": "Séance de révision de cartes mémoire" },
+      { "caption": "Génération d’un paquet à partir de notes jointes" }
+    ]
+  },
+  "slicestack": {
+    "category": "Jeu mobile Unity",
+    "summary": "Un jeu d’empilement pour Android, avec de la découpe de maillage en temps réel et du retour haptique.",
+    "coverAlt": "Une tour de blocs empilés dans Slice Stack",
+    "status": "Aucune sortie sur Google Play n’est prévue.",
+    "contribution": "Découpe de maillage, sensations de jeu et progression",
+    "context": "Jeu mobile indépendant",
+    "notes": [
+      { "title": "Comment jouer", "text": "Choisissez le bon moment pour déposer chaque bloc et garder la tour assez large pour le suivant. Les parties qui dépassent sont découpées en temps réel. Le jeu est sans publicité et propose une musique calme, des effets sonores, du retour haptique et des transitions rapides pour relancer une partie." },
+      { "title": "Progression", "items": [
+          { "label": "Boutique", "text": "Débloquez des apparences, des arrière-plans et des pistes musicales." },
+          { "label": "Missions et récompenses quotidiennes", "text": "Atteignez des objectifs et obtenez des bonus en revenant jouer." },
+          { "label": "Bonus", "text": "Ralentissez le temps, utilisez des aimants pour réussir des placements parfaits, doublez vos pièces ou ajoutez une vie." }
+        ]
+      }
+    ],
+    "gallery": [
+      { "caption": "Une tour en cours de partie" },
+      { "caption": "Autre apparence du jeu" },
+      { "caption": "Écran de progression de Slice Stack" }
+    ]
+  }
+}

@@ -25,3 +25,11 @@ I am a versatile software developer with a strong background in full-stack web d
 ![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=metergames&hide_border=true&date_format=M%20j%5B%2C%20Y%5D)
 
 </div>
+
+## Portfolio website
+
+The [portfolio](https://metergames.github.io/metergames/) showcases my independent games, developer tools, and school projects. It uses Eleventy to generate static HTML for GitHub Pages.
+
+With Node.js 22, run `npm ci` and then `npm run dev` to preview the site. Run `npm run build` to generate the publishable files in `_site/`. GitHub Actions runs that same build and publishes the generated files when changes are pushed to `main`.
+
+Project summaries, repository links, and screenshot captions live in `site/_data/projects.json`.

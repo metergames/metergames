@@ -1,0 +1,86 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: ui
+eleventyComputed:
+  title: "{{ ui.about }}"
+  description: "{{ ui.aboutDescription }}"
+aboutPage: true
+permalink: "/{{ ui.prefix }}about.html"
+pageScript: contributions.js
+---
+<header class="page-heading about-heading">
+    <div>
+        <p class="eyebrow">{{ ui.about }}</p>
+        <h1>Ryan Morov</h1>
+    </div>
+    <div>
+        {% if ui.fr %}
+        <p>Je développe des logiciels et des jeux vidéo au Québec et j’étudie l’informatique au cégep John Abbott. J’aime trouver comment les systèmes derrière l’interface peuvent simplifier l’expérience, qu’il s’agisse de la physique des véhicules de Parker, du moteur de cryptographie de Cipher, du stockage local de StudySnap ou des requêtes API de Pit Wall.</p>
+        {% else %}
+        <p>I’m a software and game developer in Quebec, studying computer science at John Abbott College. I enjoy figuring out how the systems under the hood can make something easier to use, from Parker’s vehicle physics to Cipher’s cryptography engine, StudySnap’s local storage, and Pit Wall’s API routing.</p>
+        {% endif %}
+        <div class="actions">
+            <a class="button button-primary" href="{{ ui.assets }}ryan-morov-resume.pdf" download="Ryan_Morov_Resume.pdf">{{ "Télécharger le CV" if ui.fr else "Download résumé" }}</a>
+            <a class="button button-outline" href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
+            <a class="button button-outline" href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
+        </div>
+    </div>
+</header>
+
+<div class="about-grid">
+    <section class="about-panel">
+        <h2>{{ "Compétences techniques" if ui.fr else "Technical toolkit" }}</h2>
+        <dl class="skill-list">
+            {% if ui.fr %}
+            <div><dt>Langages</dt><dd>C#, Kotlin, Python, JavaScript, TypeScript, SQL (MSSQL), Swift, HTML et CSS</dd></div>
+            <div><dt>Cadres de développement et outils</dt><dd>Unity 3D, .NET, WPF, Jetpack Compose, Room, React, Vite et Git</dd></div>
+            <div><dt>Autres compétences</dt><dd>API REST, tests unitaires, intégration de l’IA, outils de création procédurale de niveaux et physique des véhicules</dd></div>
+            {% else %}
+            <div><dt>Languages</dt><dd>C#, Kotlin, Python, JavaScript, TypeScript, SQL (MSSQL), Swift, HTML, and CSS</dd></div>
+            <div><dt>Frameworks and tools</dt><dd>Unity 3D, .NET, WPF, Jetpack Compose, Room, React, Vite, and Git</dd></div>
+            <div><dt>Other skills</dt><dd>REST APIs, unit testing, AI integration, procedural level tools, and vehicle physics</dd></div>
+            {% endif %}
+        </dl>
+    </section>
+    <section class="about-panel">
+        <h2>{{ "En dehors des cours" if ui.fr else "Outside class" }}</h2>
+        {% if ui.fr %}
+        <p>Je crée des jeux indépendants sous le nom Meter Games. Parker m’a donné l’occasion de développer mes propres outils pour l’éditeur Unity et d’automatiser les étapes répétitives de la conception des niveaux.</p>
+        <p>Pit Wall réunit mon intérêt pour la Formule 1 et le développement Web. J’ai créé ce tableau de bord pour suivre les résultats des courses et revenir sur les saisons précédentes.</p>
+        <p>Suivez <a href="https://www.linkedin.com/company/meter-games" target="_blank" rel="noopener">Meter Games sur LinkedIn</a> pour les lancements, les mises à jour et les notes de développement.</p>
+        {% else %}
+        <p>I make independent games through Meter Games. Parker gave me a reason to build my own Unity editor tools and automate the repetitive parts of level design.</p>
+        <p>Pit Wall combines my interest in Formula 1 with web development. I built it to follow race results and revisit past seasons from one dashboard.</p>
+        <p>Follow <a href="https://www.linkedin.com/company/meter-games" target="_blank" rel="noopener">Meter Games on LinkedIn</a> for releases, project updates, and development notes.</p>
+        {% endif %}
+    </section>
+</div>
+
+<section class="contributions" aria-labelledby="contributions-title">
+    <div class="section-heading"><h2 id="contributions-title">{{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}</h2></div>
+    {% for repo in contributions %}
+    <section class="contribution" data-contribution-repo="{{ repo.repository }}">
+        <div>
+            <h3><a href="https://github.com/{{ repo.repository }}" target="_blank" rel="noopener">{{ repo.repository }}</a></h3>
+            <p class="contribution-meta">
+                <span data-repo-stars hidden></span>
+                <span data-contribution-count>{{ repo.pulls | length }} {{ "contribution" if repo.pulls | length == 1 else "contributions" }}</span>
+            </p>
+            <p data-repo-description>{{ repo.descriptionFr if ui.fr else repo.description }}</p>
+            <p class="contribution-meta" data-repo-languages>{{ repo.languages | join(' · ') }}</p>
+        </div>
+        <ul class="contribution-pulls" data-contribution-pulls>
+            {% for pull in repo.pulls %}
+            <li data-pull-number="{{ pull.number }}"{% if pull.landed %} data-landed{% endif %}>
+                <a href="https://github.com/{{ repo.repository }}/pull/{{ pull.number }}" target="_blank" rel="noopener" lang="en">{{ pull.title }}</a>
+                <p class="contribution-meta">#{{ pull.number }} · {% if ui.fr %}{{ "Intégrée à master" if pull.landed else "Fusionnée" }}{% else %}{{ "Landed on master" if pull.landed else "Merged" }}{% endif %} · <time datetime="{{ pull.date }}">{{ pull.date | localDate(ui.lang) }}</time></p>
+            </li>
+            {% endfor %}
+            {% if repo.other %}<li><a href="https://github.com/{{ repo.repository }}/pull/{{ repo.other }}" target="_blank" rel="noopener">{{ "Proposition de glisser-déposer de plusieurs fichiers" if ui.fr else "Multi-file drag and drop proposal" }}</a></li>{% endif %}
+        </ul>
+    </section>
+    {% endfor %}
+</section>

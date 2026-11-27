@@ -1,0 +1,35 @@
+<div class="project-list">
+    {% for item in ui.projects %}
+    <article class="work-card work-{{ item.slug }}"{% if workIndex %} data-project-kind="{{ item.kind }}"{% endif %}>
+        {% set phones = item.slug == "cipher" or item.slug == "slicestack" %}
+        <a class="work-image{% if phones %} work-image-phones{% endif %}" href="{{ item.slug }}" aria-label="{{ ui.viewCaseStudy }} · {{ item.name }}">
+            {% if item.slug == "cipher" %}
+            {% for shot in item.slides.slice(0, 3) %}
+            <img src="{{ ui.assets }}images/cipher/{{ "dark" if loop.first else ("hacker" if loop.index == 2 else "light") }}/{{ shot.themeImage }}.webp" alt="" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+            {% endfor %}
+            {% elif item.slug == "slicestack" %}
+            {% for shot in item.gallery %}
+            <img src="{{ ui.assets }}images/{{ shot.image }}" alt="" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
+            {% endfor %}
+            {% else %}
+            <img src="{{ ui.assets }}images/{{ item.cover }}" alt="" width="{{ item.width }}" height="{{ item.height }}" loading="lazy" decoding="async">
+            {% endif %}
+        </a>
+        <div class="work-card-body">
+            <p class="eyebrow">{{ item.category }}</p>
+            {% if workIndex %}<h2><a href="{{ item.slug }}">{{ item.name }}</a></h2>
+            {% else %}<h3><a href="{{ item.slug }}">{{ item.name }}</a></h3>{% endif %}
+            <p>{{ item.summary }}</p>
+            {% if item.availability %}<p><strong>{{ item.availability.title }}</strong></p>{% endif %}
+        </div>
+        <div class="work-card-links">
+            <a href="{{ item.slug }}" aria-label="{{ ui.caseStudy }} · {{ item.name }}">{{ ui.caseStudy }}</a>
+            {% if item.repository %}
+            <a href="{{ item.repository }}" target="_blank" rel="noopener" aria-label="{{ item.name }} · {{ ui.sourceCode }}">GitHub</a>
+            {% elif item.action %}
+            <a href="{{ item.action.url }}" target="_blank" rel="noopener">{{ item.action.label }}</a>
+            {% endif %}
+        </div>
+    </article>
+    {% endfor %}
+</div>
