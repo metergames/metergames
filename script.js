@@ -1,12 +1,17 @@
 const isFrench = document.documentElement.lang.startsWith("fr");
 const assetRoot = document.documentElement.dataset.assetRoot || "";
 const themeToggle = document.querySelector(".theme-toggle");
+const updateThemeLabel = () => {
+    themeToggle.textContent = document.documentElement.dataset.theme === "light"
+        ? themeToggle.dataset.switchToDark
+        : themeToggle.dataset.switchToLight;
+};
+updateThemeLabel();
 themeToggle.hidden = false;
-themeToggle.setAttribute("aria-pressed", String(document.documentElement.dataset.theme === "light"));
 themeToggle.addEventListener("click", () => {
     const theme = document.documentElement.dataset.theme === "light" ? "dark" : "light";
     document.documentElement.dataset.theme = theme;
-    themeToggle.setAttribute("aria-pressed", String(theme === "light"));
+    updateThemeLabel();
     document.querySelector('meta[name="theme-color"]').content = theme === "light" ? "#f3f4f7" : "#101116";
     try {
         localStorage.setItem("theme", theme);
