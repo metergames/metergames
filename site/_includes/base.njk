@@ -47,7 +47,7 @@
         </style>
     </noscript>
     {% endif %}
-    <script src="{{ ui.assets }}script.js" defer></script>
+    <script src="{{ ui.assets }}script.js?v={{ 'script.js' | assetVersion }}" defer></script>
     {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}" defer></script>{% endif %}
 </head>
 <body>
