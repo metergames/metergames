@@ -1,7 +1,14 @@
+const { createHash } = require("node:crypto");
+const { readFileSync } = require("node:fs");
+
 module.exports = function (eleventyConfig) {
     for (const asset of ["images", "style.css", "script.js", "contributions.js", "ryan-morov-resume.pdf"]) {
         eleventyConfig.addPassthroughCopy(asset);
     }
+
+    eleventyConfig.addWatchTarget("./script.js");
+    eleventyConfig.addFilter("assetVersion", (path) =>
+        createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12));
 
     eleventyConfig.addFilter("localeRoute", (url, prefix = "") => {
         const route = url.replace(/^\/(?:fr\/)?/, "").replace(/(?:^|\/)index\.html$|\.html$/g, "");
