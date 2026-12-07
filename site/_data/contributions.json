@@ -1,5 +1,14 @@
 [
   {
+    "repository": "ersinkoc/phonebox",
+    "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
+    "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
+    "languages": ["C#", "Kotlin", "JavaScript"],
+    "pulls": [
+      { "number": 1403, "title": "Prevent duplicate completion notifications from automatic reviews", "date": "2026-12-07" }
+    ]
+  },
+  {
     "repository": "nextcloud/passman-android",
     "description": "Android app for Passman.",
     "descriptionFr": "Application Android pour Passman.",
