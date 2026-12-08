@@ -5,6 +5,8 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1448, "title": "Add a configurable minimum scale for network charts", "date": "2026-12-08" },
+      { "number": 1449, "title": "Restore the Microphone icon in the widget picker", "date": "2026-12-08" },
       { "number": 1423, "title": "Add a mute-only layout to the Microphone widget", "date": "2026-12-08" },
       { "number": 1416, "title": "Show RAM usage percentage as the main tile value", "date": "2026-12-08" },
       { "number": 1410, "title": "Fix false and missed Codex completion chimes", "date": "2026-12-07" },
