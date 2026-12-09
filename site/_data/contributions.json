@@ -5,6 +5,7 @@
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
     "pulls": [
+      { "number": 4789, "title": "Restore external context notes with saved review drafts", "date": "2026-12-09" },
       { "number": 4787, "title": "Stop diff search at hunk boundaries", "date": "2026-12-09" }
     ]
   },
@@ -14,6 +15,10 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1447, "title": "Add a configurable OLED pixel shift distance", "date": "2026-12-09" },
+      { "number": 1476, "title": "Customize Android vibration when an AI session finishes", "date": "2026-12-09" },
+      { "number": 1484, "title": "Now Playing: add an option to show the full artwork", "date": "2026-12-09" },
+      { "number": 1475, "title": "Restore the hourglass, monitor, and pause icons in Settings", "date": "2026-12-09" },
       { "number": 1448, "title": "Add a configurable minimum scale for network charts", "date": "2026-12-08" },
       { "number": 1449, "title": "Restore the Microphone icon in the widget picker", "date": "2026-12-08" },
       { "number": 1423, "title": "Add a mute-only layout to the Microphone widget", "date": "2026-12-08" },
