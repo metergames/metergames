@@ -1,5 +1,14 @@
 [
   {
+    "repository": "backnotprop/plannotator",
+    "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
+    "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
+    "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
+    "pulls": [
+      { "number": 4787, "title": "Stop diff search at hunk boundaries", "date": "2026-12-09" }
+    ]
+  },
+  {
     "repository": "ersinkoc/phonebox",
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
