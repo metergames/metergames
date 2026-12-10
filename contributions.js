@@ -32,7 +32,9 @@ async function refreshPullRequests(section, repository) {
     if (!Array.isArray(result.items) || !Number.isInteger(result.total_count) || result.incomplete_results) return;
 
     const list = section.querySelector("[data-contribution-pulls]");
-    const entries = new Map(Array.from(list.querySelectorAll("[data-pull-number]"), (entry) => [Number(entry.dataset.pullNumber), entry]));
+    const history = section.querySelector("[data-contribution-history]");
+    const recentLimit = list.childElementCount;
+    const entries = new Map(Array.from(section.querySelectorAll("[data-pull-number]"), (entry) => [Number(entry.dataset.pullNumber), entry]));
     const dateFormat = new Intl.DateTimeFormat(document.documentElement.lang, { dateStyle: "medium", timeZone: "UTC" });
 
     for (const pull of result.items.slice().reverse()) {
@@ -68,7 +70,11 @@ async function refreshPullRequests(section, repository) {
         }
     }
 
-    const count = result.total_count + list.querySelectorAll("[data-landed]").length;
+    if (history) history.prepend(...Array.from(list.children).slice(recentLimit));
+
+    const listedCount = section.querySelectorAll("[data-pull-number]").length;
+    const githubCount = result.total_count + section.querySelectorAll("[data-landed]").length;
+    const count = Math.max(listedCount, githubCount);
     section.querySelector("[data-contribution-count]").textContent = `${count} ${count === 1 ? "contribution" : "contributions"}`;
 }
 

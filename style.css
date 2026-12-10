@@ -252,6 +252,10 @@ section[id] { scroll-margin-top: 1.75rem; }
 .contribution p[data-repo-description] { margin-top: .4rem; }
 .contribution p[data-repo-languages] { margin-top: .35rem; }
 .contribution-pulls { display: grid; gap: .65rem; margin: 0; padding-inline-start: 1.2rem; }
+.contribution-history { margin-top: .85rem; border-top: 1px solid var(--line); }
+.contribution-history summary { min-height: 44px; padding-block: .65rem; cursor: pointer; font-size: .9rem; font-weight: 650; }
+.contribution-history summary:hover { color: var(--accent-text); }
+.contribution-history[open] summary { margin-bottom: .2rem; }
 
 .walkthrough-controls { display: flex; justify-content: center; margin-bottom: .6rem; }
 .slide-steps { --dot-step: 2rem; --dot-size: .5rem; display: flex; align-items: center; }

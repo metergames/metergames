@@ -59,9 +59,21 @@ pageScript: contributions.js
     </section>
 </div>
 
+{% macro pullEntries(repo, pulls, showProposal) %}
+    {% for pull in pulls %}
+    <li data-pull-number="{{ pull.number }}"{% if pull.landed %} data-landed{% endif %}>
+        <a href="https://github.com/{{ repo.repository }}/pull/{{ pull.number }}" target="_blank" rel="noopener" lang="en">{{ pull.title }}</a>
+        <p class="contribution-meta">#{{ pull.number }} · {% if ui.fr %}{{ "Intégrée à master" if pull.landed else "Fusionnée" }}{% else %}{{ "Landed on master" if pull.landed else "Merged" }}{% endif %} · <time datetime="{{ pull.date }}">{{ pull.date | localDate(ui.lang) }}</time></p>
+    </li>
+    {% endfor %}
+    {% if showProposal and repo.other %}<li><a href="https://github.com/{{ repo.repository }}/pull/{{ repo.other }}" target="_blank" rel="noopener">{{ "Proposition de glisser-déposer de plusieurs fichiers" if ui.fr else "Multi-file drag and drop proposal" }}</a></li>{% endif %}
+{% endmacro %}
+
+{% set recentPullLimit = 4 %}
 <section class="contributions" aria-labelledby="contributions-title">
     <div class="section-heading"><h2 id="contributions-title">{{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}</h2></div>
     {% for repo in contributions %}
+    {% set hasHistory = (repo.pulls | length) > recentPullLimit %}
     <section class="contribution" data-contribution-repo="{{ repo.repository }}">
         <div>
             <h3><a href="https://github.com/{{ repo.repository }}" target="_blank" rel="noopener">{{ repo.repository }}</a></h3>
@@ -72,15 +84,19 @@ pageScript: contributions.js
             <p data-repo-description>{{ repo.descriptionFr if ui.fr else repo.description }}</p>
             <p class="contribution-meta" data-repo-languages>{{ repo.languages | join(' · ') }}</p>
         </div>
-        <ul class="contribution-pulls" data-contribution-pulls>
-            {% for pull in repo.pulls %}
-            <li data-pull-number="{{ pull.number }}"{% if pull.landed %} data-landed{% endif %}>
-                <a href="https://github.com/{{ repo.repository }}/pull/{{ pull.number }}" target="_blank" rel="noopener" lang="en">{{ pull.title }}</a>
-                <p class="contribution-meta">#{{ pull.number }} · {% if ui.fr %}{{ "Intégrée à master" if pull.landed else "Fusionnée" }}{% else %}{{ "Landed on master" if pull.landed else "Merged" }}{% endif %} · <time datetime="{{ pull.date }}">{{ pull.date | localDate(ui.lang) }}</time></p>
-            </li>
-            {% endfor %}
-            {% if repo.other %}<li><a href="https://github.com/{{ repo.repository }}/pull/{{ repo.other }}" target="_blank" rel="noopener">{{ "Proposition de glisser-déposer de plusieurs fichiers" if ui.fr else "Multi-file drag and drop proposal" }}</a></li>{% endif %}
-        </ul>
+        <div>
+            <ul class="contribution-pulls" data-contribution-pulls>
+                {{ pullEntries(repo, repo.pulls.slice(0, recentPullLimit), not hasHistory) }}
+            </ul>
+            {% if hasHistory %}
+            <details class="contribution-history">
+                <summary>{{ "Contributions précédentes" if ui.fr else "Older contributions" }}</summary>
+                <ul class="contribution-pulls" data-contribution-history>
+                    {{ pullEntries(repo, repo.pulls.slice(recentPullLimit), true) }}
+                </ul>
+            </details>
+            {% endif %}
+        </div>
     </section>
     {% endfor %}
 </section>
