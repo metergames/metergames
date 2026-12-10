@@ -15,6 +15,9 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1533, "title": "Center built-in icons in Settings and on the panel", "date": "2026-12-10" },
+      { "number": 1532, "title": "Swap equal-size widgets by dragging in the layout editor", "date": "2026-12-10" },
+      { "number": 1527, "title": "Add a music visualizer page preset", "date": "2026-12-10" },
       { "number": 1447, "title": "Add a configurable OLED pixel shift distance", "date": "2026-12-09" },
       { "number": 1476, "title": "Customize Android vibration when an AI session finishes", "date": "2026-12-09" },
       { "number": 1484, "title": "Now Playing: add an option to show the full artwork", "date": "2026-12-09" },

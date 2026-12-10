@@ -48,7 +48,7 @@
     </noscript>
     {% endif %}
     <script src="{{ ui.assets }}script.js?v={{ 'script.js' | assetVersion }}" defer></script>
-    {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}" defer></script>{% endif %}
+    {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}?v={{ pageScript | assetVersion }}" defer></script>{% endif %}
 </head>
 <body>
     <a class="skip-link" href="#main">{{ ui.skip }}</a>
