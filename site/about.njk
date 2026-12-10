@@ -70,8 +70,17 @@ pageScript: contributions.js
 {% endmacro %}
 
 {% set recentPullLimit = 4 %}
+{% set contributionTotal = 0 %}
+{% for repo in contributions %}
+    {% set contributionTotal = contributionTotal + (repo.pulls | length) %}
+{% endfor %}
 <section class="contributions" aria-labelledby="contributions-title">
-    <div class="section-heading"><h2 id="contributions-title">{{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}</h2></div>
+    <div class="section-heading">
+        <h2 id="contributions-title">
+            {{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}
+            <span class="contribution-total" data-contribution-total>{{ contributionTotal }}</span>
+        </h2>
+    </div>
     {% for repo in contributions %}
     {% set hasHistory = (repo.pulls | length) > recentPullLimit %}
     <section class="contribution" data-contribution-repo="{{ repo.repository }}">
@@ -79,7 +88,7 @@ pageScript: contributions.js
             <h3><a href="https://github.com/{{ repo.repository }}" target="_blank" rel="noopener">{{ repo.repository }}</a></h3>
             <p class="contribution-meta">
                 <span data-repo-stars hidden></span>
-                <span data-contribution-count>{{ repo.pulls | length }} {{ "contribution" if repo.pulls | length == 1 else "contributions" }}</span>
+                <span data-contribution-count="{{ repo.pulls | length }}">{{ repo.pulls | length }} {{ "contribution" if repo.pulls | length == 1 else "contributions" }}</span>
             </p>
             <p data-repo-description>{{ repo.descriptionFr if ui.fr else repo.description }}</p>
             <p class="contribution-meta" data-repo-languages>{{ repo.languages | join(' · ') }}</p>

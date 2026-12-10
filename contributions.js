@@ -75,7 +75,13 @@ async function refreshPullRequests(section, repository) {
     const listedCount = section.querySelectorAll("[data-pull-number]").length;
     const githubCount = result.total_count + section.querySelectorAll("[data-landed]").length;
     const count = Math.max(listedCount, githubCount);
-    section.querySelector("[data-contribution-count]").textContent = `${count} ${count === 1 ? "contribution" : "contributions"}`;
+    const counter = section.querySelector("[data-contribution-count]");
+    counter.dataset.contributionCount = count;
+    counter.textContent = `${count} ${count === 1 ? "contribution" : "contributions"}`;
+
+    const counters = Array.from(document.querySelectorAll("[data-contribution-count]"));
+    const total = counters.reduce((sum, entry) => sum + Number(entry.dataset.contributionCount), 0);
+    document.querySelector("[data-contribution-total]").textContent = total.toLocaleString(document.documentElement.lang);
 }
 
 for (const section of document.querySelectorAll("[data-contribution-repo]")) {
