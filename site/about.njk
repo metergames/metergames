@@ -77,8 +77,7 @@ pageScript: contributions.js
 <section class="contributions" aria-labelledby="contributions-title">
     <div class="section-heading">
         <h2 id="contributions-title">
-            {{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}
-            <span class="contribution-total" data-contribution-total>{{ contributionTotal }}</span>
+            {{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}&nbsp;<span class="contribution-total">(<span data-contribution-total>{{ contributionTotal }}</span>)</span>
         </h2>
     </div>
     {% for repo in contributions %}

@@ -246,17 +246,7 @@ section[id] { scroll-margin-top: 1.75rem; }
 .about-panel p + p { margin-top: .85rem; }
 .skill-list { display: grid; gap: .85rem; }
 .skill-list dt { font-weight: 650; }
-.contribution-total {
-    display: inline-block;
-    vertical-align: .18em;
-    margin-inline-start: .25em;
-    padding: .28em .55em;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    color: var(--accent-text);
-    font: 650 .95rem/1 var(--mono);
-    letter-spacing: normal;
-}
+.contribution-total { color: var(--muted); font-weight: 500; }
 .contribution { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1rem clamp(1.5rem, 4vw, 3rem); border-top: 1px solid var(--line); padding-block: 1.3rem; }
 .contribution h3 { overflow-wrap: anywhere; margin-bottom: .35rem; }
 .contribution-meta { font-size: .87rem; }
