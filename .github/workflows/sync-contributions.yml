@@ -1,6 +1,9 @@
 name: Sync open-source contributions
 
 on:
+  schedule:
+    - cron: '15 10 * * *'
+      timezone: America/New_York
   workflow_dispatch:
 
 permissions: {}
