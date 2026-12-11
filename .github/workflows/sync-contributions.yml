@@ -1,0 +1,63 @@
+name: Sync open-source contributions
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: sync-contributions
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.save.outputs.updated }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Find new merged pull requests
+        run: node scripts/sync-contributions.mjs
+
+      - name: Save contributions
+        id: save
+        run: |
+          file=site/_data/contributions.json
+          if git diff --quiet -- "$file"; then
+            echo 'No new contributions to publish.'
+            exit 0
+          fi
+
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- "$file"
+          git commit -m 'Sync open-source contributions'
+          git push origin HEAD:refs/heads/main
+          echo 'updated=true' >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: sync
+    if: needs.sync.outputs.updated == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      # A push made with GITHUB_TOKEN does not trigger the push workflow.
+      - name: Start Pages deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run deploy.yml --repo "$GITHUB_REPOSITORY" --ref main
