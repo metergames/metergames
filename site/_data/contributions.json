@@ -15,6 +15,7 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1575, "title": "Let users hide the Media Remote widget title", "date": "2026-12-10" },
       { "number": 1533, "title": "Center built-in icons in Settings and on the panel", "date": "2026-12-10" },
       { "number": 1532, "title": "Swap equal-size widgets by dragging in the layout editor", "date": "2026-12-10" },
       { "number": 1527, "title": "Add a music visualizer page preset", "date": "2026-12-10" },
