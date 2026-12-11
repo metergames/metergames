@@ -15,7 +15,7 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
-      { "number": 1575, "title": "Let users hide the Media Remote widget title", "date": "2026-12-10" },
+      { "number": 1575, "title": "Let users hide the Media Remote widget title", "date": "2026-12-11" },
       { "number": 1533, "title": "Center built-in icons in Settings and on the panel", "date": "2026-12-10" },
       { "number": 1532, "title": "Swap equal-size widgets by dragging in the layout editor", "date": "2026-12-10" },
       { "number": 1527, "title": "Add a music visualizer page preset", "date": "2026-12-10" },
@@ -47,7 +47,7 @@
     "descriptionFr": "Éditeur Markdown multiplateforme avec onglets, aperçu en direct, importation et exportation de documents et outils assistés par l’IA.",
     "languages": ["Python", "TypeScript", "JavaScript", "Shell"],
     "pulls": [
-      { "number": 131, "title": "Add keyboard shortcuts and shortcut menu bar", "date": "2026-03-19" }
+      { "number": 131, "title": "feat: Add keyboard shortcuts and shortcut menu bar (#127)", "date": "2026-03-19" }
     ],
     "other": 157
   }
