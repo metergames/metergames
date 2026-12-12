@@ -15,6 +15,7 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1629, "title": "Make the overview's computer switcher larger, with an icon and colour per computer", "date": "2026-12-11" },
       { "number": 1582, "title": "Add selectable network speed units", "date": "2026-12-11" },
       { "number": 1581, "title": "Fix clipped playback buttons on compact Media Remote tiles", "date": "2026-12-11" },
       { "number": 1575, "title": "Let users hide the Media Remote widget title", "date": "2026-12-11" },
