@@ -45,6 +45,15 @@
     ]
   },
   {
+    "repository": "NickeManarin/ScreenToGif",
+    "description": "Records a selected area of the screen and saves it as a GIF or video.",
+    "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
+    "languages": ["C#", "XAML"],
+    "pulls": [
+      { "number": 1489, "title": "Add an option to hide taskbar icons", "date": "2026-12-12" }
+    ]
+  },
+  {
     "repository": "petertzy/markdown-reader",
     "description": "Cross-platform Markdown editor with tabs, live preview, document import and export, and AI-assisted tools.",
     "descriptionFr": "Éditeur Markdown multiplateforme avec onglets, aperçu en direct, importation et exportation de documents et outils assistés par l’IA.",
