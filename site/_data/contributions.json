@@ -15,6 +15,8 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1748, "title": "Suppress successful web demo request logs during UI tests", "date": "2026-12-15" },
+      { "number": 1750, "title": "Run Playwright UI tests across six parallel shards with aggregate coverage verification", "date": "2026-12-15" },
       { "number": 1648, "title": "Fix clipped readings and overlapping meters in GPU details", "date": "2026-12-12" },
       { "number": 1637, "title": "Fix clipped readings and bar spacing in Device batteries", "date": "2026-12-12" },
       { "number": 1629, "title": "Make the overview's computer switcher larger, with an icon and colour per computer", "date": "2026-12-11" },
