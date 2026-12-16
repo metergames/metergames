@@ -5,6 +5,7 @@
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
     "pulls": [
+      { "number": 5399, "title": "Fix Inbox launches with colored Claude Code output", "date": "2026-12-15" },
       { "number": 4789, "title": "Restore external context notes with saved review drafts", "date": "2026-12-09" },
       { "number": 4787, "title": "Stop diff search at hunk boundaries", "date": "2026-12-09" }
     ]
@@ -15,6 +16,10 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 1784, "title": "Add optional per-device icons to Output selection", "date": "2026-12-15" },
+      { "number": 1773, "title": "Speed up ADB reverse and wake tests by shortening the polling interval", "date": "2026-12-15" },
+      { "number": 1771, "title": "Fix a Windows file sharing race in the ADB restore timeout test", "date": "2026-12-15" },
+      { "number": 1766, "title": "Make Claude quota retry timing tests deterministic", "date": "2026-12-15" },
       { "number": 1748, "title": "Suppress successful web demo request logs during UI tests", "date": "2026-12-15" },
       { "number": 1750, "title": "Run Playwright UI tests across six parallel shards with aggregate coverage verification", "date": "2026-12-15" },
       { "number": 1648, "title": "Fix clipped readings and overlapping meters in GPU details", "date": "2026-12-12" },
