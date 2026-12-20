@@ -16,6 +16,7 @@
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2106, "title": "Games widget: fix narrow idle tabs, fractional VRAM and malformed play-time stats", "date": "2026-12-20" },
       { "number": 1784, "title": "Add optional per-device icons to Output selection", "date": "2026-12-15" },
       { "number": 1773, "title": "Speed up ADB reverse and wake tests by shortening the polling interval", "date": "2026-12-15" },
       { "number": 1771, "title": "Fix a Windows file sharing race in the ADB restore timeout test", "date": "2026-12-15" },
