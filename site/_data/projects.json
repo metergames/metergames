@@ -4,7 +4,7 @@
     "kind": "games",
     "name": "Cipher",
     "category": "Android puzzle game",
-    "summary": "Crack a daily code or follow a mystery at your own pace. Cipher 1.6 adds 18 puzzles across two free story packs. Play offline on Android, with no account required.",
+    "summary": "Crack a daily code or follow a trail of clues through 18 puzzles in two free story packs. Play offline on Android, with no account required.",
     "featured": true,
     "showcaseOrder": 2,
     "cover": "cipher/dark/main-screen.webp",
@@ -17,18 +17,18 @@
     "contribution": "Puzzle design, Android development and publishing",
     "context": "Independent project",
     "slides": [
-      { "title": "A daily challenge", "text": "Set a weekly goal, then choose what to solve. Today’s challenge, an archive puzzle or a pack level can all keep your streak going.", "themeImage": "main-screen", "alt": "Home showing the daily challenge, streak and weekly goal", "width": 1080, "height": 2424 },
-      { "title": "The train is forty years late", "text": "The seats are still warm, but the train is empty. Start The Lost Line by working out which trips had left by 7 p.m..", "themeImage": "challenge", "alt": "The Stopped Watch puzzle with arrival times and trip durations", "width": 1080, "height": 2424 },
-      { "title": "Keep a scratchpad handy", "text": "Try a calculation or jot down a hunch without leaving the puzzle. Each puzzle keeps its own notes, even after you solve it.", "themeImage": "notes", "alt": "Working notes with two departure calculations and tabs for the alphabet and calculator", "width": 1080, "height": 2424 },
-      { "title": "A painting vanishes overnight", "text": "The Midnight Gallery starts with a folded note. Follow ten clues through the museum to find out how a painting disappeared without setting off an alarm.", "themeImage": "puzzle-pack", "alt": "The Midnight Gallery briefing and the first puzzle in the museum", "width": 1080, "height": 2424 },
-      { "title": "Try your first code", "text": "The guided puzzle lets you experiment with free hints. See how the answer fits, then try three warm-up puzzles in Starter Mix.", "themeImage": "completed-challenge", "alt": "Solved tutorial with the explanation and an invitation to start the warm-up", "width": 1080, "height": 2424 },
-      { "title": "Learn by trying", "text": "Change the example in a lesson, watch the result change and try a puzzle that uses the same technique.", "themeImage": "learn", "alt": "Learn screen with lessons and the Cipher Toolbox", "width": 1080, "height": 2424 },
-      { "title": "Pick up a missed day", "text": "Filter the archive by progress to find an unfinished puzzle. Pro lets you replay completed challenges and explore the full archive.", "themeImage": "archive", "alt": "Archive with filters and previous daily challenges", "width": 1080, "height": 2424 },
-      { "title": "See how far you’ve come", "text": "See your solve rate, compare recent times and track your next milestone. Switch between daily puzzles and packs.", "themeImage": "stats", "alt": "Stats with a four-day streak, progress toward 50 solves and a chart of recent puzzles", "width": 1080, "height": 2424 }
+      { "title": "Daily challenge", "text": "Set a weekly goal and keep your streak going with a daily puzzle, an archive pick or a pack level.", "themeImage": "main-screen", "alt": "Home showing the daily challenge, streak and weekly goal", "width": 1080, "height": 2424 },
+      { "title": "The Lost Line", "text": "A train arrives forty years late. Use the timetable to find the trips that left before 7 p.m.", "themeImage": "challenge", "alt": "The Stopped Watch puzzle with arrival times and trip durations", "width": 1080, "height": 2424 },
+      { "title": "Daily archive", "text": "Filter puzzles by progress. With Pro, replay completed challenges and explore the full archive.", "themeImage": "archive", "alt": "Daily archive with progress filters, results and Pro replay buttons", "width": 1080, "height": 2424 },
+      { "title": "Stats", "text": "Compare solve times and track your next milestone across daily puzzles and packs.", "themeImage": "stats", "alt": "Stats with a four-day streak, progress toward 50 solves and a chart of recent puzzles", "width": 1080, "height": 2424 },
+      { "title": "The Midnight Gallery", "text": "A painting vanishes without setting off an alarm. Follow ten clues through the museum.", "themeImage": "puzzle-pack", "alt": "The Midnight Gallery briefing and the first puzzle in the museum", "width": 1080, "height": 2424 },
+      { "title": "Working notes", "text": "Jot down a hunch or check a calculation. Your notes stay with each puzzle after you solve it.", "themeImage": "notes", "alt": "Working notes with two departure calculations and tabs for the alphabet and calculator", "width": 1080, "height": 2424 },
+      { "title": "Your first code", "text": "Try the guided puzzle with free hints, then warm up with three puzzles in Starter Mix.", "themeImage": "completed-challenge", "alt": "Solved tutorial with the explanation and an invitation to start the warm-up", "width": 1080, "height": 2424 },
+      { "title": "Interactive lessons", "text": "Change an example, see the result and try the same technique in a puzzle.", "themeImage": "learn", "alt": "Learn screen with lessons and the Cipher Toolbox", "width": 1080, "height": 2424 }
     ],
     "notes": [
       {
-        "title": "Two free mysteries in 1.6",
+        "title": "Two free mysteries",
         "items": [
           { "label": "The Midnight Gallery", "text": "A painting disappears after closing time. Follow the trail from a torn floor plan to the artist’s clock. Ten rooms take you from Easy to Hard." },
           { "label": "The Lost Line", "text": "A train arrives forty years late. Piece together a timetable, operate the signals and find a route home across three Medium and five Hard puzzles." }
