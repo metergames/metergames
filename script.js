@@ -278,39 +278,71 @@ if (walkthrough) {
     schedule();
 }
 
-const galleryTheme = document.querySelector(".gallery-themes");
-if (galleryTheme) {
-    const buttons = Array.from(galleryTheme.querySelectorAll("button"));
-    const shots = document.querySelectorAll("[data-cipher-image]");
-    const setGalleryTheme = (theme) => {
-        for (const button of buttons) {
+const cipherImages = document.querySelectorAll("img[data-cipher-image]");
+if (cipherImages.length) {
+    const themes = document.querySelector(".gallery-themes");
+    const setScreens = (theme) => {
+        for (const image of cipherImages) {
+            const source = `${assetRoot}images/cipher/${theme}/${image.dataset.cipherImage}.webp`;
+            if (image.getAttribute("src") !== source) image.src = source;
+            const link = image.closest(".gallery-link");
+            if (link) link.href = source;
+        }
+        for (const button of themes?.querySelectorAll("button") ?? []) {
             button.setAttribute("aria-pressed", String(button.dataset.galleryTheme === theme));
         }
-        for (const shot of shots) {
-            const source = `${assetRoot}images/cipher/${theme}/${shot.dataset.cipherImage}.webp`;
-            shot.setAttribute("href", source);
-            shot.querySelector("img").src = source;
-        }
     };
-
-    try {
-        const saved = localStorage.getItem("cipherScreenshotTheme");
-        if (buttons.some((button) => button.dataset.galleryTheme === saved)) setGalleryTheme(saved);
-    } catch {
-        // Show the default Dark screenshots when storage is unavailable.
+    // A preview choice is local to this page. Changing the site theme resynchronizes it.
+    const matchSite = () => setScreens(document.documentElement.dataset.theme || "dark");
+    matchSite();
+    themeToggle.addEventListener("click", matchSite);
+    if (themes) {
+        themes.hidden = false;
+        for (const button of themes.querySelectorAll("button")) {
+            button.addEventListener("click", () => setScreens(button.dataset.galleryTheme));
+        }
     }
+}
 
-    for (const button of buttons) {
-        button.addEventListener("click", () => {
-            const theme = button.dataset.galleryTheme;
-            setGalleryTheme(theme);
-            try {
-                localStorage.setItem("cipherScreenshotTheme", theme);
-            } catch {
-                // The gallery still works when storage is unavailable.
-            }
-        });
-    }
+const cipherShots = document.querySelector(".cipher-shots");
+if (cipherShots) {
+    const controls = document.querySelector(".cipher-paging");
+    const previous = controls.querySelector('[data-direction="prev"]');
+    const next = controls.querySelector('[data-direction="next"]');
+    const count = controls.querySelector("span");
+    const cards = Array.from(cipherShots.children);
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const pageSize = () => Number(getComputedStyle(cipherShots).getPropertyValue("--columns"));
+    const update = () => {
+        const size = pageSize();
+        const first = Math.max(0, Math.min(Math.round(cipherShots.scrollLeft / step()), cards.length - size));
+        const last = first + size;
+        const label = `${first + 1}${size > 1 ? "–" + last : ""} / ${cards.length}`;
+        if (count.textContent !== label) {
+            count.textContent = label;
+            cards.forEach((card, i) => card.toggleAttribute("data-preview", i < first || i >= last));
+        }
+        previous.disabled = cipherShots.scrollLeft < 1;
+        next.disabled = cipherShots.scrollLeft + cipherShots.clientWidth >= cipherShots.scrollWidth - 1;
+    };
+    const move = (by) => cipherShots.scrollBy({ left: by * step() });
+    previous.addEventListener("click", () => move(-pageSize()));
+    next.addEventListener("click", () => move(pageSize()));
+    cipherShots.addEventListener("keydown", (event) => {
+        if (event.altKey || event.ctrlKey || event.metaKey) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        const target = event.key === "ArrowLeft" ? "previousElementSibling" : "nextElementSibling";
+        const card = event.target.closest("figure")?.[target];
+        if (card) {
+            event.preventDefault();
+            card.querySelector("a").focus({ preventScroll: true });
+            card.scrollIntoView({ block: "nearest", inline: "nearest" });
+        }
+    });
+    controls.hidden = false;
+    cipherShots.addEventListener("scroll", update, { passive: true });
+    new ResizeObserver(update).observe(cipherShots);
+    update();
 }
 
 if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "undefined") {
@@ -334,6 +366,11 @@ if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "und
         image.alt = link.querySelector("img").alt;
         dialog.showModal();
     });
+    if (cipherShots) {
+        dialog.addEventListener("click", (event) => {
+            if (event.target === dialog) dialog.close();
+        });
+    }
     dialog.addEventListener("close", () => image.removeAttribute("src"));
 }
 

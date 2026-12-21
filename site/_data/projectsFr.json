@@ -1,24 +1,24 @@
 {
   "cipher": {
     "category": "Jeu d’énigmes pour Android",
-    "summary": "Déchiffrez un message par jour ou menez une enquête à votre rythme. La version 1.6 de Cipher ajoute 18 énigmes dans deux aventures gratuites. Le jeu est en anglais et fonctionne hors ligne.",
+    "summary": "Déchiffrez un message par jour ou résolvez 18 énigmes dans deux aventures gratuites. Le jeu est en anglais et fonctionne hors ligne sur Android.",
     "coverAlt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine",
     "actionLabel": "Sur Google Play",
     "contribution": "Conception des énigmes, développement Android et publication",
     "context": "Projet indépendant",
     "slides": [
-      { "title": "À votre rythme", "text": "Fixez un objectif pour la semaine. Un défi du jour ou une énigme des archives ou d’une collection permet de prolonger votre série.", "alt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine" },
-      { "title": "Un train arrive avec quarante ans de retard", "text": "Les sièges sont encore chauds, mais le train est vide. Pour commencer The Lost Line, retrouvez les départs à l’aide de la montre du chef de train.", "alt": "Énigme The Stopped Watch avec les heures d’arrivée et la durée des trajets" },
-      { "title": "Un carnet à portée de main", "text": "Faites un calcul ou notez une piste sans quitter l’énigme. Chaque énigme conserve ses propres notes, même après la résolution.", "alt": "Bloc-notes avec deux calculs de départ et des onglets pour l’alphabet et la calculatrice" },
-      { "title": "Un tableau disparaît en pleine nuit", "text": "Dans The Midnight Gallery, tout commence par un mot plié. Suivez dix indices dans le musée pour découvrir comment un tableau a disparu sans déclencher l’alarme.", "alt": "Introduction de The Midnight Gallery et première énigme du musée" },
-      { "title": "Un premier message à décoder", "text": "L’énigme guidée vous laisse expérimenter avec des indices gratuits. Découvrez le raisonnement, puis passez aux trois exercices de Starter Mix.", "alt": "Solution du tutoriel et invitation à commencer les exercices" },
-      { "title": "Apprendre en essayant", "text": "Modifiez l’exemple d’une leçon, observez le résultat et essayez une énigme qui utilise la même technique.", "alt": "Écran des leçons et boîte à outils de Cipher" },
-      { "title": "Rattraper un défi", "text": "Filtrez les archives pour retrouver une énigme en cours. Pro permet de rejouer les défis terminés et de consulter toutes les archives.", "alt": "Filtres des archives et défis des jours précédents" },
-      { "title": "Suivre vos progrès", "text": "Comparez vos temps et suivez votre taux de réussite. Affichez les résultats des défis du jour ou ceux des collections.", "alt": "Statistiques avec une série de quatre jours, la progression vers 50 énigmes et un graphique des résultats récents" }
+      { "title": "Défi du jour", "text": "Fixez un objectif et prolongez votre série avec une énigme du jour, des archives ou d’une collection.", "alt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine" },
+      { "title": "The Lost Line", "text": "Un train arrive avec quarante ans de retard. Retrouvez les départs qui ont eu lieu avant 19 h.", "alt": "Énigme The Stopped Watch avec les heures d’arrivée et la durée des trajets" },
+      { "title": "Archives", "text": "Filtrez les défis par progression. Avec Pro, rejouez les défis terminés et accédez à toutes les archives.", "alt": "Archives avec filtres, résultats et boutons de reprise Pro" },
+      { "title": "Statistiques", "text": "Comparez vos temps et suivez votre taux de réussite dans les défis du jour et les collections.", "alt": "Statistiques avec une série de quatre jours, la progression vers 50 énigmes et un graphique des résultats récents" },
+      { "title": "The Midnight Gallery", "text": "Un tableau disparaît sans déclencher l’alarme. Suivez dix indices à travers le musée.", "alt": "Introduction de The Midnight Gallery et première énigme du musée" },
+      { "title": "Bloc-notes", "text": "Notez vos pistes et vérifiez un calcul. Vos notes restent liées à l’énigme, même après la résolution.", "alt": "Bloc-notes avec deux calculs de départ et des onglets pour l’alphabet et la calculatrice" },
+      { "title": "Premier code", "text": "Essayez le défi guidé avec des indices gratuits, puis passez aux trois exercices de Starter Mix.", "alt": "Solution du tutoriel et invitation à commencer les exercices" },
+      { "title": "Leçons interactives", "text": "Modifiez un exemple, observez le résultat et essayez la même technique dans une énigme.", "alt": "Écran des leçons et boîte à outils de Cipher" }
     ],
     "notes": [
       {
-        "title": "Deux aventures gratuites dans la version 1.6",
+        "title": "Deux aventures gratuites",
         "items": [
           { "label": "The Midnight Gallery", "text": "Un tableau disparaît après la fermeture du musée. D’un plan déchiré à l’horloge de l’artiste, traversez dix salles de difficulté croissante." },
           { "label": "The Lost Line", "text": "Un train arrive avec quarante ans de retard. Reconstituez un horaire, actionnez les signaux et retrouvez le chemin du retour en trois énigmes intermédiaires et cinq difficiles." }

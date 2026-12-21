@@ -27,8 +27,8 @@ permalink: "/{{ ui.prefix }}index.html"
                 {% if item.slug == 'parker' %}
                 <img class="showcase-cover" src="{{ ui.assets }}images/parker-banner-2.webp" alt="{{ item.slides[1].alt }}" width="1919" height="839" fetchpriority="high">
                 {% elif item.slug == 'cipher' %}
-                <img class="showcase-phone" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy">
-                <img class="showcase-phone" src="{{ ui.assets }}images/cipher/hacker/{{ item.slides[1].themeImage }}.webp" alt="{{ item.slides[1].alt }}" width="{{ item.slides[1].width }}" height="{{ item.slides[1].height }}" loading="lazy">
+                <img class="showcase-phone" data-cipher-image="{{ item.slides[0].themeImage }}" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy">
+                <img class="showcase-phone" data-cipher-image="{{ item.slides[1].themeImage }}" src="{{ ui.assets }}images/cipher/dark/{{ item.slides[1].themeImage }}.webp" alt="{{ item.slides[1].alt }}" width="{{ item.slides[1].width }}" height="{{ item.slides[1].height }}" loading="lazy">
                 {% else %}
                 <img class="showcase-dashboard" src="{{ ui.assets }}images/pitwall-schedule.webp" alt="{{ item.gallery[0].caption }}" width="1198" height="810" loading="lazy">
                 {% endif %}
