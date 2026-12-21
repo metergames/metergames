@@ -297,7 +297,7 @@ if (galleryTheme) {
         const saved = localStorage.getItem("cipherScreenshotTheme");
         if (buttons.some((button) => button.dataset.galleryTheme === saved)) setGalleryTheme(saved);
     } catch {
-        // Show the default Hacker screenshots when storage is unavailable.
+        // Show the default Dark screenshots when storage is unavailable.
     }
 
     for (const button of buttons) {

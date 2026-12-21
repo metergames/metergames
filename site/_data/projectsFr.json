@@ -1,48 +1,60 @@
 {
   "cipher": {
-    "category": "Jeu de cryptographie pour Android",
-    "summary": "Un jeu de cryptographie quotidien sur Android. Déchiffrez un nouveau message, maintenez votre série et découvrez comment chaque méthode fonctionne. Offert partout dans le monde sur Google Play.",
-    "coverAlt": "Écran d’accueil de Cipher avec le défi du jour et la série en cours",
+    "category": "Jeu d’énigmes pour Android",
+    "summary": "Déchiffrez un message par jour ou menez une enquête à votre rythme. La version 1.6 de Cipher ajoute 18 énigmes dans deux aventures gratuites. Le jeu est en anglais et fonctionne hors ligne.",
+    "coverAlt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine",
     "actionLabel": "Sur Google Play",
-    "contribution": "Moteur de cryptographie, application Android et lancement",
+    "contribution": "Conception des énigmes, développement Android et publication",
     "context": "Projet indépendant",
     "slides": [
-      { "title": "Le défi du jour", "text": "J’ai créé Cipher pour les personnes qui aiment les jeux de lettres quotidiens et veulent s’essayer au déchiffrement.", "alt": "Écran d’accueil de Cipher avec le défi du jour et la série en cours" },
-      { "title": "Décoder le message", "text": "Un nouveau message à décoder vous attend chaque jour. En cas de blocage, utilisez un indice ou le bloc-notes intégré.", "alt": "Un défi de Cipher avec des indices et le bloc-notes intégré" },
-      { "title": "Comprendre la solution", "text": "Après avoir résolu le défi, découvrez la réponse, vos résultats et le fonctionnement du chiffrement. Les leçons et les séries d’énigmes permettent d’essayer d’autres méthodes.", "alt": "Un défi résolu dans Cipher avec la réponse et l’explication" },
-      { "title": "Séries d’énigmes thématiques", "text": "Choisissez un thème et résolvez une série d’énigmes liées entre elles.", "alt": "Séries d’énigmes thématiques dans Cipher" },
-      { "title": "Leçons de cryptographie", "text": "Explorez les exemples, les guides et les outils de pratique pour chaque méthode.", "alt": "Écran des leçons et des exercices de Cipher" },
-      { "title": "Archives des énigmes", "text": "Retrouvez les défis par catégorie et rejouez-y.", "alt": "Archives des anciens défis de Cipher" },
-      { "title": "Progression et statistiques", "text": "Consultez vos séries, vos temps de résolution et vos statistiques avancées.", "alt": "Statistiques et historique des séries dans Cipher" }
+      { "title": "À votre rythme", "text": "Fixez un objectif pour la semaine. Un défi du jour ou une énigme des archives ou d’une collection permet de prolonger votre série.", "alt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine" },
+      { "title": "Un train arrive avec quarante ans de retard", "text": "Les sièges sont encore chauds, mais le train est vide. Pour commencer The Lost Line, retrouvez les départs à l’aide de la montre du chef de train.", "alt": "Énigme The Stopped Watch avec les heures d’arrivée et la durée des trajets" },
+      { "title": "Un carnet à portée de main", "text": "Faites un calcul ou notez une piste sans quitter l’énigme. Chaque énigme conserve ses propres notes, même après la résolution.", "alt": "Bloc-notes avec deux calculs de départ et des onglets pour l’alphabet et la calculatrice" },
+      { "title": "Un tableau disparaît en pleine nuit", "text": "Dans The Midnight Gallery, tout commence par un mot plié. Suivez dix indices dans le musée pour découvrir comment un tableau a disparu sans déclencher l’alarme.", "alt": "Introduction de The Midnight Gallery et première énigme du musée" },
+      { "title": "Un premier message à décoder", "text": "L’énigme guidée vous laisse expérimenter avec des indices gratuits. Découvrez le raisonnement, puis passez aux trois exercices de Starter Mix.", "alt": "Solution du tutoriel et invitation à commencer les exercices" },
+      { "title": "Apprendre en essayant", "text": "Modifiez l’exemple d’une leçon, observez le résultat et essayez une énigme qui utilise la même technique.", "alt": "Écran des leçons et boîte à outils de Cipher" },
+      { "title": "Rattraper un défi", "text": "Filtrez les archives pour retrouver une énigme en cours. Pro permet de rejouer les défis terminés et de consulter toutes les archives.", "alt": "Filtres des archives et défis des jours précédents" },
+      { "title": "Suivre vos progrès", "text": "Comparez vos temps et suivez votre taux de réussite. Affichez les résultats des défis du jour ou ceux des collections.", "alt": "Statistiques avec une série de quatre jours, la progression vers 50 énigmes et un graphique des résultats récents" }
     ],
     "notes": [
       {
-        "title": "Défis du jour et séries d’énigmes",
+        "title": "Deux aventures gratuites dans la version 1.6",
         "items": [
-          { "label": "Défi du jour", "text": "Un nouveau message chiffré chaque jour, avec cinq essais, trois indices et un tutoriel interactif. Une fois le défi résolu, découvrez comment le message a été encodé." },
-          { "label": "Séries d’énigmes", "text": "Commencez par les séries pour débutants ou essayez les thèmes d’espionnage, d’histoire et d’espace, ainsi que les défis en chaîne pour les joueurs experts." },
-          { "label": "Archives", "text": "Retrouvez les anciennes énigmes par catégorie. Les sept derniers jours sont gratuits et Pro donne accès à toutes les archives." },
-          { "label": "Séries de réussites", "text": "Enchaînez les réussites quotidiennes et utilisez des protections de série pour conserver votre progression." }
+          { "label": "The Midnight Gallery", "text": "Un tableau disparaît après la fermeture du musée. D’un plan déchiré à l’horloge de l’artiste, traversez dix salles de difficulté croissante." },
+          { "label": "The Lost Line", "text": "Un train arrive avec quarante ans de retard. Reconstituez un horaire, actionnez les signaux et retrouvez le chemin du retour en trois énigmes intermédiaires et cinq difficiles." }
         ]
       },
       {
-        "title": "Apprendre, suivre et personnaliser",
+        "title": "Du premier indice au défi quotidien",
         "items": [
-          { "label": "Leçons", "text": "Suivez des exemples pour chaque méthode de chiffrement, puis essayez l’outil de pratique interactif." },
-          { "label": "Progression", "text": "Suivez votre taux de réussite, votre série, vos meilleurs temps et votre nombre moyen d’essais. Pro ajoute des statistiques détaillées et une carte d’activité annuelle." },
-          { "label": "Thèmes", "text": "Choisissez Hacker, Sombre ou Clair, ou suivez le réglage de votre appareil." },
-          { "label": "Jeu hors ligne", "text": "Vous pouvez jouer sans connexion Internet ni compte." }
+          { "label": "Premiers pas", "text": "Essayez l’énigme guidée avec des indices gratuits, puis faites trois exercices dans Starter Mix." },
+          { "label": "Défi du jour", "text": "Vous avez cinq essais et jusqu’à trois indices. Retrouvez votre résultat, l’explication et vos notes à l’accueil." },
+          { "label": "Objectif de la semaine", "text": "Choisissez le nombre de jours où jouer. Une énigme résolue dans le défi du jour, les archives ou une collection suffit pour la journée." }
         ]
       },
-      { "title": "Méthodes de chiffrement", "text": "Les énigmes couvrent les décalages César et ROT, le décodage ASCII binaire, décimal et hexadécimal, les chiffrements à mot-clé Vigenère et Autokey, ainsi que le Morse, Atbash, le chiffrement affine, le chiffrement en zigzag et XOR, entre autres." },
-      { "title": "Pro, achats et succès", "text": "Pro donne accès à toutes les archives, à des indices illimités, à des statistiques avancées, au jeu sans publicité et à un outil pour encoder ou décoder avec chaque méthode prise en charge. L’offre est disponible au mois, à l’année ou à vie. Les lots d’indices et la suppression des publicités sont aussi offerts séparément. Google Play Jeux propose des succès pour les premières résolutions, les séries, les parties sans erreur et d’autres étapes." },
       {
-        "title": "Développement et tests",
-        "text": "J’ai créé Cipher avec Kotlin, Jetpack Compose et Room. J’y ai intégré la facturation Google Play, Play Jeux, AdMob, la gestion du consentement et la demande d’avis dans l’application.",
+        "title": "Des outils pour avancer",
         "items": [
-          { "text": "Plus de 3 100 cas de test pour le moteur de cryptographie." },
-          { "text": "Validation automatisée des énigmes, vérification des indices qui pourraient révéler les réponses, contrôles de migration de la base de données et vérification de l’unicité des défis quotidiens jusqu’en 2027." }
+          { "label": "Bloc-notes", "text": "Gardez l’énigme sous les yeux pendant que vous écrivez. Consultez l’alphabet ou utilisez la calculatrice modulaire et conservez le résultat dans vos notes." },
+          { "label": "Leçons", "text": "Explorez le morse, les décalages de lettres et d’autres techniques avec des exemples interactifs et des énigmes pour vous exercer." },
+          { "label": "Sur votre téléphone", "text": "Jouez hors ligne sans compte. Le thème sombre est activé par défaut. Vous pouvez choisir le thème clair ou Hacker, ou suivre les réglages du téléphone." }
         ]
+      },
+      {
+        "title": "Version gratuite et avantages Pro",
+        "items": [
+          { "label": "Accès gratuit", "text": "Jouez au défi du jour, aux sept jours précédents et aux 11 collections gratuites. Chacune des 10 collections payantes offre un aperçu jouable." },
+          { "label": "Cipher Pro", "text": "Débloquez les 21 collections, toutes les archives, les indices illimités, les statistiques avancées et la boîte à outils. Jouez sans publicité avec un forfait mensuel, annuel ou à vie." },
+          { "label": "Autres options", "text": "Achetez une collection, l’ensemble des collections, des indices ou la suppression des publicités séparément. Restaurez vos achats dans Settings → Help." }
+        ]
+      },
+      {
+        "title": "Conception de Cipher",
+        "text": "J’ai développé l’application Android en Kotlin avec Jetpack Compose et Room. Les énigmes, les réponses en cours et les notes restent sur le téléphone. Des tests automatisés vérifient que les mises à jour préservent ces données."
+      },
+      {
+        "title": "Des énigmes sans ambiguïté",
+        "text": "Pour The Lost Line, je vérifie les trajets possibles et les positions des leviers avant de lire les lettres. Les indices suffisent pour trouver la solution sans devoir deviner le mot."
       }
     ],
     "galleryTitle": "Cipher en images"

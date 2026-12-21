@@ -289,7 +289,7 @@ section[id] { scroll-margin-top: 1.75rem; }
 .walkthrough-copy p { margin-top: .65rem; color: var(--muted); }
 .walkthrough-slide .walkthrough-visual { min-width: 0; overflow: hidden; }
 .detail-cipher .walkthrough-visual { --phone-stage-height: clamp(410px, 49vw, 620px); height: var(--phone-stage-height); grid-template: minmax(0, 1fr) / minmax(0, 1fr); aspect-ratio: auto; padding: .7rem; background: radial-gradient(ellipse, #283b34, #141a18 70%); }
-.walkthrough-phone { --phone-radius: clamp(20px, 4vw, 37px); display: block; height: calc(var(--phone-stage-height) - 1.4rem - 2px); max-width: 100%; aspect-ratio: 1280 / 2700; padding: 5px; border: 1px solid #92959f; border-radius: var(--phone-radius); background: #111217; box-shadow: 0 .8rem 2rem #06080a8a, inset 0 0 0 1px #343843; transition: transform .22s ease; }
+.walkthrough-phone { --phone-radius: clamp(20px, 4vw, 37px); display: block; height: calc(var(--phone-stage-height) - 1.4rem - 14px); max-width: calc(100% - 12px); aspect-ratio: 1080 / 2424; box-sizing: content-box; padding: 5px; border: 1px solid #92959f; border-radius: var(--phone-radius); background: #111217; box-shadow: 0 .8rem 2rem #06080a8a, inset 0 0 0 1px #343843; transition: transform .22s ease; }
 .walkthrough-phone img { border-radius: calc(var(--phone-radius) - 6px); }
 .detail-cipher .walkthrough-visual:hover .walkthrough-phone { transform: scale(1.018); }
 .detail-parker .walkthrough-slide { grid-template-columns: 1fr; align-content: start; }

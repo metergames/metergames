@@ -3,8 +3,8 @@
         <h2 id="pitch-title">{{ project.galleryTitle or ui.walkthrough }}</h2>
         {% if project.featured %}
         <div class="gallery-themes" role="group" aria-label="{{ ui.galleryThemes }}">
-            <button type="button" data-gallery-theme="hacker" aria-pressed="true">Hacker</button>
-            <button type="button" data-gallery-theme="dark" aria-pressed="false">{{ ui.dark }}</button>
+            <button type="button" data-gallery-theme="dark" aria-pressed="true">{{ ui.dark }}</button>
+            <button type="button" data-gallery-theme="hacker" aria-pressed="false">Hacker</button>
             <button type="button" data-gallery-theme="light" aria-pressed="false">{{ ui.light }}</button>
         </div>
         {% endif %}
@@ -26,7 +26,7 @@
 
     <div class="walkthrough-slides" id="walkthrough-slides">
         {% for slide in project.slides %}
-        {% set image = ("cipher/hacker/" + slide.themeImage + ".webp") if slide.themeImage else slide.image %}
+        {% set image = ("cipher/dark/" + slide.themeImage + ".webp") if slide.themeImage else slide.image %}
         <section class="walkthrough-slide" id="slide-{{ loop.index }}" aria-labelledby="slide-title-{{ loop.index }}">
             <div class="walkthrough-copy">
                 <h3 id="slide-title-{{ loop.index }}">{{ slide.title }}</h3>
