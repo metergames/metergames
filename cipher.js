@@ -94,7 +94,6 @@ function stageScene(root) {
     const front = find(".phone-front", root);
     const night = find(".phone-night", root);
     const curtain = find(".curtain", root);
-    const washes = all(".washes i", root);
     const features = all(".feature", root);
     const screens = features.map((feature) => find("img", feature));
     front.prepend(...screens);
@@ -141,12 +140,6 @@ function stageScene(root) {
             const seen = span(own, i ? -0.16 : -0.3, 0.04) * (1 - span(own, 0.6, 0.78));
             const drift = mix(5, 0, ease(span(own, -0.2, 0.1))) - span(own, 0.55, 0.85) * 5;
             show(feature, i === index || i === index + 1 ? seen : 0, narrow() ? `translateY(${drift}vh)` : `translateY(calc(-50% + ${drift}vh))`);
-        });
-        // Each spin floods the page with the next color, from the phone outwards.
-        washes.forEach((wash, i) => {
-            const flood = i ? span(at, i - 0.3, i + 0.02) : span(t, 1.45, 1.95);
-            wash.style.visibility = flood > 0 && at < i + 1.05 ? "visible" : "hidden";
-            wash.style.clipPath = flood < 1 ? `circle(${(ease(flood) * 120).toFixed(1)}% at ${(50 + (x / view.w) * 100).toFixed(1)}% ${50 + y}%)` : "none";
         });
         curtain.style.opacity = span(leave, 0.72, 0.96);
     };
@@ -260,7 +253,7 @@ function innScene(root) {
 function snowfall(root) {
     const canvas = find(".snow", root);
     const pen = canvas.getContext("2d");
-    const flakes = Array.from({ length: 110 }, (_, i) => ({ x: Math.random(), y: Math.random(), size: 1 + (i % 5) * 0.7, sway: Math.random() * 6 }));
+    const flakes = Array.from({ length: 70 }, (_, i) => ({ x: Math.random(), y: Math.random(), size: 1 + (i % 5) * 0.7, sway: Math.random() * 6 }));
     let running = 0;
     const fall = (now) => {
         const ratio = Math.min(devicePixelRatio, 2);
@@ -293,14 +286,16 @@ function galleryScene(root) {
     const row = find(".cipher-shots", root);
     const cards = Array.from(row.children);
     const bar = find(".gallery-foot b", root);
+    // The row moves a little further than the page, so ten pictures don't take long to pass.
+    const glideBy = narrow() ? 1.4 : 1.6;
     let travel = 0;
     let shift = 0;
     const size = () => {
         travel = Math.max(0, row.scrollWidth - view.w);
-        root.style.height = `${view.h + travel}px`;
+        root.style.height = `${view.h + travel / glideBy}px`;
     };
     const top = () => root.getBoundingClientRect().top + scrollY;
-    const goTo = (left, behavior = "smooth") => scrollTo({ top: top() + clamp(left, 0, travel), behavior });
+    const goTo = (left, behavior = "smooth") => scrollTo({ top: top() + clamp(left, 0, travel) / glideBy, behavior });
     const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
     size();
     addEventListener("resize", size);
@@ -330,7 +325,7 @@ function galleryScene(root) {
         row.classList.add("is-held");
         const pace = (event.clientX - hold.last) / Math.max(1, event.timeStamp - hold.at);
         Object.assign(hold, { speed: hold.speed * 0.6 + pace * 0.4, last: event.clientX, at: event.timeStamp });
-        goTo(hold.from - top() - (event.clientX - hold.x), "instant");
+        goTo((hold.from - top()) * glideBy - (event.clientX - hold.x), "instant");
     });
     const drop = (event) => {
         if (!hold || event.pointerId !== hold.id) return;
@@ -344,13 +339,13 @@ function galleryScene(root) {
             click.stopPropagation();
         }, { capture: true, once: true, signal: AbortSignal.timeout(80) });
         const glide = event.timeStamp - at < 80 ? speed * 260 : 0;
-        goTo(Math.round((scrollY - top() - glide) / step()) * step());
+        goTo(Math.round(((scrollY - top()) * glideBy - glide) / step()) * step());
     };
     addEventListener("pointerup", drop);
     addEventListener("pointercancel", drop);
 
     return (t) => {
-        shift = clamp(t * view.h, 0, travel);
+        shift = clamp(t * view.h * glideBy, 0, travel);
         row.style.transform = `translate3d(${-shift}px, 0, 0)`;
         bar.style.transform = `scaleX(${travel ? shift / travel : 1})`;
         const middle = view.w / 2 + shift;
@@ -362,54 +357,6 @@ function galleryScene(root) {
         });
     };
 }
-
-/* The same message in six forms. */
-const morse = ".- -... -.-. -.. . ..-. --. .... .. .--- -.- .-.. -- -. --- .--. --.- .-. ... - ..- ...- .-- -..- -.-- --..".split(" ");
-const forms = [
-    (n) => letterAt(n),
-    (n) => letterAt(n + 3),
-    (n) => letterAt(25 - n),
-    (n) => String(n + 1),
-    (n) => morse[n].replaceAll(".", "•").replaceAll("-", "–"),
-    (n) => (n + 1).toString(2).padStart(5, "0"),
-];
-const disguise = find(".disguise");
-const cells = find(".cells", disguise);
-const message = find("input", disguise);
-const nameButtons = all(".disguise-names button", disguise);
-const hint = find(".disguise-hint", disguise);
-const hints = JSON.parse(hint.dataset.hints);
-let form = -1;
-let written = "";
-function hide(next) {
-    const text = message.value.normalize("NFD").toUpperCase().replace(/[^A-Z0-9 ]/g, "").trim() || message.defaultValue;
-    if (next === form && text === written) return;
-    const flip = next !== form && form !== -1;
-    form = next;
-    written = text;
-    const words = text.split(/\s+/).map((word) => Array.from(word, (letter) => (/[A-Z]/.test(letter) ? forms[form](letter.charCodeAt(0) - 65) : letter)));
-    cells.setAttribute("aria-label", words.map((word) => word.join(" ")).join(", "));
-    cells.toggleAttribute("data-long", form > 3);
-    cells.replaceChildren(...words.map((word) => {
-        const group = document.createElement("span");
-        group.append(...word.map((letter) => Object.assign(document.createElement("b"), { textContent: letter })));
-        return group;
-    }));
-    nameButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === form)));
-    if (hint.textContent !== hints[form]) hint.textContent = hints[form];
-    if (!flip || !moving) return;
-    all("b", cells).forEach((cell, i) => cell.animate(
-        [{ transform: "rotateX(-95deg)", opacity: 0 }, { transform: "rotateX(18deg)", opacity: 1, offset: 0.7 }, { transform: "none" }],
-        { duration: 420, delay: i * 20, easing: "ease-out", fill: "backwards" },
-    ));
-}
-hide(0);
-message.addEventListener("input", () => hide(form));
-const formStep = 0.52;
-nameButtons.forEach((button, i) => button.addEventListener("click", () => {
-    if (moving) scrollTo({ top: disguise.getBoundingClientRect().top + scrollY + (i + 0.45) * formStep * view.h, behavior: "smooth" });
-    else hide(i);
-}));
 
 /* Your turn */
 const lastCode = find(".last-code");
@@ -439,8 +386,10 @@ dial.addEventListener("input", () => {
 
 /* Every scene gets its scroll position in screen heights, slightly smoothed so a mouse wheel doesn't jerk it. */
 if (moving) {
-    const scenes = { stage: stageScene, tide: tideScene, inn: innScene, gallery: galleryScene, disguise: () => (t) => hide(clamp(Math.floor(t / formStep), 0, forms.length - 1)) };
-    const tracks = all("[data-track]").map((element) => ({ element, draw: scenes[element.dataset.track](element), now: null }));
+    const scenes = { stage: stageScene, tide: tideScene, inn: innScene, gallery: galleryScene };
+    // How many screen heights of scrolling one unit of a scene takes.
+    const paces = { stage: 0.74, tide: 0.68, inn: 0.62, gallery: 1 };
+    const tracks = all("[data-track]").map((element) => ({ element, draw: scenes[element.dataset.track](element), pace: paces[element.dataset.track], now: null }));
     snowfall(find(".inn"));
     const bar = find(".story-bar");
     const stage = find(".stage");
@@ -453,7 +402,7 @@ if (moving) {
         let settling = false;
         for (const track of tracks) {
             const box = track.element.getBoundingClientRect();
-            const goal = clamp(-box.top / view.h, -1.2, box.height / view.h);
+            const goal = clamp(-box.top / view.h, -1.2, box.height / view.h) / track.pace;
             const near = box.bottom > -view.h * 0.3 && box.top < view.h * 1.2;
             const gap = goal - (track.now ?? goal);
             // A long jump lands at once. Holding a screenshot must not lag behind the hand.
@@ -480,18 +429,4 @@ if (moving) {
     });
     new ResizeObserver(wake).observe(find(".cipher-shots"));
     wake();
-
-    const facts = all(".last-facts dd");
-    new IntersectionObserver((entries, watcher) => {
-        if (!entries.some((entry) => entry.isIntersecting)) return;
-        watcher.disconnect();
-        const started = performance.now();
-        const goals = facts.map((fact) => Number(fact.textContent));
-        const climb = (time) => {
-            const share = 1 - (1 - clamp((time - started) / 1100)) ** 3;
-            facts.forEach((fact, i) => { fact.textContent = Math.round(goals[i] * share); });
-            if (share < 1) requestAnimationFrame(climb);
-        };
-        requestAnimationFrame(climb);
-    }, { threshold: 0.6 }).observe(find(".last-facts"));
 }

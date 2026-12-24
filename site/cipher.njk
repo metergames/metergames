@@ -36,7 +36,6 @@ eleventyComputed:
                 <p class="hero-start" aria-hidden="true"><span class="hero-shift">{{ tale.shift }} <b>7</b></span>{{ tale.start }}<i></i></p>
             </div>
         </div>
-        <div class="washes" aria-hidden="true">{% for item in tale.features %}<i></i>{% endfor %}</div>
         <div class="phone" aria-hidden="true">
             {% for layer in range(0, 7) %}<div class="phone-edge" style="--z:{{ (layer - 3) * 3 }}px"></div>{% endfor %}
             <div class="phone-back"><img src="{{ ui.assets }}images/cipher/cipher-app-icon.webp" alt="" width="120" height="120"><i></i></div>
@@ -123,21 +122,6 @@ eleventyComputed:
             {% endfor %}
         </div>
         <div class="shell gallery-foot" aria-hidden="true"><i><b></b></i></div>
-    </div>
-</section>
-
-<section class="track disguise" data-track="disguise" aria-labelledby="disguise-title">
-    <div class="pin">
-        <div class="shell">
-            <h2 id="disguise-title">{{ tale.disguise.title }}</h2>
-            <p class="disguise-text"><span class="when-moving">{{ tale.disguise.text }}</span><span class="when-still">{{ tale.disguise.still }}</span></p>
-            <div class="disguise-names" role="group" aria-labelledby="disguise-title">
-                {% for name in tale.disguise.names %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>{% endfor %}
-            </div>
-            <div class="cells" role="img" aria-label="{{ tale.disguise.sample }}">{{ tale.disguise.sample }}</div>
-            <p class="disguise-hint" aria-live="polite" data-hints="{{ tale.disguise.hints | dump }}">{{ tale.disguise.hints[0] }}</p>
-            <label class="disguise-input"><span>{{ tale.disguise.label }}</span><input id="disguise-message" type="text" maxlength="22" autocomplete="off" autocapitalize="characters" spellcheck="false" value="{{ tale.disguise.sample }}"></label>
-        </div>
     </div>
 </section>
 
