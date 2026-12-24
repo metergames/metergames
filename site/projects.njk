@@ -37,9 +37,7 @@ eleventyComputed:
         </div>
     </header>
 
-    {% if project.slug == "cipher" %}
-    {% include "cipher-gallery.njk" %}
-    {% elif project.slides %}
+    {% if project.slides %}
     {% include "walkthrough.njk" %}
     {% elif project.slug == 'slicestack' %}
     <section class="detail-cover phone-cover" aria-label="{{ ui.gallery }}">
@@ -60,26 +58,7 @@ eleventyComputed:
     </div>
     {% endif %}
 
-    <dl class="project-facts">
-        <div><dt>{{ ui.context }}</dt><dd>{{ project.context }}</dd></div>
-        <div><dt>{{ ui.contribution }}</dt><dd>{{ project.contribution }}</dd></div>
-        <div><dt>{{ ui.stack }}</dt><dd>{{ project.stack | join(' · ') }}</dd></div>
-    </dl>
-
-    <div class="engineering-grid">
-        {% for note in project.notes %}
-        <section{% if note.id %} id="{{ note.id }}"{% endif %}>
-            <h2>{{ note.title }}</h2>
-            {% if note.text %}<p>{{ note.text }}</p>{% endif %}
-            {% if note.items %}
-            <ul class="project-detail-list">
-                {% for item in note.items %}<li>{% if item.label %}<strong>{{ item.label }}</strong> {% endif %}{{ item.text }}</li>{% endfor %}
-            </ul>
-            {% endif %}
-            {% if note.link %}<a class="text-link engineering-link" href="{{ note.link.url }}" target="_blank" rel="noopener">{{ note.link.label }}</a>{% endif %}
-        </section>
-        {% endfor %}
-    </div>
+    {% include "project-notes.njk" %}
 
     {% if project.gallery and project.slug != 'slicestack' %}
     <section class="gallery-section" aria-labelledby="gallery-title">

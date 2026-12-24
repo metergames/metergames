@@ -1,0 +1,188 @@
+{
+    "en": {
+        "start": "Scroll to crack the code",
+        "intro": "An Android game with a new code to break every day.",
+        "shift": "Shift",
+        "play": "Get it on Google Play",
+        "features": [
+            {
+                "screen": "main-screen",
+                "title": "One new code a day",
+                "text": "Five attempts, up to three hints and a streak worth protecting. Miss a day and a freeze can save it.",
+                "alt": "Home showing the daily challenge, streak and weekly goal"
+            },
+            {
+                "screen": "challenge",
+                "title": "Boards, not flash cards",
+                "text": "Slide across an icy courtyard. Crack a safe. Time three buoys in the dark.",
+                "alt": "The Courtyard puzzle with letters on a grid of ice and snow-capped rocks"
+            },
+            {
+                "screen": "cosmos",
+                "title": "Each solve lights something up",
+                "text": "A star joins its constellation, a room gets its light back. Every pack is a picture you finish by playing.",
+                "alt": "Cosmos levels joined into a constellation, with eight of twelve solved"
+            },
+            {
+                "screen": "widget",
+                "title": "A flame on your Home Screen",
+                "text": "The widget shows today’s puzzle and your week. The flame only burns once you’ve played.",
+                "alt": "Four versions of the Cipher widget with the daily puzzle, a lit streak and a frozen one"
+            }
+        ],
+        "tide": {
+            "title": "The Lowest Tide",
+            "lines": [
+                "Every sixty years, the sea lets go of a village.",
+                "Your grandmother walked out there last time and left you a trail.",
+                "Ring the bell. Be back before the water is."
+            ],
+            "tag": "Ten puzzles. Free."
+        },
+        "hotel": {
+            "title": "Room Thirteen",
+            "text": "The snow has closed the road and you have the night shift. At two in the morning a bell rings for room 13. The hotel has no room 13.",
+            "tag": "Ten puzzles. Free.",
+            "lit": "rooms lit"
+        },
+        "shots": "Look around the app",
+        "disguise": {
+            "title": "One message, many disguises",
+            "text": "Keep scrolling to change how it’s hidden, or type your own.",
+            "still": "Pick how to hide it, or type your own.",
+            "label": "Your message",
+            "sample": "MEET ME AT MIDNIGHT",
+            "names": [
+                "In plain sight",
+                "Caesar cipher",
+                "Atbash",
+                "Numbers",
+                "Morse code",
+                "Binary"
+            ],
+            "hints": [
+                "Nothing is hidden yet.",
+                "Every letter moves three places forward.",
+                "The alphabet is folded in half. A becomes Z.",
+                "A is 1, B is 2, all the way to 26.",
+                "Dots and dashes.",
+                "Each letter becomes five zeros and ones."
+            ]
+        },
+        "last": {
+            "title": "Your turn",
+            "text": "Same trick as the top of the page. Slide until the letters make sense.",
+            "code": "ZHOO GRQH",
+            "label": "Move the letters back",
+            "right": "That’s it. The next one is waiting in the app.",
+            "facts": [
+                [
+                    "305",
+                    "puzzles in themed packs"
+                ],
+                [
+                    "13",
+                    "packs that are free"
+                ],
+                [
+                    "18",
+                    "ciphers to learn"
+                ]
+            ]
+        },
+        "details": "About the project"
+    },
+    "fr-CA": {
+        "start": "Défilez pour percer le code",
+        "intro": "Un jeu Android, en anglais, avec un nouveau code à percer chaque jour.",
+        "shift": "Décalage",
+        "play": "Sur Google Play",
+        "features": [
+            {
+                "screen": "main-screen",
+                "title": "Un nouveau code par jour",
+                "text": "Cinq essais, jusqu’à trois indices et une série à protéger. Un jour manqué? Un gel peut la sauver.",
+                "alt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine"
+            },
+            {
+                "screen": "challenge",
+                "title": "De vrais décors à explorer",
+                "text": "Glissez dans une cour gelée. Ouvrez un coffre. Chronométrez trois bouées dans le noir.",
+                "alt": "Énigme The Courtyard avec des lettres sur une grille de glace et des rochers enneigés"
+            },
+            {
+                "screen": "cosmos",
+                "title": "Chaque solution allume une lumière",
+                "text": "Une étoile rejoint sa constellation, une pièce retrouve sa lampe. Chaque collection est une image à terminer en jouant.",
+                "alt": "Niveaux de Cosmos reliés en constellation, dont huit résolus sur douze"
+            },
+            {
+                "screen": "widget",
+                "title": "Une flamme sur l’écran d’accueil",
+                "text": "Le widget montre l’énigme du jour et votre semaine. La flamme ne brûle qu’une fois que vous avez joué.",
+                "alt": "Quatre formats du widget Cipher avec l’énigme du jour, une série active et une série gelée"
+            }
+        ],
+        "tide": {
+            "title": "The Lowest Tide",
+            "lines": [
+                "Tous les soixante ans, la mer rend un village.",
+                "Votre grand-mère y est allée la dernière fois et vous a laissé une piste.",
+                "Sonnez la cloche. Revenez avant l’eau."
+            ],
+            "tag": "Dix énigmes gratuites."
+        },
+        "hotel": {
+            "title": "Room Thirteen",
+            "text": "La neige a fermé la route et vous travaillez de nuit. À deux heures du matin, une sonnette retentit pour la chambre 13. L’hôtel n’a pas de chambre 13.",
+            "tag": "Dix énigmes gratuites.",
+            "lit": "pièces éclairées"
+        },
+        "shots": "Visitez l’application",
+        "disguise": {
+            "title": "Un message, plusieurs déguisements",
+            "text": "Continuez à défiler pour changer de cachette, ou écrivez votre message.",
+            "still": "Choisissez une cachette ou écrivez votre message.",
+            "label": "Votre message",
+            "sample": "RENDEZ VOUS A MINUIT",
+            "names": [
+                "À découvert",
+                "Code de César",
+                "Atbash",
+                "Nombres",
+                "Morse",
+                "Binaire"
+            ],
+            "hints": [
+                "Rien n’est encore caché.",
+                "Chaque lettre avance de trois places.",
+                "L’alphabet est plié en deux. A devient Z.",
+                "A vaut 1, B vaut 2, jusqu’à 26.",
+                "Des points et des traits.",
+                "Chaque lettre devient cinq zéros et uns."
+            ]
+        },
+        "last": {
+            "title": "À vous de jouer",
+            "text": "Même principe qu’en haut de la page. Glissez jusqu’à ce que les lettres aient un sens.",
+            "code": "EUDYR",
+            "label": "Reculer les lettres",
+            "right": "C’est ça! Le prochain vous attend dans l’application.",
+            "facts": [
+                [
+                    "305",
+                    "énigmes dans les collections"
+                ],
+                [
+                    "13",
+                    "collections gratuites"
+                ],
+                [
+                    "18",
+                    "codes à apprendre"
+                ]
+            ]
+        },
+        "details": "À propos du projet"
+    }
+}

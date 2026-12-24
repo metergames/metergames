@@ -304,119 +304,6 @@ if (cipherImages.length) {
     }
 }
 
-const cipherShots = document.querySelector(".cipher-shots");
-if (cipherShots) {
-    const controls = document.querySelector(".cipher-paging");
-    const previous = controls.querySelector('[data-direction="prev"]');
-    const next = controls.querySelector('[data-direction="next"]');
-    const count = controls.querySelector("span");
-    const cards = Array.from(cipherShots.children);
-    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-    const pageSize = () => Number(getComputedStyle(cipherShots).getPropertyValue("--columns"));
-    const update = () => {
-        const size = pageSize();
-        const first = Math.max(0, Math.min(Math.round(cipherShots.scrollLeft / step()), cards.length - size));
-        const last = first + size;
-        const label = `${first + 1}${size > 1 ? "–" + last : ""} / ${cards.length}`;
-        if (count.textContent !== label) {
-            count.textContent = label;
-            cards.forEach((card, i) => card.toggleAttribute("data-preview", i < first || i >= last));
-        }
-        previous.disabled = cipherShots.scrollLeft < 1;
-        next.disabled = cipherShots.scrollLeft + cipherShots.clientWidth >= cipherShots.scrollWidth - 1;
-    };
-    const move = (by) => cipherShots.scrollBy({ left: by * step() });
-    previous.addEventListener("click", () => move(-pageSize()));
-    next.addEventListener("click", () => move(pageSize()));
-    cipherShots.addEventListener("keydown", (event) => {
-        if (event.altKey || event.ctrlKey || event.metaKey) return;
-        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
-        const target = event.key === "ArrowLeft" ? "previousElementSibling" : "nextElementSibling";
-        const card = event.target.closest("figure")?.[target];
-        if (card) {
-            event.preventDefault();
-            card.querySelector("a").focus({ preventScroll: true });
-            card.scrollIntoView({ block: "nearest", inline: "nearest" });
-        }
-    });
-    // A wheel turn over the screenshots moves through them, one per notch. A turn that
-    // started elsewhere on the page keeps scrolling the page, and so does one past either end.
-    let lastWheel = 0;
-    let fresh = true;
-    let turning = false;
-    let turned = 0;
-    let target = 0;
-    window.addEventListener("wheel", (event) => {
-        fresh = event.timeStamp - lastWheel > 220;
-        lastWheel = event.timeStamp;
-    }, { capture: true, passive: true });
-    cipherShots.addEventListener("wheel", (event) => {
-        const box = cards[0].querySelector(".gallery-link").getBoundingClientRect();
-        const over = event.clientY <= box.bottom;
-        const inView = box.top > -box.height * 0.2 && box.top < window.innerHeight * 0.6;
-        const left = cipherShots.scrollLeft;
-        const room = event.deltaY > 0 ? left + cipherShots.clientWidth < cipherShots.scrollWidth - 1 : left > 1;
-        if (fresh) {
-            turning = over && inView && room;
-            turned = 0;
-            target = Math.round(left / step());
-        }
-        if (!turning || !over || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
-        event.preventDefault();
-        turned += event.deltaY * (event.deltaMode ? 40 : 1);
-        const cardsTurned = Math.trunc(turned / 60);
-        if (!cardsTurned) return;
-        turned = 0;
-        target = Math.max(0, Math.min(target + Math.sign(cardsTurned), cards.length - pageSize()));
-        cipherShots.scrollTo({ left: target * step() });
-    }, { passive: false });
-
-    // Touch and trackpads scroll natively. This gives a mouse the same drag.
-    let drag = null;
-    let settling = 0;
-    cipherShots.addEventListener("dragstart", (event) => event.preventDefault());
-    cipherShots.addEventListener("pointerdown", (event) => {
-        if (event.pointerType !== "mouse" || event.button !== 0) return;
-        drag = { x: event.clientX, left: cipherShots.scrollLeft, speed: 0, at: event.timeStamp, last: event.clientX, moved: false };
-    });
-    window.addEventListener("pointermove", (event) => {
-        if (!drag) return;
-        if (!drag.moved) {
-            if (Math.abs(event.clientX - drag.x) < 6) return;
-            drag.moved = true;
-            clearTimeout(settling);
-            cipherShots.dataset.dragging = "";
-        }
-        const elapsed = Math.max(1, event.timeStamp - drag.at);
-        drag.speed = drag.speed * 0.6 + ((event.clientX - drag.last) / elapsed) * 0.4;
-        drag.at = event.timeStamp;
-        drag.last = event.clientX;
-        cipherShots.scrollLeft = drag.left - (event.clientX - drag.x);
-    });
-    const drop = (event) => {
-        const { moved, speed, at } = drag ?? {};
-        drag = null;
-        if (!moved) return;
-        // A drag ends on a screenshot without opening it.
-        window.addEventListener("click", (click) => {
-            click.preventDefault();
-            click.stopPropagation();
-        }, { capture: true, once: true, signal: AbortSignal.timeout(80) });
-        const throwBy = event.timeStamp - at < 80 ? speed * 220 : 0;
-        const card = Math.max(0, Math.min(Math.round((cipherShots.scrollLeft - throwBy) / step()), cards.length - pageSize()));
-        cipherShots.dataset.dragging = "settling";
-        cipherShots.scrollTo({ left: card * step() });
-        settling = setTimeout(() => delete cipherShots.dataset.dragging, 700);
-    };
-    window.addEventListener("pointerup", drop);
-    window.addEventListener("pointercancel", drop);
-
-    controls.hidden = false;
-    cipherShots.addEventListener("scroll", update, { passive: true });
-    new ResizeObserver(update).observe(cipherShots);
-    update();
-}
-
 if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "undefined") {
     const dialog = document.createElement("dialog");
     dialog.className = "lightbox";
@@ -493,7 +380,7 @@ if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "und
         event.preventDefault();
         shut();
     });
-    if (cipherShots) {
+    if (document.querySelector(".cipher-shots")) {
         dialog.addEventListener("click", (event) => {
             if (event.target === dialog) shut();
         });
