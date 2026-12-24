@@ -4,7 +4,7 @@
     "kind": "games",
     "name": "Cipher",
     "category": "Android puzzle game",
-    "summary": "Crack a daily code or follow a trail of clues through 18 puzzles in two free story packs. Play offline on Android, with no account required.",
+    "summary": "Crack a daily code or follow a trail of clues through 38 puzzles in four free story packs. Play offline on Android, with no account required.",
     "featured": true,
     "showcaseOrder": 2,
     "cover": "cipher/dark/main-screen.webp",
@@ -18,18 +18,22 @@
     "context": "Independent project",
     "slides": [
       { "title": "Daily challenge", "text": "Set a weekly goal and keep your streak going with a daily puzzle, an archive pick or a pack level.", "themeImage": "main-screen", "alt": "Home showing the daily challenge, streak and weekly goal", "width": 1080, "height": 2424 },
-      { "title": "The Lost Line", "text": "A train arrives forty years late. Use the timetable to find the trips that left before 7 p.m.", "themeImage": "challenge", "alt": "The Stopped Watch puzzle with arrival times and trip durations", "width": 1080, "height": 2424 },
+      { "title": "Room Thirteen", "text": "A bell rings for a hotel room that doesn’t exist. Search the building and light it up room by room.", "themeImage": "puzzle-pack", "alt": "Snow-covered hotel with six solved rooms lit and The Safe up next", "width": 1080, "height": 2424 },
+      { "title": "Illustrated boards", "text": "Slide across an icy courtyard, crack a safe or cross the sand before the tide returns.", "themeImage": "challenge", "alt": "The Courtyard puzzle with letters on a grid of ice and snow-capped rocks", "width": 1080, "height": 2424 },
+      { "title": "Pack artwork", "text": "Finish a level and watch its piece fall into place. In Cosmos, each solve adds a star.", "themeImage": "cosmos", "alt": "Cosmos levels joined into a constellation, with eight of twelve solved", "width": 1080, "height": 2424 },
+      { "title": "Home Screen widget", "text": "See today’s puzzle, your streak and your week at a glance. Resize it to fit your Home Screen.", "themeImage": "widget", "alt": "Four versions of the Cipher widget with the daily puzzle, a lit streak and a frozen one", "width": 1080, "height": 2424 },
       { "title": "Daily archive", "text": "Filter puzzles by progress. With Pro, replay completed challenges and explore the full archive.", "themeImage": "archive", "alt": "Daily archive with progress filters, results and Pro replay buttons", "width": 1080, "height": 2424 },
       { "title": "Stats", "text": "Compare solve times and track your next milestone across daily puzzles and packs.", "themeImage": "stats", "alt": "Stats with a four-day streak, progress toward 50 solves and a chart of recent puzzles", "width": 1080, "height": 2424 },
-      { "title": "The Midnight Gallery", "text": "A painting vanishes without setting off an alarm. Follow ten clues through the museum.", "themeImage": "puzzle-pack", "alt": "The Midnight Gallery briefing and the first puzzle in the museum", "width": 1080, "height": 2424 },
       { "title": "Working notes", "text": "Jot down a hunch or check a calculation. Your notes stay with each puzzle after you solve it.", "themeImage": "notes", "alt": "Working notes with two departure calculations and tabs for the alphabet and calculator", "width": 1080, "height": 2424 },
       { "title": "Your first code", "text": "Try the guided puzzle with free hints, then warm up with three puzzles in Starter Mix.", "themeImage": "completed-challenge", "alt": "Solved tutorial with the explanation and an invitation to start the warm-up", "width": 1080, "height": 2424 },
       { "title": "Interactive lessons", "text": "Change an example, see the result and try the same technique in a puzzle.", "themeImage": "learn", "alt": "Learn screen with lessons and the Cipher Toolbox", "width": 1080, "height": 2424 }
     ],
     "notes": [
       {
-        "title": "Two free mysteries",
+        "title": "Four free mysteries",
         "items": [
+          { "label": "Room Thirteen", "text": "You have the night shift in a snowed-in hotel when a bell rings for a room that doesn’t exist. Ten puzzles lead you from the front desk to a little door in the attic." },
+          { "label": "The Lowest Tide", "text": "Every sixty years, the sea uncovers a drowned village. Follow your grandmother’s trail through ten puzzles and ring the bell before the water returns." },
           { "label": "The Midnight Gallery", "text": "A painting disappears after closing time. Follow the trail from a torn floor plan to the artist’s clock. Ten rooms take you from Easy to Hard." },
           { "label": "The Lost Line", "text": "A train arrives forty years late. Piece together a timetable, operate the signals and find a route home across three Medium and five Hard puzzles." }
         ]
@@ -39,7 +43,8 @@
         "items": [
           { "label": "First steps", "text": "Try the guided puzzle with free hints, then play a three-puzzle warm-up in Starter Mix." },
           { "label": "Daily challenge", "text": "You have five attempts and up to three hints. Come back to your result, explanation and notes from Home." },
-          { "label": "Weekly goals", "text": "Choose how many days to play. Solving a daily, archive or pack puzzle counts once for that day." }
+          { "label": "Weekly goals", "text": "Choose how many days to play. Solving a daily, archive or pack puzzle counts once for that day." },
+          { "label": "Streaks and reminders", "text": "Add the widget to your Home Screen or get a new reminder each day. Streak freezes can cover several missed days in a row." }
         ]
       },
       {
@@ -53,8 +58,8 @@
       {
         "title": "What’s free and what Pro adds",
         "items": [
-          { "label": "Free play", "text": "Play the daily challenge, the past seven days and 11 free packs. Each of the 10 premium packs has a free sample." },
-          { "label": "Cipher Pro", "text": "Unlock all 21 packs, the full archive, unlimited hints, advanced stats and the toolbox. Play without ads with a monthly, yearly or lifetime plan." },
+          { "label": "Free play", "text": "Play the daily challenge, the past seven days and 13 free packs. Each of the 10 premium packs has a free sample." },
+          { "label": "Cipher Pro", "text": "Unlock all 23 packs, the full archive, unlimited hints, advanced stats and the toolbox. Play without ads with a monthly, yearly or lifetime plan." },
           { "label": "Other options", "text": "Get individual packs, the pack bundle, hint tokens or ad removal separately. Restore purchases under Settings → Help." }
         ]
       },

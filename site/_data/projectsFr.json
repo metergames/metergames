@@ -1,25 +1,29 @@
 {
   "cipher": {
     "category": "Jeu d’énigmes pour Android",
-    "summary": "Déchiffrez un message par jour ou résolvez 18 énigmes dans deux aventures gratuites. Le jeu est en anglais et fonctionne hors ligne sur Android.",
+    "summary": "Déchiffrez un message par jour ou résolvez 38 énigmes dans quatre aventures gratuites. Le jeu est en anglais et fonctionne hors ligne sur Android.",
     "coverAlt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine",
     "actionLabel": "Sur Google Play",
     "contribution": "Conception des énigmes, développement Android et publication",
     "context": "Projet indépendant",
     "slides": [
       { "title": "Défi du jour", "text": "Fixez un objectif et prolongez votre série avec une énigme du jour, des archives ou d’une collection.", "alt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine" },
-      { "title": "The Lost Line", "text": "Un train arrive avec quarante ans de retard. Retrouvez les départs qui ont eu lieu avant 19 h.", "alt": "Énigme The Stopped Watch avec les heures d’arrivée et la durée des trajets" },
+      { "title": "Room Thirteen", "text": "Une sonnette retentit pour une chambre qui n’existe pas. Fouillez l’hôtel et éclairez-le pièce par pièce.", "alt": "Hôtel enneigé avec six pièces éclairées et The Safe comme prochaine énigme" },
+      { "title": "Énigmes illustrées", "text": "Glissez dans une cour gelée, ouvrez un coffre ou traversez la plage avant le retour de la marée.", "alt": "Énigme The Courtyard avec des lettres sur une grille de glace et des rochers enneigés" },
+      { "title": "Collections illustrées", "text": "Terminez un niveau et voyez l’image se compléter. Dans Cosmos, chaque énigme résolue ajoute une étoile.", "alt": "Niveaux de Cosmos reliés en constellation, dont huit résolus sur douze" },
+      { "title": "Widget", "text": "Gardez l’énigme du jour, votre série et votre semaine à l’écran d’accueil. Ajustez la taille à votre goût.", "alt": "Quatre formats du widget Cipher avec l’énigme du jour, une série active et une série gelée" },
       { "title": "Archives", "text": "Filtrez les défis par progression. Avec Pro, rejouez les défis terminés et accédez à toutes les archives.", "alt": "Archives avec filtres, résultats et boutons de reprise Pro" },
       { "title": "Statistiques", "text": "Comparez vos temps et suivez votre taux de réussite dans les défis du jour et les collections.", "alt": "Statistiques avec une série de quatre jours, la progression vers 50 énigmes et un graphique des résultats récents" },
-      { "title": "The Midnight Gallery", "text": "Un tableau disparaît sans déclencher l’alarme. Suivez dix indices à travers le musée.", "alt": "Introduction de The Midnight Gallery et première énigme du musée" },
       { "title": "Bloc-notes", "text": "Notez vos pistes et vérifiez un calcul. Vos notes restent liées à l’énigme, même après la résolution.", "alt": "Bloc-notes avec deux calculs de départ et des onglets pour l’alphabet et la calculatrice" },
       { "title": "Premier code", "text": "Essayez le défi guidé avec des indices gratuits, puis passez aux trois exercices de Starter Mix.", "alt": "Solution du tutoriel et invitation à commencer les exercices" },
       { "title": "Leçons interactives", "text": "Modifiez un exemple, observez le résultat et essayez la même technique dans une énigme.", "alt": "Écran des leçons et boîte à outils de Cipher" }
     ],
     "notes": [
       {
-        "title": "Deux aventures gratuites",
+        "title": "Quatre aventures gratuites",
         "items": [
+          { "label": "Room Thirteen", "text": "Vous travaillez de nuit dans un hôtel isolé par la neige quand une sonnette retentit pour une chambre qui n’existe pas. Dix énigmes vous mènent de la réception à une petite porte sous les toits." },
+          { "label": "The Lowest Tide", "text": "Tous les soixante ans, la mer découvre un village englouti. Suivez la piste laissée par votre grand-mère à travers dix énigmes et sonnez la cloche avant le retour de l’eau." },
           { "label": "The Midnight Gallery", "text": "Un tableau disparaît après la fermeture du musée. D’un plan déchiré à l’horloge de l’artiste, traversez dix salles de difficulté croissante." },
           { "label": "The Lost Line", "text": "Un train arrive avec quarante ans de retard. Reconstituez un horaire, actionnez les signaux et retrouvez le chemin du retour en trois énigmes intermédiaires et cinq difficiles." }
         ]
@@ -29,7 +33,8 @@
         "items": [
           { "label": "Premiers pas", "text": "Essayez l’énigme guidée avec des indices gratuits, puis faites trois exercices dans Starter Mix." },
           { "label": "Défi du jour", "text": "Vous avez cinq essais et jusqu’à trois indices. Retrouvez votre résultat, l’explication et vos notes à l’accueil." },
-          { "label": "Objectif de la semaine", "text": "Choisissez le nombre de jours où jouer. Une énigme résolue dans le défi du jour, les archives ou une collection suffit pour la journée." }
+          { "label": "Objectif de la semaine", "text": "Choisissez le nombre de jours où jouer. Une énigme résolue dans le défi du jour, les archives ou une collection suffit pour la journée." },
+          { "label": "Séries et rappels", "text": "Ajoutez le widget à l’écran d’accueil ou recevez un rappel différent chaque jour. Les gels peuvent protéger votre série plusieurs jours de suite." }
         ]
       },
       {
@@ -43,8 +48,8 @@
       {
         "title": "Version gratuite et avantages Pro",
         "items": [
-          { "label": "Accès gratuit", "text": "Jouez au défi du jour, aux sept jours précédents et aux 11 collections gratuites. Chacune des 10 collections payantes offre un aperçu jouable." },
-          { "label": "Cipher Pro", "text": "Débloquez les 21 collections, toutes les archives, les indices illimités, les statistiques avancées et la boîte à outils. Jouez sans publicité avec un forfait mensuel, annuel ou à vie." },
+          { "label": "Accès gratuit", "text": "Jouez au défi du jour, aux sept jours précédents et aux 13 collections gratuites. Chacune des 10 collections payantes offre un aperçu jouable." },
+          { "label": "Cipher Pro", "text": "Débloquez les 23 collections, toutes les archives, les indices illimités, les statistiques avancées et la boîte à outils. Jouez sans publicité avec un forfait mensuel, annuel ou à vie." },
           { "label": "Autres options", "text": "Achetez une collection, l’ensemble des collections, des indices ou la suppression des publicités séparément. Restaurez vos achats dans Settings → Help." }
         ]
       },
