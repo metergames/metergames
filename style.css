@@ -337,6 +337,9 @@ section[id] { scroll-margin-top: 1.75rem; }
     scroll-snap-type: x mandatory;
 }
 .cipher-shots figure { scroll-snap-align: start; margin: 0; min-width: 0; }
+.cipher-shots[data-dragging] { scroll-snap-type: none; }
+.cipher-shots[data-dragging=""] { scroll-behavior: auto; cursor: grabbing; user-select: none; }
+.cipher-shots[data-dragging=""] .gallery-link { cursor: grabbing; }
 .cipher-gallery:has(.cipher-paging:not([hidden])) .cipher-shots { scrollbar-width: none; }
 .cipher-shots .gallery-link {
     display: block;
@@ -379,12 +382,20 @@ section[id] { scroll-margin-top: 1.75rem; }
 }
 
 .lightbox { width: min(92vw, 1100px); max-height: 91vh; padding: .65rem; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--ink); }
-.lightbox::backdrop { background: #090b08d9; }
+.lightbox { overflow: visible; background: transparent; border-color: transparent; }
+.lightbox[data-shown] { background: var(--surface); border-color: var(--line); }
+.lightbox::backdrop { background: #090b08d9; opacity: 0; }
+.lightbox[data-shown]::backdrop { opacity: 1; }
+.lightbox form { opacity: 0; }
+.lightbox[data-shown] form { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+    .lightbox, .lightbox::backdrop, .lightbox form { transition: background-color .28s ease, border-color .28s ease, opacity .28s ease; }
+}
 .lightbox form { display: flex; justify-content: end; margin-bottom: .5rem; }
 .lightbox img { width: 100%; height: min(70vh, 800px); object-fit: contain; }
 
 body:has(.cipher-gallery) .lightbox { width: fit-content; max-width: 96vw; }
-body:has(.cipher-gallery) .lightbox img { width: auto; max-width: calc(96vw - 1.5rem); height: auto; max-height: calc(90dvh - 5rem); }
+body:has(.cipher-gallery) .lightbox img { width: auto; max-width: calc(96vw - 1.5rem); height: auto; max-height: calc(90dvh - 5rem); border-radius: 10.5% / 4.7%; }
 
 .changelog-section h2 { margin-bottom: 1rem; }
 .changelog-box { display: grid; gap: .75rem; }
