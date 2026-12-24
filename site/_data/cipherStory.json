@@ -18,12 +18,6 @@
                 "alt": "The Courtyard puzzle with letters on a grid of ice and snow-capped rocks"
             },
             {
-                "screen": "cosmos",
-                "title": "Each solve lights something up",
-                "text": "A star joins its constellation, a room gets its light back. Every pack is a picture you finish by playing.",
-                "alt": "Cosmos levels joined into a constellation, with eight of twelve solved"
-            },
-            {
                 "screen": "widget",
                 "title": "A flame on your Home Screen",
                 "text": "The widget shows today’s puzzle and your week. The flame only burns once you’ve played.",
@@ -46,29 +40,6 @@
             "lit": "rooms lit"
         },
         "shots": "Look around the app",
-        "disguise": {
-            "title": "One message, many disguises",
-            "text": "Keep scrolling to change how it’s hidden, or type your own.",
-            "still": "Pick how to hide it, or type your own.",
-            "label": "Your message",
-            "sample": "MEET ME AT MIDNIGHT",
-            "names": [
-                "In plain sight",
-                "Caesar cipher",
-                "Atbash",
-                "Numbers",
-                "Morse code",
-                "Binary"
-            ],
-            "hints": [
-                "Nothing is hidden yet.",
-                "Every letter moves three places forward.",
-                "The alphabet is folded in half. A becomes Z.",
-                "A is 1, B is 2, all the way to 26.",
-                "Dots and dashes.",
-                "Each letter becomes five zeros and ones."
-            ]
-        },
         "last": {
             "title": "Your turn",
             "text": "Same trick as the top of the page. Slide until the letters make sense.",
@@ -111,12 +82,6 @@
                 "alt": "Énigme The Courtyard avec des lettres sur une grille de glace et des rochers enneigés"
             },
             {
-                "screen": "cosmos",
-                "title": "Chaque solution allume une lumière",
-                "text": "Une étoile rejoint sa constellation, une pièce retrouve sa lampe. Chaque collection est une image à terminer en jouant.",
-                "alt": "Niveaux de Cosmos reliés en constellation, dont huit résolus sur douze"
-            },
-            {
                 "screen": "widget",
                 "title": "Une flamme sur l’écran d’accueil",
                 "text": "Le widget montre l’énigme du jour et votre semaine. La flamme ne brûle qu’une fois que vous avez joué.",
@@ -139,29 +104,6 @@
             "lit": "pièces éclairées"
         },
         "shots": "Visitez l’application",
-        "disguise": {
-            "title": "Un message, plusieurs déguisements",
-            "text": "Continuez à défiler pour changer de cachette, ou écrivez votre message.",
-            "still": "Choisissez une cachette ou écrivez votre message.",
-            "label": "Votre message",
-            "sample": "RENDEZ VOUS A MINUIT",
-            "names": [
-                "À découvert",
-                "Code de César",
-                "Atbash",
-                "Nombres",
-                "Morse",
-                "Binaire"
-            ],
-            "hints": [
-                "Rien n’est encore caché.",
-                "Chaque lettre avance de trois places.",
-                "L’alphabet est plié en deux. A devient Z.",
-                "A vaut 1, B vaut 2, jusqu’à 26.",
-                "Des points et des traits.",
-                "Chaque lettre devient cinq zéros et uns."
-            ]
-        },
         "last": {
             "title": "À vous de jouer",
             "text": "Même principe qu’en haut de la page. Glissez jusqu’à ce que les lettres aient un sens.",
