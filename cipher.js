@@ -214,9 +214,17 @@ function innScene(root) {
     const middles = [[0.28, 0.89], [0.72, 0.89], [0.72, 0.734], [0.28, 0.734], [0.28, 0.576], [0.72, 0.576], [0.72, 0.42], [0.28, 0.42], [0.5, 0.274], [0.5, 0.14]];
     const first = 0.55;
     const each = 0.27;
+    let measured = "";
+    let crowded = false;
 
     return (t) => {
         const small = narrow();
+        // On a short window the story makes way for the counter below it. The font decides how many lines it takes.
+        const size = `${view.w} ${view.h} ${document.fonts.status}`;
+        if (size !== measured) {
+            measured = size;
+            crowded = small || text.offsetTop + text.offsetHeight + 16 > Math.min(names[0].parentElement.offsetTop, tag.offsetTop);
+        }
         const width = small ? view.w * 1.7 : Math.min(view.w * 0.6, view.h * 1.05);
         hotel.style.width = `${width}px`;
         const height = (width * 1560) / 860;
@@ -242,7 +250,7 @@ function innScene(root) {
         rooms.forEach((room, i) => room.classList.toggle("is-lit", i < lit));
         names.forEach((name, i) => name.classList.toggle("is-now", i === lit - 1 && !out));
         if (count.textContent !== String(lit)) count.textContent = lit;
-        const told = small ? 1 - span(t, first - 0.12, first) : 1;
+        const told = crowded ? 1 - span(t, first - 0.17, first - 0.05) : 1;
         show(text, span(t, -0.2, 0.05) * told);
         show(counter, span(t, first - 0.05, first + 0.08));
         show(tag, span(out, 0.6, 1));

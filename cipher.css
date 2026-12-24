@@ -29,7 +29,7 @@
 .moving .stage { height: 514vh; margin-top: -86px; }
 .moving .hero { position: absolute; inset: 0; justify-content: center; padding-block: 86px 6vh; }
 .moving .hero-start { display: flex; align-items: center; gap: .9rem; margin-top: 2.5vh; color: var(--muted); font-size: .95rem; }
-.hero-shift { color: var(--accent-text); font-weight: 650; }
+.hero-shift { color: var(--accent-text); font-weight: 650; white-space: nowrap; }
 .hero-shift b { display: inline-block; min-width: 1ch; font-variant-numeric: tabular-nums; }
 .hero-start i { width: 22px; height: 36px; border: 2px solid currentColor; border-radius: 12px; }
 .hero-start i::after { content: ""; display: block; width: 4px; height: 8px; margin: 5px auto; border-radius: 2px; background: var(--accent-text); animation: wheel-turn 1.7s infinite; }
@@ -190,19 +190,19 @@
     .moving .feature p { margin-top: .6rem; }
     .moving .feature h2 { font-size: clamp(1.9rem, 8.4vw, 2.6rem); }
     .tale h2 { max-width: none; font-size: clamp(2.7rem, 13vw, 4rem); }
-    .moving .tale { padding-top: 10vh; }
+    .moving .tale { padding-top: max(10vh, 4.7rem); }
     .sky .sky-moon { inset: 27% 4% auto auto; }
     .inn .tale > * { max-width: 34ch; }
     .inn .tale::before { inset: 0 -50vw auto; width: auto; height: 62vh; background: linear-gradient(#0a2136 45%, transparent); opacity: .92; }
     .inn .pin { min-height: 1250px; }
     .hotel { left: 50%; width: 330px; margin-left: -165px; }
     .moving .hotel { margin-left: 0; }
-    .moving .inn .tale { padding-top: 9vh; }
+    .moving .inn .tale { --top: max(9vh, 4.7rem); padding-top: var(--top); --under: calc(var(--top) + clamp(2.7rem, 13vw, 4rem) * 1.05 + 1.3rem); }
     .moving .inn-text { margin-top: .8rem; font-size: 1.08rem; }
-    .moving .inn-count { top: 17vh; bottom: auto; font-size: 1rem; }
+    .moving .inn-count { top: var(--under); bottom: auto; font-size: 1rem; }
     .inn-count b { font-size: 3.6rem; }
-    .moving .inn-rooms { top: 25.5vh; bottom: auto; }
-    .moving .inn .tale-tag { top: 25.5vh; bottom: auto; }
+    .moving .inn-rooms { top: calc(var(--under) + 4.6rem); bottom: auto; }
+    .moving .inn .tale-tag { top: calc(var(--under) + 4.6rem); bottom: auto; }
     .moving .cipher-shots { --shot: min(calc((100vh - 400px) * .4455), 72vw); }
     .gallery-top { padding-top: 4.6rem; }
     .has-dial .dial { grid-template-columns: 1fr auto; text-align: start; }
