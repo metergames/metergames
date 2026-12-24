@@ -1,0 +1,162 @@
+---
+layout: base.njk
+pagination:
+  data: cipherPages
+  size: 1
+  alias: entry
+permalink: "/{{ entry.ui.prefix }}cipher.html"
+story: true
+pageScript: cipher.js
+eleventyComputed:
+  title: "{{ entry.project.name }}"
+  description: "{{ entry.project.summary }}"
+  socialImage: "{{ entry.project.socialImage }}"
+---
+{% set project = entry.project %}
+{% set ui = entry.ui %}
+{% set tale = cipherStory[ui.lang] %}
+{% set shots = ui.assets + "images/cipher/dark/" %}
+{% macro playButton(more) %}<a class="button button-primary {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
+
+<div class="story-bar">
+    <div class="shell">
+        <img src="{{ ui.assets }}images/cipher/cipher-app-icon.webp" alt="" width="36" height="36">
+        <strong>Cipher</strong>
+        {{ playButton() }}
+    </div>
+</div>
+
+<section class="track stage" data-track="stage" aria-labelledby="cipher-title">
+    <div class="pin">
+        <div class="hero">
+            <h1 class="reels" id="cipher-title" aria-label="Cipher" data-code="CIPHER" data-shift="7"><span aria-hidden="true">CIPHER</span></h1>
+            <div class="hero-below">
+                <p class="hero-intro">{{ tale.intro }}</p>
+                {{ playButton() }}
+                <p class="hero-start" aria-hidden="true"><span class="hero-shift">{{ tale.shift }} <b>7</b></span>{{ tale.start }}<i></i></p>
+            </div>
+        </div>
+        <div class="washes" aria-hidden="true">{% for item in tale.features %}<i></i>{% endfor %}</div>
+        <div class="phone" aria-hidden="true">
+            {% for layer in range(0, 7) %}<div class="phone-edge" style="--z:{{ (layer - 3) * 3 }}px"></div>{% endfor %}
+            <div class="phone-back"><img src="{{ ui.assets }}images/cipher/cipher-app-icon.webp" alt="" width="120" height="120"><i></i></div>
+            <div class="phone-front"><div class="phone-night">{{ cipherArt.moon | safe }}</div></div>
+        </div>
+        <div class="features">
+            {% for item in tale.features %}
+            <article class="feature">
+                <img data-cipher-image="{{ item.screen }}" src="{{ shots }}{{ item.screen }}.webp" alt="{{ item.alt }}" width="1080" height="2424" decoding="async">
+                <div>
+                    <h2>{{ item.title }}</h2>
+                    <p>{{ item.text }}</p>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        <div class="curtain" aria-hidden="true"></div>
+    </div>
+</section>
+
+<section class="track tide" data-track="tide" aria-labelledby="tide-title">
+    <div class="pin">
+        <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="sky-moon">{{ cipherArt.moon | safe }}</div></div>
+        <div class="world" aria-hidden="true">
+            {{ cipherArt.cliffs | safe }}
+            {{ cipherArt.village | safe }}
+            <div class="bell">{{ cipherArt.bell | safe }}</div>
+            {% for spot in cipherArt.lanterns %}<i class="lantern" style="left:{{ spot[0] }}%;top:{{ spot[1] }}%"></i>{% endfor %}
+            <div class="sea"><div class="sea-edge">{{ cipherArt.waterEdge | safe }}{{ cipherArt.waterEdge | safe }}</div></div>
+        </div>
+        <div class="tale shell">
+            <h2 id="tide-title">{{ tale.tide.title }}</h2>
+            <div class="tale-lines">
+                {% for line in tale.tide.lines %}<p>{{ line }}</p>{% endfor %}
+            </div>
+            <p class="tale-tag">{{ tale.tide.tag }}</p>
+        </div>
+        <div class="curtain" aria-hidden="true"></div>
+    </div>
+</section>
+
+<section class="track inn" data-track="inn" aria-labelledby="inn-title">
+    <div class="pin">
+        <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="inn-hills">{{ cipherArt.mountains | safe }}</div></div>
+        <div class="hotel" aria-hidden="true">
+            <div class="hotel-ground"></div>
+            {{ cipherArt.roof | safe }}
+            <div class="hotel-walls"></div>
+            {% for room in cipherArt.rooms %}<div class="room room-{{ loop.index }}">{{ room[1] | safe }}<i></i></div>{% endfor %}
+        </div>
+        <canvas class="snow" aria-hidden="true"></canvas>
+        <div class="tale shell">
+            <h2 id="inn-title">{{ tale.hotel.title }}</h2>
+            <p class="inn-text">{{ tale.hotel.text }}</p>
+            <p class="inn-count" aria-hidden="true"><b>10</b><span>/ 10 {{ tale.hotel.lit }}</span></p>
+            <ol class="inn-rooms" aria-hidden="true">{% for room in cipherArt.rooms %}<li>{{ room[0] }}</li>{% endfor %}</ol>
+            <p class="tale-tag">{{ tale.hotel.tag }}</p>
+        </div>
+    </div>
+</section>
+
+<section class="track cipher-gallery" id="pitch" data-track="gallery" aria-labelledby="pitch-title">
+    <div class="pin">
+        <div class="shell gallery-top">
+            <h2 id="pitch-title">{{ tale.shots }}</h2>
+            <div class="gallery-themes" role="group" aria-label="{{ ui.galleryThemes }}" hidden>
+                <button type="button" data-gallery-theme="light" aria-pressed="false">{{ ui.light }}</button>
+                <button type="button" data-gallery-theme="dark" aria-pressed="true">{{ ui.dark }}</button>
+                <button type="button" data-gallery-theme="hacker" aria-pressed="false">Hacker</button>
+            </div>
+        </div>
+        <div class="cipher-shots">
+            {% for slide in project.slides %}
+            {% set image = shots + slide.themeImage + ".webp" %}
+            <figure>
+                <a class="gallery-link" href="{{ image }}" aria-label="{{ ui.enlarge }} · {{ slide.title }}">
+                    <img data-cipher-image="{{ slide.themeImage }}" src="{{ image }}" alt="{{ slide.alt }}" width="{{ slide.width }}" height="{{ slide.height }}" loading="lazy" decoding="async">
+                </a>
+                <figcaption>
+                    <h3>{{ slide.title }}</h3>
+                    <p>{{ slide.text }}</p>
+                </figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+        <div class="shell gallery-foot" aria-hidden="true"><i><b></b></i></div>
+    </div>
+</section>
+
+<section class="track disguise" data-track="disguise" aria-labelledby="disguise-title">
+    <div class="pin">
+        <div class="shell">
+            <h2 id="disguise-title">{{ tale.disguise.title }}</h2>
+            <p class="disguise-text"><span class="when-moving">{{ tale.disguise.text }}</span><span class="when-still">{{ tale.disguise.still }}</span></p>
+            <div class="disguise-names" role="group" aria-labelledby="disguise-title">
+                {% for name in tale.disguise.names %}<button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ name }}</button>{% endfor %}
+            </div>
+            <div class="cells" role="img" aria-label="{{ tale.disguise.sample }}">{{ tale.disguise.sample }}</div>
+            <p class="disguise-hint" aria-live="polite" data-hints="{{ tale.disguise.hints | dump }}">{{ tale.disguise.hints[0] }}</p>
+            <label class="disguise-input"><span>{{ tale.disguise.label }}</span><input id="disguise-message" type="text" maxlength="22" autocomplete="off" autocapitalize="characters" spellcheck="false" value="{{ tale.disguise.sample }}"></label>
+        </div>
+    </div>
+</section>
+
+<section class="last" aria-labelledby="last-title">
+    <div class="shell">
+        <h2 id="last-title">{{ tale.last.title }}</h2>
+        <p class="last-text">{{ tale.last.text }}</p>
+        <p class="reels last-code" data-code="{{ tale.last.code }}" data-shift="0"><span>{{ tale.last.code }}</span></p>
+        <label class="dial"><span>{{ tale.last.label }}</span><input id="last-dial" type="range" min="0" max="25" step="1" value="0"><output for="last-dial">0</output></label>
+        <p class="last-right" role="status" data-right="{{ tale.last.right }}"></p>
+        {{ playButton("button-large") }}
+        <dl class="last-facts">
+            {% for fact in tale.last.facts %}<div><dt>{{ fact[1] }}</dt><dd>{{ fact[0] }}</dd></div>{% endfor %}
+        </dl>
+    </div>
+</section>
+
+<section class="shell story-details project-detail detail-cipher" aria-labelledby="details-title">
+    <h2 id="details-title">{{ tale.details }}</h2>
+    {% include "project-notes.njk" %}
+    <div lang="en">{% include project.changelog %}</div>
+</section>
