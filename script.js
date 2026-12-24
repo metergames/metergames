@@ -339,6 +339,78 @@ if (cipherShots) {
             card.scrollIntoView({ block: "nearest", inline: "nearest" });
         }
     });
+    // A wheel turn over the screenshots moves through them, one per notch. A turn that
+    // started elsewhere on the page keeps scrolling the page, and so does one past either end.
+    let lastWheel = 0;
+    let fresh = true;
+    let turning = false;
+    let turned = 0;
+    let target = 0;
+    window.addEventListener("wheel", (event) => {
+        fresh = event.timeStamp - lastWheel > 220;
+        lastWheel = event.timeStamp;
+    }, { capture: true, passive: true });
+    cipherShots.addEventListener("wheel", (event) => {
+        const box = cards[0].querySelector(".gallery-link").getBoundingClientRect();
+        const over = event.clientY <= box.bottom;
+        const inView = box.top > -box.height * 0.2 && box.top < window.innerHeight * 0.6;
+        const left = cipherShots.scrollLeft;
+        const room = event.deltaY > 0 ? left + cipherShots.clientWidth < cipherShots.scrollWidth - 1 : left > 1;
+        if (fresh) {
+            turning = over && inView && room;
+            turned = 0;
+            target = Math.round(left / step());
+        }
+        if (!turning || !over || event.ctrlKey || event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        turned += event.deltaY * (event.deltaMode ? 40 : 1);
+        const cardsTurned = Math.trunc(turned / 60);
+        if (!cardsTurned) return;
+        turned = 0;
+        target = Math.max(0, Math.min(target + Math.sign(cardsTurned), cards.length - pageSize()));
+        cipherShots.scrollTo({ left: target * step() });
+    }, { passive: false });
+
+    // Touch and trackpads scroll natively. This gives a mouse the same drag.
+    let drag = null;
+    let settling = 0;
+    cipherShots.addEventListener("dragstart", (event) => event.preventDefault());
+    cipherShots.addEventListener("pointerdown", (event) => {
+        if (event.pointerType !== "mouse" || event.button !== 0) return;
+        drag = { x: event.clientX, left: cipherShots.scrollLeft, speed: 0, at: event.timeStamp, last: event.clientX, moved: false };
+    });
+    window.addEventListener("pointermove", (event) => {
+        if (!drag) return;
+        if (!drag.moved) {
+            if (Math.abs(event.clientX - drag.x) < 6) return;
+            drag.moved = true;
+            clearTimeout(settling);
+            cipherShots.dataset.dragging = "";
+        }
+        const elapsed = Math.max(1, event.timeStamp - drag.at);
+        drag.speed = drag.speed * 0.6 + ((event.clientX - drag.last) / elapsed) * 0.4;
+        drag.at = event.timeStamp;
+        drag.last = event.clientX;
+        cipherShots.scrollLeft = drag.left - (event.clientX - drag.x);
+    });
+    const drop = (event) => {
+        const { moved, speed, at } = drag ?? {};
+        drag = null;
+        if (!moved) return;
+        // A drag ends on a screenshot without opening it.
+        window.addEventListener("click", (click) => {
+            click.preventDefault();
+            click.stopPropagation();
+        }, { capture: true, once: true, signal: AbortSignal.timeout(80) });
+        const throwBy = event.timeStamp - at < 80 ? speed * 220 : 0;
+        const card = Math.max(0, Math.min(Math.round((cipherShots.scrollLeft - throwBy) / step()), cards.length - pageSize()));
+        cipherShots.dataset.dragging = "settling";
+        cipherShots.scrollTo({ left: card * step() });
+        settling = setTimeout(() => delete cipherShots.dataset.dragging, 700);
+    };
+    window.addEventListener("pointerup", drop);
+    window.addEventListener("pointercancel", drop);
+
     controls.hidden = false;
     cipherShots.addEventListener("scroll", update, { passive: true });
     new ResizeObserver(update).observe(cipherShots);
@@ -358,20 +430,81 @@ if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "und
     const image = dialog.querySelector("img");
     document.body.append(dialog);
 
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let source = null;
+    let closing = false;
+    // Where the picture itself is drawn, without the empty space beside it.
+    const pictureBox = (img) => {
+        const box = img.getBoundingClientRect();
+        const width = Math.min(box.width, box.height * (img.naturalWidth / img.naturalHeight || 1));
+        return { x: box.left + box.width / 2, y: box.top + box.height / 2, width };
+    };
+    const fly = (opening) => {
+        const from = pictureBox(source);
+        const to = pictureBox(image);
+        const small = {
+            transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) scale(${from.width / to.width})`,
+        };
+        const big = { transform: "none" };
+        return image.animate(opening ? [small, big] : [big, small], {
+            duration: opening ? 420 : 300,
+            easing: opening ? "cubic-bezier(.2, .85, .25, 1)" : "cubic-bezier(.4, 0, .2, 1)",
+            fill: opening ? "none" : "forwards",
+        });
+    };
+
+    const open = async (link) => {
+        source = link.querySelector("img");
+        image.src = link.href;
+        image.alt = source.alt;
+        image.style.opacity = "0";
+        dialog.showModal();
+        try { await image.decode(); } catch { /* The browser shows its own missing image. */ }
+        if (!dialog.open) return;
+        image.style.opacity = "";
+        dialog.dataset.shown = "";
+        if (still.matches || !source.naturalWidth) return;
+        source.style.visibility = "hidden";
+        fly(true);
+    };
+    const shut = async () => {
+        if (closing || !dialog.open) return;
+        closing = true;
+        delete dialog.dataset.shown;
+        if (!still.matches && source?.naturalWidth) {
+            for (const motion of image.getAnimations()) motion.cancel();
+            source.style.visibility = "hidden";
+            await fly(false).finished.catch(() => {});
+        }
+        dialog.close();
+    };
+
     document.addEventListener("click", (event) => {
         const link = event.target.closest(".gallery-link");
         if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        image.src = link.href;
-        image.alt = link.querySelector("img").alt;
-        dialog.showModal();
+        if (!dialog.open) open(link);
+    });
+    dialog.querySelector("form").addEventListener("submit", (event) => {
+        event.preventDefault();
+        shut();
+    });
+    dialog.addEventListener("cancel", (event) => {
+        event.preventDefault();
+        shut();
     });
     if (cipherShots) {
         dialog.addEventListener("click", (event) => {
-            if (event.target === dialog) dialog.close();
+            if (event.target === dialog) shut();
         });
     }
-    dialog.addEventListener("close", () => image.removeAttribute("src"));
+    dialog.addEventListener("close", () => {
+        if (source) source.style.visibility = "";
+        for (const motion of image.getAnimations()) motion.cancel();
+        image.removeAttribute("src");
+        delete dialog.dataset.shown;
+        closing = false;
+    });
 }
 
 const updates = document.querySelector(".changelog-box");
