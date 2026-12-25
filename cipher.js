@@ -84,6 +84,10 @@ const show = (element, opacity, transform) => {
     if (transform !== undefined) element.style.transform = transform;
 };
 
+// Seconds since the page opened. The letters roll in first, and scrolling can take over at any moment.
+const arrival = { now: 0, length: 1.35 };
+const landing = (i, from, to) => span(arrival.now, from + i * 0.07, to + i * 0.07);
+
 /* First the word turns into place, then the phone rises, spins from screen to screen and opens onto the sea. */
 function stageScene(root) {
     const hero = find(".hero", root);
@@ -107,7 +111,8 @@ function stageScene(root) {
     return (t) => {
         const turns = title.reels.map((_, i) => 7 * (1 - ease(span(t, 0.04 + i * 0.09, 0.5 + i * 0.09))));
         const solved = span(t, 0.85, 1);
-        title.draw(turns, 1 - solved);
+        title.draw(turns.map((turn, i) => turn + 1.4 * (1 - landing(i, 0.18, 0.88)) ** 3), (1 - solved) * span(arrival.now, 0.75, 1.35));
+        title.reels.forEach((reel, i) => (reel.style.opacity = landing(i, 0.18, 0.6)));
         word.style.color = `color-mix(in srgb, var(--ink) ${Math.round(solved * 100)}%, var(--accent-text))`;
         shift.textContent = Math.ceil(turns.reduce((sum, turn) => sum + turn, 0) / turns.length - 0.05);
         const rise = ease(span(t, 1.05, 1.9));
@@ -404,10 +409,17 @@ if (moving) {
     const last = find(".last");
     let frame = 0;
     let before = 0;
+    let opened = 0;
     const update = (time) => {
         const elapsed = Math.min(64, time - before);
         before = time;
         let settling = false;
+        if (arrival.now < arrival.length) {
+            opened ||= time;
+            // Back at a place further down, the page is simply there.
+            arrival.now = scrollY > view.h ? arrival.length : (time - opened) / 1000;
+            tracks[0].stale = settling = true;
+        }
         for (const track of tracks) {
             const box = track.element.getBoundingClientRect();
             const goal = clamp(-box.top / view.h, -1.2, box.height / view.h) / track.pace;
@@ -435,6 +447,10 @@ if (moving) {
         for (const track of tracks) track.stale = true;
         wake();
     });
-    new ResizeObserver(wake).observe(find(".cipher-shots"));
-    wake();
+    // The letters wait for their font, or they would change shape on the way in.
+    Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, 1200))]).then(() => {
+        document.documentElement.classList.add("arrives");
+        new ResizeObserver(wake).observe(find(".cipher-shots"));
+        wake();
+    });
 }
