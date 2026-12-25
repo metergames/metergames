@@ -1,12 +1,105 @@
 [
   {
+    "slug": "tightbay",
+    "kind": "games",
+    "name": "Tightbay",
+    "category": "Daily driving game",
+    "summary": "Back a trailer into one tight spot. There’s a new one every day, the same for everybody, and it runs right in your browser.",
+    "featured": true,
+    "showcaseOrder": 1,
+    "cover": "tightbay/slipway.webp",
+    "socialImage": "tightbay/social.jpg",
+    "coverAlt": "An orange pickup backs a small boat down a slipway between two wooden pontoons in a marina",
+    "width": 2000,
+    "height": 1250,
+    "action": {
+      "label": "Play at tightbay.com",
+      "url": "https://tightbay.com"
+    },
+    "stack": [
+      "TypeScript",
+      "Three.js",
+      "Vite",
+      "Cloudflare Workers",
+      "D1",
+      "Durable Objects"
+    ],
+    "contribution": "Game design, 3D graphics, physics, server and publishing",
+    "context": "Independent project, live since December 2026",
+    "notes": [
+      {
+        "title": "One spot a day, and plenty after",
+        "items": [
+          {
+            "label": "Daily level",
+            "text": "The same place, truck and trailer for everybody, with a leaderboard for the day and an archive of the days before."
+          },
+          {
+            "label": "Community levels",
+            "text": "Players build their own yards in the level maker, prove they can be parked, and share them with a code."
+          },
+          {
+            "label": "Races",
+            "text": "Open a room, send the link and race friends on the same level at the same time. No account needed to join."
+          },
+          {
+            "label": "Coins and a garage",
+            "text": "Each new daily level hides a coin off the quickest line. Coins buy paint, wheels and things to put on the roof."
+          }
+        ]
+      },
+      {
+        "title": "A leaderboard that can check itself",
+        "items": [
+          {
+            "label": "Same run, same result",
+            "text": "The physics moves in fixed steps and only uses arithmetic that comes out the same in every browser, down to the last bit."
+          },
+          {
+            "label": "Driven again",
+            "text": "A run is sent as its steering and pedals, not as a time. The server drives it again and works out the time by itself."
+          },
+          {
+            "label": "Nothing drawn decides",
+            "text": "What you hit and where you park are worked out on flat shapes. Graphics settings and frame rate never change a run."
+          }
+        ]
+      },
+      {
+        "title": "Built from scratch",
+        "items": [
+          {
+            "label": "Engines",
+            "text": "Each kind of truck has its own engine sound, made by a small simulator written for the game."
+          },
+          {
+            "label": "Places",
+            "text": "Marinas, farms, ports and old towns are all made in code, with evening, night, rain and snow."
+          },
+          {
+            "label": "Level lab",
+            "text": "A test driver parks every daily level before it goes out, then drives it with shaky hands to see how hard it is. It drew the forty lines at the top of this page."
+          },
+          {
+            "label": "Phones first",
+            "text": "Steering, pedals and camera work with two thumbs. The page opens with only what the menu needs and fetches the rest later."
+          }
+        ]
+      },
+      {
+        "title": "Checked before every update",
+        "text": "More than 2,000 unit and server tests, and about 500 checks in Chromium, Firefox and WebKit, run before anything goes live. The whole game is in English and French."
+      }
+    ]
+  },
+  {
     "slug": "cipher",
     "kind": "games",
     "name": "Cipher",
     "category": "Android puzzle game",
     "summary": "Crack a daily code or follow a trail of clues through 38 puzzles in four free story packs. Play offline on Android, with no account required.",
     "featured": true,
-    "showcaseOrder": 2,
+    "showcaseOrder": 3,
     "cover": "cipher/dark/main-screen.webp",
     "socialImage": "cipher/cipher-app-icon.webp",
     "coverAlt": "Home showing the daily challenge, streak and weekly goal",
@@ -78,7 +171,7 @@
   {
     "slug": "parker",
     "kind": "games",
-    "showcaseOrder": 1,
+    "showcaseOrder": 2,
     "name": "Parker",
     "category": "Unity game & editor tools",
     "summary": "A PC parking sim with distinct vehicle handling and a custom Unity tool that generates level layouts.",
@@ -128,7 +221,7 @@
   {
     "slug": "pitwall",
     "kind": "apps",
-    "showcaseOrder": 3,
+    "showcaseOrder": 4,
     "name": "Pit Wall",
     "category": "React web app",
     "summary": "A React dashboard I built to explore Formula 1 race results, driver standings, and past seasons.",

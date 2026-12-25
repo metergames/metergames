@@ -1,0 +1,113 @@
+---
+layout: base.njk
+pagination:
+  data: tightbayPages
+  size: 1
+  alias: entry
+permalink: "/{{ entry.ui.prefix }}tightbay.html"
+story: true
+storyStyle: tightbay.css
+pageScript: tightbay.js
+eleventyComputed:
+  title: "{{ entry.project.name }}"
+  description: "{{ entry.project.summary }}"
+  socialImage: "{{ entry.project.socialImage }}"
+---
+{% set project = entry.project %}
+{% set ui = entry.ui %}
+{% set tale = tightbayStory[ui.lang] %}
+{% set shots = ui.assets + "images/tightbay/" %}
+{% macro playButton(more) %}<a class="button button-primary {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
+
+<div class="story-bar">
+    <div class="shell">
+        <img src="{{ shots }}icon.svg" alt="" width="36" height="36">
+        <strong>Tightbay</strong>
+        {{ playButton() }}
+    </div>
+</div>
+
+<section class="track stage" aria-labelledby="tightbay-title">
+    <div class="pin">
+        <div class="lot" aria-hidden="true"></div>
+        <div class="hero">
+            <h1 id="tightbay-title">Tightbay</h1>
+            <div class="hero-below">
+                <p class="hero-intro">{{ tale.intro }}</p>
+                {{ playButton("button-large") }}
+                <p class="hero-start" aria-hidden="true">{{ tale.start }}<i></i></p>
+            </div>
+        </div>
+        <img class="street" src="{{ shots }}street.webp" alt="{{ tale.yard.label }}" width="2700" height="1650" loading="lazy" decoding="async">
+        <div class="hud" aria-hidden="true"><b class="hud-time">0.0</b><span class="hud-in"><b>0</b> {{ tale.in }}</span><span class="hud-out"><b>0</b> {{ tale.out }}</span></div>
+        <div class="beats shell">
+            {% for beat in tale.beats %}
+            <article class="beat">
+                <h2>{{ beat.title }}</h2>
+                <p>{{ beat.text }}</p>
+            </article>
+            {% endfor %}
+        </div>
+        <h2 class="places-title shell">{{ tale.places }}</h2>
+        <div class="places">
+            {% for stop in tale.stops %}
+            <figure class="place">
+                <picture>
+                    <source media="(max-aspect-ratio: 1/1)" srcset="{{ shots }}{{ stop.image }}-tall.webp" width="1000" height="1700">
+                    <img src="{{ shots }}{{ stop.image }}.webp" alt="{{ stop.alt }}" width="2000" height="1250" loading="lazy" decoding="async">
+                </picture>
+                <figcaption class="shell">
+                    <h3>{{ stop.title }}</h3>
+                    <p>{{ stop.text }}</p>
+                </figcaption>
+            </figure>
+            {% endfor %}
+        </div>
+        <svg class="mouth" aria-hidden="true"><polygon points="0,0"/></svg>
+    </div>
+</section>
+
+<section class="yard" aria-labelledby="yard-title">
+    <div class="shell">
+        <div class="yard-top">
+            <h2 id="yard-title">{{ tale.yard.title }}</h2>
+            <p>{{ tale.yard.text }}</p>
+        </div>
+        <div class="yard-game" data-words='{{ tale.yard | dump }}' hidden>
+            <div class="yard-lot">
+                <canvas role="img" aria-label="{{ tale.yard.label }}"></canvas>
+                <p class="yard-say" role="status">{{ tale.yard.ready }}</p>
+                <b class="yard-time" aria-hidden="true">0.0</b>
+                <button class="button button-primary button-large yard-begin" type="button">{{ tale.yard.begin }}</button>
+            </div>
+            <div class="yard-controls">
+                <div class="yard-wheel" aria-hidden="true">
+                    <svg viewBox="-50 -50 100 100"><circle r="41"/><path d="M-41 3H41M0 3V41"/><circle class="yard-hub" r="11"/></svg>
+                    <span>{{ tale.yard.steer }}</span>
+                </div>
+                <p class="yard-keys">{{ tale.yard.keys }}</p>
+                <div class="yard-pedals">
+                    <button type="button" data-pedal="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7"/></svg>{{ tale.yard.reverse }}</button>
+                    <button type="button" data-pedal="1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V5M5 12l7-7 7 7"/></svg>{{ tale.yard.forward }}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="last" aria-labelledby="last-title">
+    <div class="shell">
+        <h2 id="last-title">{{ tale.last.title }}</h2>
+        <p class="last-text">{{ tale.last.text }}</p>
+        {{ playButton("button-large") }}
+        <dl class="last-facts">
+            {% for fact in tale.last.facts %}<div><dt>{{ fact[1] }}</dt><dd>{{ fact[0] }}</dd></div>{% endfor %}
+        </dl>
+    </div>
+</section>
+
+<section class="shell story-details project-detail detail-tightbay" aria-labelledby="details-title">
+    <h2 id="details-title">{{ tale.details }}</h2>
+    {% include "project-notes.njk" %}
+</section>
+<script type="application/json" id="tightbay-run">{{ tightbayRun | dump | safe }}</script>

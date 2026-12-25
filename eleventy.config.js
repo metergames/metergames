@@ -2,11 +2,11 @@ const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 
 module.exports = function (eleventyConfig) {
-    for (const asset of ["images", "style.css", "script.js", "cipher.css", "cipher.js", "contributions.js", "ryan-morov-resume.pdf"]) {
+    for (const asset of ["images", "style.css", "script.js", "cipher.css", "cipher.js", "tightbay.css", "tightbay.js", "fonts", "contributions.js", "ryan-morov-resume.pdf"]) {
         eleventyConfig.addPassthroughCopy(asset);
     }
 
-    for (const watched of ["./script.js", "./cipher.css", "./cipher.js"]) eleventyConfig.addWatchTarget(watched);
+    for (const watched of ["./script.js", "./cipher.css", "./cipher.js", "./tightbay.css", "./tightbay.js"]) eleventyConfig.addWatchTarget(watched);
     eleventyConfig.addFilter("assetVersion", (path) =>
         createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12));
 

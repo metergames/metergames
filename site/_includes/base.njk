@@ -37,7 +37,7 @@
     <link rel="preload" href="{{ ui.assets }}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ ui.assets }}style.css?v={{ 'style.css' | assetVersion }}">
     {% if story %}
-    <link rel="stylesheet" href="{{ ui.assets }}cipher.css?v={{ 'cipher.css' | assetVersion }}">
+    {% set storySheet = storyStyle or 'cipher.css' %}<link rel="stylesheet" href="{{ ui.assets }}{{ storySheet }}?v={{ storySheet | assetVersion }}">
     <script>
         // Without this class the page is a plain one: nothing is pinned and every scene is already finished.
         if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("moving");

@@ -1,4 +1,77 @@
 {
+  "tightbay": {
+    "category": "Jeu de conduite quotidien",
+    "summary": "Reculez une remorque dans une place serrée. Il y en a une nouvelle chaque jour, la même pour tout le monde, directement dans votre navigateur.",
+    "coverAlt": "Une camionnette orange descend un petit bateau en marche arrière entre deux pontons de bois dans une marina",
+    "actionLabel": "Jouer sur tightbay.com",
+    "contribution": "Conception du jeu, graphismes 3D, physique, serveur et publication",
+    "context": "Projet indépendant, en ligne depuis décembre 2026",
+    "notes": [
+      {
+        "title": "Une place par jour, et bien d’autres ensuite",
+        "items": [
+          {
+            "label": "Niveau du jour",
+            "text": "Le même lieu, le même camion et la même remorque pour tout le monde, avec un classement du jour et les archives des jours passés."
+          },
+          {
+            "label": "Niveaux de la communauté",
+            "text": "Les joueurs construisent leurs propres terrains, prouvent qu’on peut s’y stationner et les partagent avec un code."
+          },
+          {
+            "label": "Courses",
+            "text": "Ouvrez une salle, envoyez le lien et affrontez vos amis sur le même niveau en même temps. Aucun compte requis pour se joindre à la partie."
+          },
+          {
+            "label": "Pièces et garage",
+            "text": "Chaque nouveau niveau du jour cache une pièce à l’écart du chemin le plus rapide. Les pièces achètent de la peinture, des roues et des objets à mettre sur le toit."
+          }
+        ]
+      },
+      {
+        "title": "Un classement qui se vérifie lui-même",
+        "items": [
+          {
+            "label": "Même parcours, même résultat",
+            "text": "La physique avance à pas fixes et n’utilise que des calculs qui donnent la même réponse dans tous les navigateurs, au bit près."
+          },
+          {
+            "label": "Refait par le serveur",
+            "text": "Un parcours est envoyé sous forme de volant et de pédales, pas sous forme de temps. Le serveur le refait et calcule le temps lui-même."
+          },
+          {
+            "label": "L’image ne décide de rien",
+            "text": "Les contacts et le stationnement sont calculés sur des formes plates. Les réglages graphiques et la fluidité ne changent jamais un parcours."
+          }
+        ]
+      },
+      {
+        "title": "Fait de zéro",
+        "items": [
+          {
+            "label": "Moteurs",
+            "text": "Chaque sorte de camion a son propre bruit de moteur, produit par un petit simulateur écrit pour le jeu."
+          },
+          {
+            "label": "Lieux",
+            "text": "Les marinas, les fermes, les ports et les vieilles villes sont tous créés en code, avec le soir, la nuit, la pluie et la neige."
+          },
+          {
+            "label": "Laboratoire de niveaux",
+            "text": "Un conducteur d’essai stationne chaque niveau du jour avant sa sortie, puis le refait avec les mains qui tremblent pour mesurer la difficulté. C’est lui qui a tracé les quarante lignes en haut de cette page."
+          },
+          {
+            "label": "Le téléphone d’abord",
+            "text": "Le volant, les pédales et la caméra se manient avec deux pouces. La page s’ouvre avec le strict nécessaire et charge le reste ensuite."
+          }
+        ]
+      },
+      {
+        "title": "Vérifié avant chaque mise à jour",
+        "text": "Plus de 2 000 tests unitaires et de serveur, et environ 500 vérifications dans Chromium, Firefox et WebKit, passent avant chaque mise en ligne. Tout le jeu est en français et en anglais."
+      }
+    ]
+  },
   "cipher": {
     "category": "Jeu d’énigmes pour Android",
     "summary": "Déchiffrez un message par jour ou résolvez 38 énigmes dans quatre aventures gratuites. Le jeu est en anglais et fonctionne hors ligne sur Android.",

@@ -1,6 +1,6 @@
 const locales = require("./locales.js");
 
-// Cipher has its own page in cipher.njk.
+// Cipher and Tightbay have their own pages in cipher.njk and tightbay.njk.
 module.exports = locales.flatMap((ui) => ui.projects
-    .filter((project) => project.slug !== "cipher")
+    .filter((project) => !["cipher", "tightbay"].includes(project.slug))
     .map((project) => ({ ui, project })));
