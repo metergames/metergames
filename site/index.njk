@@ -24,8 +24,10 @@ permalink: "/{{ ui.prefix }}index.html"
         {% for item in featuredProjects %}
         <article class="showcase-panel showcase-{{ item.slug }}" id="showcase-{{ item.slug }}"{% if not loop.first %} hidden{% endif %}>
             <div class="showcase-art">
-                {% if item.slug == 'parker' %}
-                <img class="showcase-cover" src="{{ ui.assets }}images/parker-banner-2.webp" alt="{{ item.slides[1].alt }}" width="1919" height="839" fetchpriority="high">
+                {% if item.slug == 'tightbay' %}
+                <img class="showcase-cover" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" fetchpriority="high">
+                {% elif item.slug == 'parker' %}
+                <img class="showcase-cover" src="{{ ui.assets }}images/parker-banner-2.webp" alt="{{ item.slides[1].alt }}" width="1919" height="839" loading="lazy">
                 {% elif item.slug == 'cipher' %}
                 <img class="showcase-phone" data-cipher-image="{{ item.slides[0].themeImage }}" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy">
                 <img class="showcase-phone" data-cipher-image="{{ item.slides[1].themeImage }}" src="{{ ui.assets }}images/cipher/dark/{{ item.slides[1].themeImage }}.webp" alt="{{ item.slides[1].alt }}" width="{{ item.slides[1].width }}" height="{{ item.slides[1].height }}" loading="lazy">

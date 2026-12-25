@@ -135,6 +135,8 @@ section[id] { scroll-margin-top: 1.75rem; }
 .showcase-copy .button-primary { background: var(--feature-accent); }
 .showcase-copy .button-primary:hover { filter: brightness(1.12); }
 
+.showcase-tightbay { --feature-accent: #f5c842; }
+.showcase-tightbay .showcase-cover { object-position: 50% 42%; }
 .showcase-cipher { --feature-accent: #a7f5ba; }
 .showcase-cipher .showcase-art { background: radial-gradient(ellipse at 74% 48%, #365745, #192b25 44%, #101815 80%); }
 .showcase-phone { position: absolute; width: clamp(130px, 16.8vw, 220px); border: 1px solid #86a993; border-radius: clamp(12px, 2vw, 25px); padding: 3px; background: #111813; box-shadow: 0 16px 36px #0008; }
@@ -143,7 +145,7 @@ section[id] { scroll-margin-top: 1.75rem; }
 .showcase-pitwall { --feature-accent: #ffb9aa; }
 .showcase-pitwall .showcase-art { background: radial-gradient(ellipse at 77% 30%, #462e39, #262334 53%, #171722 82%); }
 .showcase-dashboard { position: absolute; top: 6%; right: 4%; width: min(63%, 760px); max-height: 105%; object-fit: cover; object-position: top; border: 1px solid #8d6471; border-radius: 10px; box-shadow: 0 20px 50px #0008; }
-.showcase-controls { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); }
+.showcase-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--line); }
 .showcase-controls a { display: grid; place-items: center; min-height: 56px; padding: .45rem .7rem; border-top: 2px solid transparent; color: var(--muted); font-weight: 650; text-align: center; text-decoration: none; }
 .showcase-controls a + a { border-inline-start: 1px solid var(--line); }
 .showcase-controls a:hover { color: var(--ink); }
@@ -382,6 +384,9 @@ body:has(.cipher-gallery) .lightbox img { width: auto; max-width: calc(96vw - 1.
     .showcase-cover { height: 81%; object-position: 61% center; }
     .showcase-panel::after { background: linear-gradient(0deg, #101217 9%, #101217ee 22%, #1012178c 46%, transparent 76%); }
     .showcase-copy > p:not(.eyebrow) { max-width: 30ch; }
+    .showcase-tightbay { min-height: 540px; }
+    .showcase-tightbay::after { background: linear-gradient(0deg, #101217 39%, #101217b0 47%, transparent 66%); }
+    .showcase-tightbay .showcase-cover { height: 62%; object-position: 58% 50%; }
     .showcase-phone { width: 33%; }
     .showcase-phone:first-child { top: 5%; left: 25%; }
     .showcase-phone:nth-child(2) { top: 8%; left: 48%; }
