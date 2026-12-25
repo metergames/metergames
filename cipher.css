@@ -34,6 +34,21 @@
 .hero-start i { width: 22px; height: 36px; border: 2px solid currentColor; border-radius: 12px; }
 .hero-start i::after { content: ""; display: block; width: 4px; height: 8px; margin: 5px auto; border-radius: 2px; background: var(--accent-text); animation: wheel-turn 1.7s infinite; }
 @keyframes wheel-turn { 0%, 20% { transform: none; opacity: 1; } 70%, 100% { transform: translateY(12px); opacity: 0; } }
+
+/* Coming from another page: that page fades away, the letters roll in and the rest follows.
+   Nothing shows before cipher.js is ready, and everything does if it never is. */
+@media (prefers-reduced-motion: no-preference) {
+    ::view-transition-old(root) { z-index: 1; mix-blend-mode: normal; animation: page-leave .28s ease both; }
+    ::view-transition-old(meter-logo) { opacity: 0; }
+    ::view-transition-new(meter-logo) { opacity: 1; }
+}
+@keyframes page-leave { from { opacity: 1; } to { opacity: 0; } }
+.moving:not(.arrives) .hero > * { animation: unseen 0s 2.5s backwards; }
+.arrives .hero-below > * { animation: settle .6s .6s cubic-bezier(.2, .65, .25, 1) backwards; }
+.arrives .hero-below > :nth-child(2) { animation-delay: .7s; }
+.arrives .hero-below > :nth-child(3) { animation-delay: .85s; }
+@keyframes unseen { from { opacity: 0; } }
+@keyframes settle { from { opacity: 0; transform: translateY(16px); } }
 .site-header { position: relative; z-index: 2; }
 
 .phone { display: none; }
