@@ -9,10 +9,9 @@ eleventyComputed:
   description: "{{ 'Politique de confidentialité des applications Meter Games.' if ui.fr else 'Privacy Policy for Meter Games apps.' }}"
 permalink: "/{{ ui.prefix }}privacy.html"
 ---
+<div class="page shell"><div class="legal">
 {% if ui.fr %}<p class="legal-language">Texte officiel en anglais.</p><div lang="en">{% endif %}
-<header class="page-heading legal-heading"><h1>Privacy Policy</h1><p><em>Last Updated: June 2, 2026 · Version 12</em></p></header>
-<div class="legal-copy">
-<div class="policy-content">
+<header><h1>Privacy Policy</h1><p><em>Last Updated: June 2, 2026 · Version 12</em></p></header>
     <p>
         <strong>Meter Games</strong>, operated by <strong>Ryan Morov</strong> ("we", "us", "our"), is committed to
         protecting your privacy. This Privacy Policy applies to all Meter Games applications: <strong>Parker</strong>,
@@ -107,7 +106,7 @@ permalink: "/{{ ui.prefix }}privacy.html"
 
     <h2>4. Third-Party Services</h2>
     <div class="policy-table-scroll">
-        <table>
+        <div class="wide"><table>
             <thead>
                 <tr>
                     <th>Service</th>
@@ -162,7 +161,7 @@ permalink: "/{{ ui.prefix }}privacy.html"
                     <td>—</td>
                 </tr>
             </tbody>
-        </table>
+        </table></div>
     </div>
 
     <h2>5. Data Retention</h2>
@@ -199,6 +198,5 @@ permalink: "/{{ ui.prefix }}privacy.html"
     <h2>9. Contact</h2>
     <p>Email: <a href="mailto:metergames.help@gmail.com">metergames.help@gmail.com</a></p>
     <p>Location: Quebec, Canada</p>
-</div>
-</div>
 {% if ui.fr %}</div>{% endif %}
+</div></div>

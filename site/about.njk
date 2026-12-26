@@ -9,102 +9,108 @@ eleventyComputed:
   description: "{{ ui.aboutDescription }}"
 aboutPage: true
 permalink: "/{{ ui.prefix }}about.html"
+pageStyle: about.css
 pageScript: contributions.js
 ---
-<header class="page-heading about-heading">
-    <div>
-        <p class="eyebrow">{{ ui.about }}</p>
-        <h1>Ryan Morov</h1>
-    </div>
-    <div>
-        {% if ui.fr %}
-        <p>Je développe des logiciels et des jeux vidéo au Québec et j’étudie l’informatique au cégep John Abbott. J’aime trouver comment les systèmes derrière l’interface peuvent simplifier l’expérience, qu’il s’agisse de la physique des véhicules de Parker, du moteur de cryptographie de Cipher, du stockage local de StudySnap ou des requêtes API de Pit Wall.</p>
-        {% else %}
-        <p>I’m a software and game developer in Quebec, studying computer science at John Abbott College. I enjoy figuring out how the systems under the hood can make something easier to use, from Parker’s vehicle physics to Cipher’s cryptography engine, StudySnap’s local storage, and Pit Wall’s API routing.</p>
-        {% endif %}
-        <div class="actions">
-            <a class="button button-primary" href="{{ ui.assets }}ryan-morov-resume.pdf" download="Ryan_Morov_Resume.pdf">{{ "Télécharger le CV" if ui.fr else "Download résumé" }}</a>
-            <a class="button button-outline" href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
-            <a class="button button-outline" href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
+{% set t = aboutStory[ui.lang] %}
+{% set outside = 'target="_blank" rel="noopener"' | safe %}
+<div class="page shell">
+    <header class="page-top">
+        <h1>{{ t.title }}</h1>
+        <div>
+            {% for line in t.text %}<p>{{ line }}</p>{% endfor %}
+            <p class="actions">
+                <a class="button" href="{{ ui.assets }}ryan-morov-resume.pdf" {{ outside }}>{{ t.resume }}</a>
+                <a class="button button-quiet" href="https://www.linkedin.com/in/ryan-morov" {{ outside }}>LinkedIn</a>
+                <a class="button button-quiet" href="https://github.com/metergames" {{ outside }}>GitHub</a>
+            </p>
         </div>
-    </div>
-</header>
+    </header>
 
-<div class="about-grid">
-    <section class="about-panel">
-        <h2>{{ "Compétences techniques" if ui.fr else "Technical toolkit" }}</h2>
-        <dl class="skill-list">
-            {% if ui.fr %}
-            <div><dt>Langages</dt><dd>C#, Kotlin, Python, JavaScript, TypeScript, SQL (MSSQL), Swift, HTML et CSS</dd></div>
-            <div><dt>Cadres de développement et outils</dt><dd>Unity 3D, .NET, WPF, Jetpack Compose, Room, React, Vite et Git</dd></div>
-            <div><dt>Autres compétences</dt><dd>API REST, tests unitaires, intégration de l’IA, outils de création procédurale de niveaux et physique des véhicules</dd></div>
-            {% else %}
-            <div><dt>Languages</dt><dd>C#, Kotlin, Python, JavaScript, TypeScript, SQL (MSSQL), Swift, HTML, and CSS</dd></div>
-            <div><dt>Frameworks and tools</dt><dd>Unity 3D, .NET, WPF, Jetpack Compose, Room, React, Vite, and Git</dd></div>
-            <div><dt>Other skills</dt><dd>REST APIs, unit testing, AI integration, procedural level tools, and vehicle physics</dd></div>
-            {% endif %}
+    <section class="part" aria-labelledby="experience-title">
+        <h2 id="experience-title">{{ t.experience }}</h2>
+        <div class="part-list">
+            {% for job in t.jobs %}
+            <article>
+                <h3>{{ job.role }}</h3>
+                <p class="when">{{ job.place }} · {{ job.dates }}</p>
+                {% if job.text %}<p>{{ job.text }}</p>{% endif %}
+                {% if job["items"] %}
+                <dl>
+                    {% for item in job["items"] %}<div><dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd></div>{% endfor %}
+                </dl>
+                {% endif %}
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="part" aria-labelledby="education-title">
+        <h2 id="education-title">{{ t.education }}</h2>
+        <div class="part-list">
+            {% for school in t.schools %}
+            <article>
+                <h3>{{ school.role }}</h3>
+                <p class="when">{{ school.place }} · {{ school.dates }}</p>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="part" aria-labelledby="agents-title">
+        <h2 id="agents-title">{{ t.agents.title }}</h2>
+        <div class="part-list">{% for line in t.agents.text %}<p>{{ line }}</p>{% endfor %}</div>
+    </section>
+
+    <section class="part" aria-labelledby="tools-title">
+        <h2 id="tools-title">{{ t.tools.title }}</h2>
+        <dl class="part-list tools">
+            {% for group in t.tools.groups %}<div><dt>{{ group[0] }}</dt><dd>{{ group[1] }}</dd></div>{% endfor %}
         </dl>
     </section>
-    <section class="about-panel">
-        <h2>{{ "En dehors des cours" if ui.fr else "Outside class" }}</h2>
-        {% if ui.fr %}
-        <p>Je crée des jeux indépendants sous le nom Meter Games. Parker m’a donné l’occasion de développer mes propres outils pour l’éditeur Unity et d’automatiser les étapes répétitives de la conception des niveaux.</p>
-        <p>Pit Wall réunit mon intérêt pour la Formule 1 et le développement Web. J’ai créé ce tableau de bord pour suivre les résultats des courses et revenir sur les saisons précédentes.</p>
-        <p>Suivez <a href="https://www.linkedin.com/company/meter-games" target="_blank" rel="noopener">Meter Games sur LinkedIn</a> pour les lancements, les mises à jour et les notes de développement.</p>
-        {% else %}
-        <p>I make independent games through Meter Games. Parker gave me a reason to build my own Unity editor tools and automate the repetitive parts of level design.</p>
-        <p>Pit Wall combines my interest in Formula 1 with web development. I built it to follow race results and revisit past seasons from one dashboard.</p>
-        <p>Follow <a href="https://www.linkedin.com/company/meter-games" target="_blank" rel="noopener">Meter Games on LinkedIn</a> for releases, project updates, and development notes.</p>
-        {% endif %}
+
+    <section class="part" aria-labelledby="away-title">
+        <h2 id="away-title">{{ t.away.title }}</h2>
+        <div class="part-list"><p>{{ t.away.text }}</p></div>
+    </section>
+
+    {% macro pullEntries(repo, pulls, showProposal) %}
+        {% for pull in pulls %}
+        <li data-pull-number="{{ pull.number }}"{% if pull.landed %} data-landed{% endif %}>
+            <a href="https://github.com/{{ repo.repository }}/pull/{{ pull.number }}" {{ outside }} lang="en">{{ pull.title }}</a>
+            <p class="contribution-meta">#{{ pull.number }} · {{ t.open.landed if pull.landed else t.open.merged }} · <time datetime="{{ pull.date }}">{{ pull.date | localDate(ui.lang) }}</time></p>
+        </li>
+        {% endfor %}
+        {% if showProposal and repo.other %}<li><a href="https://github.com/{{ repo.repository }}/pull/{{ repo.other }}" {{ outside }}>{{ t.open.proposal }}</a></li>{% endif %}
+    {% endmacro %}
+    {% set recent = 4 %}
+    {% set total = 0 %}
+    {% for repo in contributionList %}{% set total = total + repo.pulls.length %}{% endfor %}
+    <section class="contributions" aria-labelledby="contributions-title">
+        <h2 id="contributions-title">{{ t.open.title }} (<span data-contribution-total>{{ total }}</span>)</h2>
+        {% for repo in contributionList %}
+        {% set hasHistory = repo.pulls.length > recent %}
+        <section class="contribution" data-contribution-repo="{{ repo.repository }}">
+            <div>
+                <h3><a href="https://github.com/{{ repo.repository }}" {{ outside }}>{{ repo.name }}</a></h3>
+                <p class="contribution-meta"><span data-repo-stars hidden></span><span data-contribution-count="{{ repo.pulls.length }}">{{ repo.pulls.length }} {{ "contribution" if repo.pulls.length == 1 else "contributions" }}</span></p>
+                <p>{{ repo[ui.lang] or repo.descriptionFr if ui.fr else repo.en or repo.description }}</p>
+                <p class="contribution-meta">{{ repo.languages | join(", ") }}</p>
+            </div>
+            <div>
+                <ul data-contribution-pulls>
+                    {{ pullEntries(repo, repo.pulls.slice(0, recent), not hasHistory) }}
+                </ul>
+                {% if hasHistory %}
+                <details>
+                    <summary>{{ t.open.older }}</summary>
+                    <ul data-contribution-history>
+                        {{ pullEntries(repo, repo.pulls.slice(recent), true) }}
+                    </ul>
+                </details>
+                {% endif %}
+            </div>
+        </section>
+        {% endfor %}
     </section>
 </div>
-
-{% macro pullEntries(repo, pulls, showProposal) %}
-    {% for pull in pulls %}
-    <li data-pull-number="{{ pull.number }}"{% if pull.landed %} data-landed{% endif %}>
-        <a href="https://github.com/{{ repo.repository }}/pull/{{ pull.number }}" target="_blank" rel="noopener" lang="en">{{ pull.title }}</a>
-        <p class="contribution-meta">#{{ pull.number }} · {% if ui.fr %}{{ "Intégrée à master" if pull.landed else "Fusionnée" }}{% else %}{{ "Landed on master" if pull.landed else "Merged" }}{% endif %} · <time datetime="{{ pull.date }}">{{ pull.date | localDate(ui.lang) }}</time></p>
-    </li>
-    {% endfor %}
-    {% if showProposal and repo.other %}<li><a href="https://github.com/{{ repo.repository }}/pull/{{ repo.other }}" target="_blank" rel="noopener">{{ "Proposition de glisser-déposer de plusieurs fichiers" if ui.fr else "Multi-file drag and drop proposal" }}</a></li>{% endif %}
-{% endmacro %}
-
-{% set recentPullLimit = 4 %}
-{% set contributionTotal = 0 %}
-{% for repo in contributions %}
-    {% set contributionTotal = contributionTotal + (repo.pulls | length) %}
-{% endfor %}
-<section class="contributions" aria-labelledby="contributions-title">
-    <div class="section-heading">
-        <h2 id="contributions-title">
-            {{ "Contributions à des projets libres" if ui.fr else "Open-source contributions" }}&nbsp;<span class="contribution-total">(<span data-contribution-total>{{ contributionTotal }}</span>)</span>
-        </h2>
-    </div>
-    {% for repo in contributions %}
-    {% set hasHistory = (repo.pulls | length) > recentPullLimit %}
-    <section class="contribution" data-contribution-repo="{{ repo.repository }}">
-        <div>
-            <h3><a href="https://github.com/{{ repo.repository }}" target="_blank" rel="noopener">{{ repo.repository }}</a></h3>
-            <p class="contribution-meta">
-                <span data-repo-stars hidden></span>
-                <span data-contribution-count="{{ repo.pulls | length }}">{{ repo.pulls | length }} {{ "contribution" if repo.pulls | length == 1 else "contributions" }}</span>
-            </p>
-            <p data-repo-description>{{ repo.descriptionFr if ui.fr else repo.description }}</p>
-            <p class="contribution-meta" data-repo-languages>{{ repo.languages | join(' · ') }}</p>
-        </div>
-        <div>
-            <ul class="contribution-pulls" data-contribution-pulls>
-                {{ pullEntries(repo, repo.pulls.slice(0, recentPullLimit), not hasHistory) }}
-            </ul>
-            {% if hasHistory %}
-            <details class="contribution-history">
-                <summary>{{ "Contributions précédentes" if ui.fr else "Older contributions" }}</summary>
-                <ul class="contribution-pulls" data-contribution-history>
-                    {{ pullEntries(repo, repo.pulls.slice(recentPullLimit), true) }}
-                </ul>
-            </details>
-            {% endif %}
-        </div>
-    </section>
-    {% endfor %}
-</section>

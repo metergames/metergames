@@ -1,0 +1,124 @@
+{
+    "en": {
+        "title": "About me",
+        "text": [
+            "I’m a software developer in Montréal. I work on AI and computer vision as an intern at CAE, and I study computer science.",
+            "Since 2020, I’ve also been making games and apps as Meter Games, my own studio."
+        ],
+        "resume": "Open my résumé",
+        "experience": "Experience",
+        "jobs": [
+            {
+                "role": "Software developer intern, AI and computer vision",
+                "place": "CAE, Montréal",
+                "dates": "June 2026 to now",
+                "items": [
+                    ["Airport chart comparison", "I took over an early prototype that finds changes in airport charts, reworked it and put it into production. It’s used every day, and saves hours of manual checking."],
+                    ["Web app", "I built the web app around it, where people review and correct the results."],
+                    ["Image classification", "I trained, tested and documented a model that classifies satellite images."],
+                    ["Labelling tool", "The model suggests an answer, and a person confirms or corrects it."]
+                ]
+            },
+            {
+                "role": "AI code reviewer",
+                "place": "DataAnnotation and Alignerr, part-time contract",
+                "dates": "September 2023 to now",
+                "text": "I evaluate, test and correct Python, JavaScript, TypeScript and C# written by AI. On each platform, I moved up to reviewing other contributors’ work after about six months."
+            }
+        ],
+        "education": "Education",
+        "schools": [
+            { "role": "Computer Science, BCompSc", "place": "Concordia University", "dates": "Fall 2027" },
+            { "role": "Computer Science, DEC", "place": "John Abbott College", "dates": "August 2024 to May 2027" }
+        ],
+        "agents": {
+            "title": "Working with AI coding tools",
+            "text": [
+                "I use Claude Code, Codex and GitHub Copilot every day. I set the direction, test the results and decide what ships.",
+                "On Tightbay, I run several agents in parallel, each in its own workspace. Written project rules and a log of more than 250 design decisions keep them on track, and type checks, linting and tests have to pass."
+            ]
+        },
+        "tools": {
+            "title": "What I work with",
+            "groups": [
+                ["Languages", "Python, C#, Kotlin, TypeScript, JavaScript, SQL"],
+                ["AI and vision", "PyTorch, OpenCV, NumPy, active learning, dataset curation, LLM evaluation, OCR, QGIS"],
+                ["Web and cloud", "React, Three.js, Cloudflare Workers, Docker, Azure"],
+                ["Mobile, desktop and games", "Android, Jetpack Compose, .NET, WPF, Unity"],
+                ["Shipping", "Git, CI/CD, automated testing"]
+            ]
+        },
+        "away": {
+            "title": "Outside work",
+            "text": "I’ve been in Kyokushin karate for more than 13 years, training and mentoring. I speak English, French and Bulgarian, and a little Spanish."
+        },
+        "open": {
+            "title": "Open source contributions",
+            "older": "Older contributions",
+            "merged": "Merged",
+            "landed": "Landed on master",
+            "proposal": "Multi-file drag and drop proposal"
+        }
+    },
+    "fr-CA": {
+        "title": "À propos de moi",
+        "text": [
+            "Je suis développeur de logiciels à Montréal. Je travaille en IA et en vision par ordinateur comme stagiaire chez CAE, et j’étudie l’informatique.",
+            "Depuis 2020, je crée aussi des jeux et des applications sous le nom de Meter Games, mon propre studio."
+        ],
+        "resume": "Ouvrir mon CV",
+        "experience": "Expérience",
+        "jobs": [
+            {
+                "role": "Stagiaire en développement logiciel, IA et vision par ordinateur",
+                "place": "CAE, Montréal",
+                "dates": "Depuis juin 2026",
+                "items": [
+                    ["Comparaison de cartes d’aéroport", "J’ai repris un premier prototype qui trouve ce qui a changé dans des cartes d’aéroport, je l’ai retravaillé et mis en production. Il sert tous les jours et évite des heures de vérification à la main."],
+                    ["Application Web", "J’ai créé l’application Web qui l’entoure, où l’on vérifie et corrige les résultats."],
+                    ["Classification d’images", "J’ai entraîné, testé et documenté un modèle qui classe des images satellites."],
+                    ["Outil d’étiquetage", "Le modèle propose une réponse, et une personne la confirme ou la corrige."]
+                ]
+            },
+            {
+                "role": "Réviseur de code produit par l’IA",
+                "place": "DataAnnotation et Alignerr, contrat à temps partiel",
+                "dates": "Depuis septembre 2023",
+                "text": "J’évalue, je teste et je corrige du code Python, JavaScript, TypeScript et C# écrit par l’IA. Sur chaque plateforme, je suis passé à la révision du travail des autres après environ six mois."
+            }
+        ],
+        "education": "Études",
+        "schools": [
+            { "role": "Baccalauréat en informatique (BCompSc)", "place": "Université Concordia", "dates": "Automne 2027" },
+            { "role": "DEC en informatique", "place": "Cégep John Abbott", "dates": "Août 2024 à mai 2027" }
+        ],
+        "agents": {
+            "title": "Travailler avec des outils d’IA",
+            "text": [
+                "J’utilise Claude Code, Codex et GitHub Copilot tous les jours. Je fixe la direction, je teste les résultats et je décide de ce qui est publié.",
+                "Pour Tightbay, je fais travailler plusieurs agents en parallèle, chacun dans son propre espace. Des règles écrites et un journal de plus de 250 décisions de conception les gardent sur la bonne voie. Les vérifications de types, l’analyse du code et les tests doivent réussir."
+            ]
+        },
+        "tools": {
+            "title": "Mes outils",
+            "groups": [
+                ["Langages", "Python, C#, Kotlin, TypeScript, JavaScript, SQL"],
+                ["IA et vision", "PyTorch, OpenCV, NumPy, apprentissage actif, préparation de jeux de données, évaluation de modèles de langage, reconnaissance optique, QGIS"],
+                ["Web et infonuagique", "React, Three.js, Cloudflare Workers, Docker, Azure"],
+                ["Mobile, bureau et jeux", "Android, Jetpack Compose, .NET, WPF, Unity"],
+                ["Publication", "Git, intégration et déploiement continus, tests automatisés"]
+            ]
+        },
+        "away": {
+            "title": "En dehors du travail",
+            "text": "Je fais du karaté Kyokushin depuis plus de 13 ans, comme élève et comme mentor. Je parle français, anglais et bulgare, et un peu espagnol."
+        },
+        "open": {
+            "title": "Contributions à des logiciels libres",
+            "older": "Contributions précédentes",
+            "merged": "Fusionnée",
+            "landed": "Intégrée à master",
+            "proposal": "Proposition de glisser-déposer de plusieurs fichiers"
+        }
+    }
+}

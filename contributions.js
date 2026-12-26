@@ -6,24 +6,12 @@ async function getGitHubData(url) {
 
 async function refreshRepository(section, endpoint) {
     const data = await getGitHubData(endpoint);
-    if (!isFrench && typeof data.description === "string" && data.description) {
-        section.querySelector("[data-repo-description]").textContent = data.description;
-    }
     if (Number.isInteger(data.stargazers_count)) {
         const stars = section.querySelector("[data-repo-stars]");
         const label = isFrench ? (data.stargazers_count === 1 ? "étoile" : "étoiles") : (data.stargazers_count === 1 ? "star" : "stars");
         stars.textContent = `${data.stargazers_count.toLocaleString(document.documentElement.lang)} ${label} · `;
         stars.hidden = false;
     }
-}
-
-async function refreshLanguages(section, endpoint) {
-    const data = await getGitHubData(`${endpoint}/languages`);
-    const languages = Object.entries(data)
-        .sort((a, b) => b[1] - a[1])
-        .slice(0, 4)
-        .map(([name]) => name);
-    if (languages.length) section.querySelector("[data-repo-languages]").textContent = languages.join(" · ");
 }
 
 async function refreshPullRequests(section, repository) {
@@ -90,7 +78,6 @@ for (const section of document.querySelectorAll("[data-contribution-repo]")) {
     // Each request can fail independently. The page already includes verified links and details.
     void Promise.allSettled([
         refreshRepository(section, endpoint),
-        refreshLanguages(section, endpoint),
         refreshPullRequests(section, repository),
     ]);
 }

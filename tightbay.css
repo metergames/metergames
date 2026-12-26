@@ -93,7 +93,8 @@
 .drives { display: block; width: 100%; aspect-ratio: 46 / 20; border-radius: 12px; background: var(--asphalt); }
 .drives-below { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 1rem 1.6rem; align-items: center; min-height: 48px; margin-top: 1.1rem; }
 .drives-below > p:first-child { max-width: 56ch; color: var(--muted); }
-.drives-count { display: flex; gap: 1.2rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.drives-count { display: flex; flex-wrap: wrap; gap: .2rem 1.2rem; font-variant-numeric: tabular-nums; }
+.drives-count span { white-space: nowrap; }
 .count-in b { color: #7be697; }
 .count-out b { color: #ff9d85; }
 
@@ -132,4 +133,7 @@
     .yard-wheel { padding-right: 0; }
     .yard-wheel svg { width: 96px; height: 96px; }
     .moving .stage-time { top: 76px; }
+}
+@media (max-width: 370px) {
+    .yard-pedals button { width: 80px; padding-inline: 0; font-size: .92rem; }
 }

@@ -1,8 +1,8 @@
 .pk-top { color-scheme: dark; --accent: #93e01c; --on-accent: #17230a; background: #2a2a42; color: #f7f6ff; }
 .pk-top > img { width: 100%; max-height: 62vh; object-fit: cover; object-position: 50% 45%; }
-.pk-top > .shell { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(1.8rem, 4vw, 3.2rem); }
+.pk-top > .shell { display: grid; grid-template-columns: max-content minmax(0, 1fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(1.8rem, 4vw, 3.2rem); }
 .pk-top h1 { font-size: clamp(3.4rem, 8vw, 7rem); font-weight: 860; line-height: .82; letter-spacing: -.055em; }
-.pk-top p { font-size: 1.16rem; line-height: 1.5; }
+.pk-top p { max-width: 46ch; font-size: 1.16rem; line-height: 1.5; }
 .pk-top .actions { flex-direction: column; align-items: stretch; font-size: 1.0625rem; }
 
 .tool { padding-top: clamp(3rem, 8vw, 6rem); }
