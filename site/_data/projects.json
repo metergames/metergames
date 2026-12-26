@@ -2,10 +2,10 @@
   {
     "slug": "tightbay",
     "name": "Tightbay",
+    "tagline": "A daily trailer parking game",
     "category": "Daily driving game",
     "summary": "Back a trailer into one tight spot. There’s a new one every day, the same for everybody, and it runs right in your browser.",
     "cover": "tightbay/slipway.webp",
-    "socialImage": "tightbay/social.jpg",
     "coverAlt": "An orange pickup backs a small boat down a slipway between two wooden pontoons in a marina",
     "width": 2000,
     "height": 1250,
@@ -92,10 +92,10 @@
   {
     "slug": "cipher",
     "name": "Cipher",
+    "tagline": "A daily codebreaking game for Android",
     "category": "Android puzzle game",
     "summary": "Crack a daily code or follow a trail of clues through 38 puzzles in four free story packs. Play offline on Android, with no account required.",
     "cover": "cipher/dark/main-screen.webp",
-    "socialImage": "cipher/cipher-app-icon.webp",
     "coverAlt": "Home showing the daily challenge, streak and weekly goal",
     "width": 1080,
     "height": 2424,
@@ -164,6 +164,7 @@
   {
     "slug": "parker",
     "name": "Parker",
+    "tagline": "A PC parking game with 46 cars",
     "category": "Unity game & editor tools",
     "summary": "A PC parking sim with distinct vehicle handling and a custom Unity tool that generates level layouts.",
     "cover": "parker-all-cars.webp",
@@ -182,6 +183,7 @@
   {
     "slug": "pitwall",
     "name": "Pit Wall",
+    "tagline": "A Formula 1 dashboard",
     "category": "React web app",
     "summary": "A Formula 1 dashboard with race results, standings and driver pages, for this season and past ones.",
     "cover": "pitwall-dashboard.webp",
@@ -206,6 +208,7 @@
   {
     "slug": "studysnap",
     "name": "StudySnap",
+    "tagline": "A Windows app that turns notes into flashcards",
     "category": "C# desktop app",
     "summary": "A Windows app for turning notes into editable flashcards and tracking how well you recall them.",
     "cover": "studysnap-dashboard.webp",
@@ -231,6 +234,7 @@
   {
     "slug": "slicestack",
     "name": "Slice Stack",
+    "tagline": "A stacking game for Android",
     "category": "Unity mobile game",
     "summary": "An Android stacking game built around timing, real-time mesh slicing, and haptic feedback.",
     "cover": "slice-stack-1.webp",

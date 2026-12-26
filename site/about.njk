@@ -6,6 +6,7 @@ pagination:
   alias: ui
 eleventyComputed:
   title: "{{ ui.about }}"
+  shareTitle: "{{ 'À propos de Ryan Morov' if ui.fr else 'About Ryan Morov' }}"
   description: "{{ ui.aboutDescription }}"
 aboutPage: true
 permalink: "/{{ ui.prefix }}about.html"
