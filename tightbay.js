@@ -455,8 +455,11 @@ function yardGame(root) {
     let images = null;
     let frame = 0;
     let [last, owed] = [0, 0];
-    let drag = 0;
     let on = false;
+    // How far the wheel turns either way, as in the game; clockwise is to the right.
+    const FULL_TURN = Math.PI;
+    let turned = 0;
+    let grip = null;
 
     const box = (x, y, heading, length, width) => ({ x, y, c: Math.cos(heading), s: Math.sin(heading), a: length / 2, b: width / 2 });
     const parked = run.parked.map((each) => box(...each));
@@ -478,6 +481,7 @@ function yardGame(root) {
 
     const reset = () => {
         rig = { ...start, v: 0, steer: 0, ticks: 0, state: "ready", home: false, bumped: 0 };
+        turned = 0;
         say.textContent = words.ready;
         begin.hidden = true;
         wakeUp();
@@ -485,6 +489,7 @@ function yardGame(root) {
     const end = (state) => {
         rig.state = state;
         rig.v = 0;
+        grip = null;
         say.textContent = words[state].replace("{time}", (rig.ticks / 60).toFixed(1));
         begin.textContent = words.again;
         begin.hidden = false;
@@ -495,7 +500,9 @@ function yardGame(root) {
     const step = () => {
         const dt = 1 / 60;
         const drive = (held.has("up") ? 1 : 0) - (held.has("down") ? 1 : 0);
-        const turn = clamp((held.has("left") ? 1 : 0) - (held.has("right") ? 1 : 0) + drag, -1, 1);
+        // Let go, the wheel comes back on its own as the truck rolls.
+        if (!grip && rig.v) turned = toward(turned, 0, ((FULL_TURN * RIG.steerRate) / RIG.steer) * dt);
+        const turn = clamp((held.has("left") ? 1 : 0) - (held.has("right") ? 1 : 0) - turned / FULL_TURN, -1, 1);
         rig.steer = toward(rig.steer, turn * RIG.steer, RIG.steerRate * dt);
         const before = rig.v;
         if (drive && rig.v && drive > 0 !== rig.v > 0) rig.v = toward(rig.v, 0, 6 * dt);
@@ -538,7 +545,7 @@ function yardGame(root) {
         if (rig.home || rig.state === "parked") drawBay(ctx);
         drawRig(ctx, images, rig, rig.v < -0.05);
         clock.textContent = (rig.ticks / 60).toFixed(1);
-        rim.style.rotate = `${(-rig.steer / RIG.steer) * 110}deg`;
+        rim.style.rotate = `${grip || turned ? turned : (-rig.steer / RIG.steer) * FULL_TURN}rad`;
         for (const pedal of pedals) pedal.classList.toggle("is-down", held.has(pedal.dataset.pedal === "1" ? "up" : "down"));
     };
     const tick = (stamp) => {
@@ -591,19 +598,32 @@ function yardGame(root) {
         for (const over of ["pointerup", "pointercancel", "lostpointercapture"]) pedal.addEventListener(over, () => held.delete(name));
         pedal.addEventListener("contextmenu", (event) => event.preventDefault());
     }
-    let from = null;
+    // The wheel follows the angle of the finger around its middle.
+    const reach = (event) => {
+        const { left, top, width, height } = rim.getBoundingClientRect();
+        return [event.clientX - left - width / 2, event.clientY - top - height / 2];
+    };
     wheel.addEventListener("pointerdown", (event) => {
         event.preventDefault();
         if (!on) go();
-        from = event.clientX;
+        if (rig.state !== "ready" || grip) return;
+        const [x, y] = reach(event);
+        // Taken by its middle, it turns as if held at the top.
+        const lift = Math.hypot(x, y) < 20 ? 40 : 0;
+        grip = { id: event.pointerId, angle: Math.atan2(y - lift, x), lift };
         wheel.setPointerCapture(event.pointerId);
     });
     wheel.addEventListener("pointermove", (event) => {
-        if (from !== null) drag = clamp((from - event.clientX) / 70, -1, 1);
+        if (event.pointerId !== grip?.id) return;
+        const [x, y] = reach(event);
+        if (Math.hypot(x, y - grip.lift) < 14) return;
+        const angle = Math.atan2(y - grip.lift, x);
+        const swept = angle - grip.angle;
+        turned = clamp(turned + swept - 2 * Math.PI * Math.round(swept / (2 * Math.PI)), -FULL_TURN, FULL_TURN);
+        grip.angle = angle;
     });
-    for (const over of ["pointerup", "pointercancel", "lostpointercapture"]) wheel.addEventListener(over, () => {
-        from = null;
-        drag = 0;
+    for (const over of ["pointerup", "pointercancel", "lostpointercapture"]) wheel.addEventListener(over, (event) => {
+        if (event.pointerId === grip?.id) grip = null;
     });
 
     root.hidden = false;
