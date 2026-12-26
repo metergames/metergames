@@ -1,5 +1,6 @@
 {
   "tightbay": {
+    "tagline": "Une remorque à garer chaque jour",
     "category": "Jeu de conduite quotidien",
     "summary": "Reculez une remorque dans une place serrée. Il y en a une nouvelle chaque jour, la même pour tout le monde, directement dans votre navigateur.",
     "coverAlt": "Une camionnette orange descend un petit bateau en marche arrière entre deux pontons de bois dans une marina",
@@ -73,6 +74,7 @@
     ]
   },
   "cipher": {
+    "tagline": "Un code à déchiffrer chaque jour sur Android",
     "category": "Jeu d’énigmes pour Android",
     "summary": "Déchiffrez un message par jour ou résolvez 38 énigmes dans quatre aventures gratuites. Le jeu est en anglais et fonctionne hors ligne sur Android.",
     "coverAlt": "Accueil avec le défi du jour, la série en cours et l’objectif de la semaine",
@@ -137,6 +139,7 @@
     ]
   },
   "parker": {
+    "tagline": "Un jeu de stationnement sur PC avec 46 voitures",
     "category": "Jeu et outils Unity",
     "summary": "Un jeu de stationnement sur PC avec une conduite propre à chaque véhicule et un outil Unity qui génère la disposition des niveaux.",
     "coverAlt": "Des dizaines de voitures de Parker garées dans un stationnement la nuit, avec une place libre marquée en vert",
@@ -148,6 +151,7 @@
     ]
   },
   "pitwall": {
+    "tagline": "Un tableau de bord de Formule 1",
     "category": "Application Web React",
     "summary": "Un tableau de bord de Formule 1 avec les résultats, les classements et les fiches des pilotes, pour cette saison et les précédentes.",
     "coverAlt": "Tableau de bord Pit Wall avec le classement de Formule 1 et le compte à rebours d’une course",
@@ -165,6 +169,7 @@
     ]
   },
   "studysnap": {
+    "tagline": "Des notes transformées en cartes mémoire sur Windows",
     "category": "Application de bureau en C#",
     "summary": "Une application Windows pour transformer des notes en cartes mémoire modifiables et suivre ses progrès.",
     "coverAlt": "Tableau de bord StudySnap avec les paquets de cartes mémoire et la progression",
@@ -183,6 +188,7 @@
     ]
   },
   "slicestack": {
+    "tagline": "Un jeu d’empilement pour Android",
     "category": "Jeu mobile Unity",
     "summary": "Un jeu d’empilement pour Android, avec de la découpe de maillage en temps réel et du retour haptique.",
     "coverAlt": "Une tour de blocs empilés dans Slice Stack",

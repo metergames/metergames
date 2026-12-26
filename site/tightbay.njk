@@ -11,7 +11,8 @@ pageScript: tightbay.js
 eleventyComputed:
   title: "{{ entry.project.name }}"
   description: "{{ entry.project.summary }}"
-  socialImage: "{{ entry.project.socialImage }}"
+  shareTitle: "{{ entry.project.name }} · {{ entry.project.tagline }}"
+  shareImage: "{{ entry.project.slug }}"
 ---
 {% set project = entry.project %}
 {% set ui = entry.ui %}

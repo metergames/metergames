@@ -15,10 +15,13 @@
     {% endfor %}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ryan Morov">
-    <meta property="og:title" content="{{ title }}">
+    <meta property="og:title" content="{{ shareTitle or title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
-    <meta property="og:image" content="{{ publishedBase }}/images/{{ socialImage or 'social.jpg' }}">
+    <meta property="og:image" content="{{ publishedBase }}/images/social/{{ shareImage or ('home-fr' if ui.fr else 'home') }}.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="{{ shareTitle or 'Ryan Morov' }}">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="color-scheme" content="{{ 'dark' if alwaysDark else 'light dark' }}">
     {% if not alwaysDark %}
