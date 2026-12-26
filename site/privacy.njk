@@ -60,11 +60,12 @@ permalink: "/{{ ui.prefix }}privacy.html"
         <li>Marks you make on puzzle boards</li>
         <li>Streaks, stats, weekly goal, hint token balance</li>
         <li>Theme, notification preferences, and reminder time</li>
+        <li>Your answer about personalized ads (versions after 1.8)</li>
         <li>What you own: Pro, Ad-Free, and puzzle packs</li>
     </ul>
 
     <p>
-        Local game data may also be included in Android's automatic device backup if you have device backup enabled on
+        This data may also be included in Android's automatic device backup if you have device backup enabled on
         your Android device. This backup is stored in your Google account and is controlled by your own Google account
         settings, not by us.
     </p>
@@ -73,9 +74,11 @@ permalink: "/{{ ui.prefix }}privacy.html"
     <ul>
         <li>
             <strong>Google AdMob</strong> (free version only): May collect your Advertising ID, device identifiers, IP
-            address, and ad interaction data to serve personalized advertisements. Users who have purchased Pro
-            (monthly, yearly, or lifetime) or Ad-Free see no ads, but Google's advertising software is still part of the
-            app and may contact Google when Cipher starts. See
+            address, and ad interaction data to show and count advertisements, and to personalize them where section 3
+            says so. Users who have purchased Pro (monthly, yearly, or lifetime) or Ad-Free see no ads. In Cipher 1.8
+            and older, Google's advertising software may still contact Google when Cipher starts for these users.
+            Starting with the next version, that software no longer starts for them, but Google's consent check still
+            contacts Google when Cipher starts, for everyone. See
             <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's Privacy Policy</a
             >.
         </li>
@@ -107,22 +110,44 @@ permalink: "/{{ ui.prefix }}privacy.html"
     </p>
 
     <h2>3. Advertising and Consent</h2>
-    <p>Cipher's free version displays personalized advertisements via Google AdMob. Depending on your location:</p>
+    <p>
+        Cipher's free version displays advertisements via Google AdMob. Whether they are personalized depends on your
+        location. Some of the rules below start with the next version of Cipher, the first one after 1.8.
+    </p>
     <ul>
         <li>
-            <strong>EEA / UK (GDPR)</strong>: On first launch you will be shown a consent form. You may consent to
+            <strong>EEA, UK, and Switzerland (GDPR)</strong>: On first launch you will be shown a consent form. You may consent to
             personalized ads or opt out; non-personalized ads will be shown if you decline.
         </li>
         <li>
             <strong>California (CCPA/CPRA)</strong>: You have the right to opt out of the "sharing" of your personal
             information for cross-context behavioral advertising.
         </li>
-        <li><strong>All other regions</strong>: Personalized ads are shown by default.</li>
+        <li>
+            <strong>Canada, in versions after 1.8</strong>: The first time you open the free version, Cipher asks
+            whether you want personalized ads. Nothing is selected in advance, and ads are non-personalized until you
+            say yes.
+        </li>
+        <li>
+            <strong>All other regions</strong>: Personalized ads are shown by default. In Cipher 1.8 and older, this
+            includes Canada.
+        </li>
     </ul>
     <p>
-        Where Google's consent tool offers it, you can change your choice at any time with
-        <strong>Privacy choices and ad preferences</strong> in Cipher's Settings screen. Anywhere, you can also delete
-        your Advertising ID in your Android device's ad settings, which stops apps from using it to personalize ads.
+        Where Google's consent form applies, you can change your choice at any time with
+        <strong>Privacy choices and ad preferences</strong> in Cipher's Settings screen. In Canada and all other
+        regions, versions after 1.8 have a <strong>Personalized ads</strong> switch in Settings that you can change at
+        any time. Anywhere, you can also delete your Advertising ID in your Android device's ad settings, which stops
+        apps from using it to personalize ads.
+    </p>
+    <p>
+        With personalization off, you still see ads, and Google still receives some data, such as your IP address and
+        device information, to show and count them.
+    </p>
+    <p>
+        In versions after 1.8, your answer is saved on your device and is not sent to us. To decide whether to ask,
+        Cipher checks the country of your mobile network and SIM card, your phone's language and region, and its time
+        zone. Cipher does not use your location for this, and it does not save or send the result.
     </p>
     <p>We do not sell your personal data to third parties.</p>
 
@@ -245,7 +270,11 @@ permalink: "/{{ ui.prefix }}privacy.html"
         <li><strong>Deletion</strong>: Request deletion of your data.</li>
         <li><strong>Correction</strong>: Request correction of inaccurate data.</li>
         <li><strong>Opt-out (Parker)</strong>: Revoke analytics consent in-game at any time.</li>
-        <li><strong>Opt-out (Cipher ads)</strong>: Use the options described in section 3.</li>
+        <li>
+            <strong>Opt-out (Cipher ads)</strong>: Use the <strong>Personalized ads</strong> switch (versions after
+            1.8) or <strong>Privacy choices and ad preferences</strong> in Cipher's Settings screen, whichever you have,
+            or delete your Advertising ID, as described in section 3.
+        </li>
         <li><strong>GDPR (EEA/UK)</strong>: Rights of access, erasure, restriction, portability, and objection.</li>
         <li><strong>CCPA (California)</strong>: Right to know, delete, correct, and opt out of sharing.</li>
     </ul>
