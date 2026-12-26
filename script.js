@@ -22,6 +22,28 @@ if (themeToggle) {
     });
 }
 
+const header = document.querySelector(".site-header[data-follow]");
+if (header) {
+    let away = false;
+    let turn = scrollY; // Where the visitor last changed direction.
+    const move = (gone) => {
+        away = gone;
+        turn = scrollY;
+        header.toggleAttribute("data-away", away);
+    };
+    const follow = () => {
+        // Safari scrolls a little past both ends and back, which isn't the visitor turning around.
+        const y = Math.max(0, Math.min(scrollY, document.documentElement.scrollHeight - innerHeight));
+        const top = y <= header.offsetHeight;
+        header.toggleAttribute("data-floating", y > 4);
+        turn = away ? Math.max(turn, y) : Math.min(turn, y);
+        if (away ? top || turn - y > 24 : !top && y - turn > 10) move(!away);
+    };
+    addEventListener("scroll", follow, { passive: true });
+    header.addEventListener("focusin", () => move(false));
+    follow();
+}
+
 /* A name that arrives as a shifted code and turns back into itself. */
 for (const word of document.querySelectorAll("[data-decode]")) {
     if (calm.matches) break;

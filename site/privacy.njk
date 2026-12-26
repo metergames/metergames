@@ -11,33 +11,43 @@ permalink: "/{{ ui.prefix }}privacy.html"
 ---
 <div class="page shell"><div class="legal">
 {% if ui.fr %}<p class="legal-language">Texte officiel en anglais.</p><div lang="en">{% endif %}
-<header><h1>Privacy Policy</h1><p><em>Last Updated: June 2, 2026 · Version 12</em></p></header>
+<header><h1>Privacy Policy</h1><p><em>Last Updated: December 25, 2026 · Version 13</em></p></header>
     <p>
         <strong>Meter Games</strong>, operated by <strong>Ryan Morov</strong> ("we", "us", "our"), is committed to
-        protecting your privacy. This Privacy Policy applies to all Meter Games applications: <strong>Parker</strong>,
-        <strong>Slice Stack</strong>, <strong>StudySnap</strong>, <strong>Pit Wall</strong>, and
-        <strong>Cipher</strong>. We operate out of <strong>Quebec, Canada</strong> and comply with Quebec Law 25,
-        PIPEDA, GDPR, and CCPA/CPRA.
+        protecting your privacy. This Privacy Policy applies to this website and to these apps:
+        <strong>Parker</strong>, <strong>StudySnap</strong>, <strong>Pit Wall</strong>, and <strong>Cipher</strong>.
+        A Meter Games product with a website of its own has its own privacy policy there, and that policy applies to it
+        instead of this one.
+    </p>
+    <p>
+        We operate out of <strong>Quebec, Canada</strong>. Quebec Law 25 and PIPEDA apply to us, and GDPR or CCPA/CPRA
+        may apply depending on where you live.
     </p>
 
     <h2>1. Data We Collect, by App</h2>
 
     <p>
-        <strong>Slice Stack</strong> — No personal data collected. No analytics, no ads. Purchases handled entirely by
-        Google Play.
+        <strong>Parker</strong> — Unity Analytics (opt-in only, disabled by default). If you opt in, each level you
+        complete sends its number, its difficulty, and your time, with a generated installation ID. Unity's software may
+        also send when you play and technical details about your computer, such as its model, operating system, and
+        language, and Unity may work out your country from your IP address. We never ask for your name, email, or precise
+        location.
     </p>
     <p>
-        <strong>Parker</strong> — Unity Analytics (opt-in only, disabled by default). If you opt in: anonymous
-        gameplay data (level completion times, crash locations) and a generated installation ID. No names, emails, or
-        location data.
+        <strong>StudySnap</strong> — Local-first. Your decks and results are stored on your device. Creating cards with
+        AI is optional: the text you enter or the text of the file you choose is sent to OpenAI with your own OpenAI API
+        key. None of it is sent to us. From version 1.0.2, your key is stored encrypted on your device. Earlier versions
+        stored it on your device without encryption, so please update.
     </p>
     <p>
-        <strong>StudySnap</strong> — Local-first. All data stored on your device. If you provide an OpenAI API key, it
-        is encrypted and stored locally, sent only to OpenAI to generate content, never to us.
+        <strong>Pit Wall</strong> — No account and no analytics. It runs in your browser, which remembers the season you
+        pick. To show its pages, your browser loads race data from f1api.dev, fonts from Google Fonts, and pictures from
+        Wikimedia. Those services receive your IP address.
     </p>
     <p>
-        <strong>Pit Wall</strong> — No personal data collected. Client-side only; fetches public data from external
-        APIs.
+        <strong>This website</strong> — No account, no analytics, and no advertising. If you switch between the light and
+        dark themes, your browser remembers your choice. The About page loads public contribution data from GitHub. This
+        website and Pit Wall are hosted by GitHub Pages, and GitHub logs visitors' IP addresses for security purposes.
     </p>
     <p><strong>Cipher</strong> — See section 2 below.</p>
 
@@ -47,9 +57,10 @@ permalink: "/{{ ui.prefix }}privacy.html"
     <ul>
         <li>Puzzle progress, completion history, solve times</li>
         <li>Per-puzzle notes (text you write in the notes field for any puzzle)</li>
-        <li>Streaks, stats, hint token balance</li>
-        <li>Notification preferences and reminder time</li>
-        <li>Pro subscription status</li>
+        <li>Marks you make on puzzle boards</li>
+        <li>Streaks, stats, weekly goal, hint token balance</li>
+        <li>Theme, notification preferences, and reminder time</li>
+        <li>What you own: Pro, Ad-Free, and puzzle packs</li>
     </ul>
 
     <p>
@@ -63,7 +74,8 @@ permalink: "/{{ ui.prefix }}privacy.html"
         <li>
             <strong>Google AdMob</strong> (free version only): May collect your Advertising ID, device identifiers, IP
             address, and ad interaction data to serve personalized advertisements. Users who have purchased Pro
-            (monthly, yearly, or lifetime) or Ad-Free see no ads and are not subject to AdMob data collection. See
+            (monthly, yearly, or lifetime) or Ad-Free see no ads, but Google's advertising software is still part of the
+            app and may contact Google when Cipher starts. See
             <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's Privacy Policy</a
             >.
         </li>
@@ -79,6 +91,13 @@ permalink: "/{{ ui.prefix }}privacy.html"
             This data is managed by Google. See
             <a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google's Privacy Policy</a
             >.
+        </li>
+        <li>
+            <strong>Google Play in-app reviews</strong>: Cipher may ask Google Play to show its rating window. If you
+            leave a review, Google Play publishes it.
+        </li>
+        <li>
+            <strong>Google Fonts</strong>: Cipher asks Google Play services for its typeface. No game data is sent.
         </li>
     </ul>
 
@@ -96,12 +115,15 @@ permalink: "/{{ ui.prefix }}privacy.html"
         </li>
         <li>
             <strong>California (CCPA/CPRA)</strong>: You have the right to opt out of the "sharing" of your personal
-            information for cross-context behavioral advertising. Use the
-            <strong>Privacy Choices / Ad Preferences</strong>
-            option in Cipher's Settings screen at any time.
+            information for cross-context behavioral advertising.
         </li>
         <li><strong>All other regions</strong>: Personalized ads are shown by default.</li>
     </ul>
+    <p>
+        Where Google's consent tool offers it, you can change your choice at any time with
+        <strong>Privacy choices and ad preferences</strong> in Cipher's Settings screen. Anywhere, you can also delete
+        your Advertising ID in your Android device's ad settings, which stops apps from using it to personalize ads.
+    </p>
     <p>We do not sell your personal data to third parties.</p>
 
     <h2>4. Third-Party Services</h2>
@@ -126,7 +148,7 @@ permalink: "/{{ ui.prefix }}privacy.html"
                 </tr>
                 <tr>
                     <td>Google Play Services</td>
-                    <td>Cipher, Slice Stack</td>
+                    <td>Cipher</td>
                     <td>In-app purchases</td>
                     <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a></td>
                 </tr>
@@ -149,6 +171,18 @@ permalink: "/{{ ui.prefix }}privacy.html"
                     <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a></td>
                 </tr>
                 <tr>
+                    <td>Google Play in-app reviews</td>
+                    <td>Cipher</td>
+                    <td>Rating window</td>
+                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a></td>
+                </tr>
+                <tr>
+                    <td>Google Fonts</td>
+                    <td>Cipher, Pit Wall</td>
+                    <td>Typefaces</td>
+                    <td><a href="https://policies.google.com/privacy" target="_blank" rel="noreferrer">Google</a></td>
+                </tr>
+                <tr>
                     <td>OpenAI API</td>
                     <td>StudySnap (opt-in)</td>
                     <td>AI content generation</td>
@@ -160,6 +194,32 @@ permalink: "/{{ ui.prefix }}privacy.html"
                     <td>Public F1 data</td>
                     <td>—</td>
                 </tr>
+                <tr>
+                    <td>Wikimedia</td>
+                    <td>Pit Wall</td>
+                    <td>Flag and track pictures</td>
+                    <td>
+                        <a
+                            href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy"
+                            target="_blank"
+                            rel="noreferrer"
+                            >Wikimedia</a
+                        >
+                    </td>
+                </tr>
+                <tr>
+                    <td>GitHub</td>
+                    <td>This website, Pit Wall</td>
+                    <td>Hosting and public contribution data</td>
+                    <td>
+                        <a
+                            href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement"
+                            target="_blank"
+                            rel="noreferrer"
+                            >GitHub</a
+                        >
+                    </td>
+                </tr>
             </tbody>
         </table></div>
     </div>
@@ -167,7 +227,8 @@ permalink: "/{{ ui.prefix }}privacy.html"
     <h2>5. Data Retention</h2>
     <p>
         Data stored locally in Cipher is retained on your device until you uninstall the app or clear app data. We
-        hold no server-side copies of your game data.
+        hold no server-side copies of your game data. Data stored by Parker and StudySnap stays on your computer until you
+        delete it.
     </p>
 
     <h2>6. Children's Privacy</h2>
@@ -184,7 +245,7 @@ permalink: "/{{ ui.prefix }}privacy.html"
         <li><strong>Deletion</strong>: Request deletion of your data.</li>
         <li><strong>Correction</strong>: Request correction of inaccurate data.</li>
         <li><strong>Opt-out (Parker)</strong>: Revoke analytics consent in-game at any time.</li>
-        <li><strong>Opt-out (Cipher ads)</strong>: Use the Privacy Choices option in Settings.</li>
+        <li><strong>Opt-out (Cipher ads)</strong>: Use the options described in section 3.</li>
         <li><strong>GDPR (EEA/UK)</strong>: Rights of access, erasure, restriction, portability, and objection.</li>
         <li><strong>CCPA (California)</strong>: Right to know, delete, correct, and opt out of sharing.</li>
     </ul>
@@ -192,10 +253,11 @@ permalink: "/{{ ui.prefix }}privacy.html"
     <h2>8. Policy Updates</h2>
     <p>
         When this policy changes materially, we will update the "Last Updated" date and version number above. Cipher
-        will prompt you to review and re-accept the updated policy on your next launch.
+        will prompt you to review and re-accept the updated policy once you install the version that includes it.
     </p>
 
     <h2>9. Contact</h2>
+    <p>Ryan Morov is the person in charge of the protection of personal information at Meter Games.</p>
     <p>Email: <a href="mailto:metergames.help@gmail.com">metergames.help@gmail.com</a></p>
     <p>Location: Quebec, Canada</p>
 {% if ui.fr %}</div>{% endif %}

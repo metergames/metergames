@@ -213,7 +213,7 @@
     "width": 986,
     "height": 793,
     "repository": "https://github.com/metergames/study-snap",
-    "action": { "label": "Download for Windows", "url": "https://github.com/metergames/study-snap/releases/download/v1.0.0/StudySnap-v1.0.0-Windows.zip" },
+    "action": { "label": "Download for Windows", "url": "https://github.com/metergames/study-snap/releases/download/v1.0.2/StudySnap-v1.0.2-Windows.zip" },
     "launch": "StudySnap.exe",
     "stack": ["C#", "WPF (Windows Presentation Foundation)", "OpenAI API", "JSON serialization"],
     "contribution": "Deck editing, study sessions, and local storage",
