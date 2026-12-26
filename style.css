@@ -105,11 +105,11 @@ img { display: block; max-width: 100%; height: auto; }
 .feature-list { display: grid; gap: .3rem; margin-top: .6rem; padding-inline-start: 1.15rem; color: var(--muted); }
 .changelog-toggle { margin-top: .6rem; }
 
-.lightbox { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: 1rem; border: 0; background: transparent; }
-.lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 1rem; }
+.lightbox { width: 100vw; max-width: none; height: 100vh; height: 100dvh; max-height: none; margin: 0; padding: clamp(1rem, 2.5vw, 2rem); border: 0; background: transparent; cursor: zoom-out; }
+.lightbox[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: clamp(1rem, 2.5vh, 1.6rem); }
 .lightbox form { justify-self: end; }
 .lightbox img { width: 100%; height: 100%; min-height: 0; object-fit: contain; }
-.lightbox .button { background: var(--paper); color: var(--ink); }
+.lightbox .button { min-height: 52px; padding: .75rem 1.8rem; border-radius: 99px; background: #fff; color: #15191b; }
 .lightbox::backdrop { background: #0b0e0fe6; opacity: 0; transition: opacity .25s; }
 .lightbox[data-shown]::backdrop { opacity: 1; }
 

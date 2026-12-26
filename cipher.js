@@ -97,7 +97,10 @@ function stageScene(root) {
     const phone = find(".phone", root);
     const front = find(".phone-front", root);
     const night = find(".phone-night", root);
-    const curtain = find(".curtain", root);
+    const pin = find(".pin", root);
+    const phoneMoon = find("svg", night);
+    const moon = find(".stage-moon", root);
+    const skyMoon = find(".inn-moon");
     const features = all(".feature", root);
     const screens = features.map((feature) => find("img", feature));
     front.prepend(...screens);
@@ -124,7 +127,8 @@ function stageScene(root) {
         const turn = ease(span(at % 1, 0.6, 1));
         const index = Math.min(Math.floor(at), features.length);
         const spin = at >= features.length ? features.length : index + turn;
-        const leave = span(t, end, end + 0.9);
+        const leave = span(t, end, end + 0.75);
+        const enlarge = span(leave, 0, 0.62);
         const side = (i) => (narrow() || i >= features.length ? 0 : i % 2 ? -1 : 1);
         const lean = mix(side(index), side(index + 1), turn);
         const enter = narrow() ? 1 : ease(span(t, 1.5, 2.0));
@@ -132,10 +136,11 @@ function stageScene(root) {
         const swing = Math.sin(at * Math.PI * 2) * 5;
         const angle = -(spin * 360) - lean * enter * 17 + swing * (1 - leave) * (t > begin ? 1 : 0);
         const cover = Math.max(view.w / phone.offsetWidth, view.h / phone.offsetHeight) * 1.35;
-        const scale = mix(1, cover, leave ** 2.4) * (1 - 0.1 * Math.sin(turn * Math.PI));
-        const y = mix(105, 0, rise) + (narrow() ? leave * 9 : 0);
+        const scale = mix(1, cover, enlarge ** 2.4) * (1 - 0.1 * Math.sin(turn * Math.PI));
+        const y = mix(105, 0, rise) + (narrow() ? enlarge * 9 : 0);
+        const tilt = 5 * (1 - span(spin, features.length - 0.5, features.length));
         phone.style.visibility = t > 1.04 ? "visible" : "hidden";
-        phone.style.transform = `perspective(1500px) translate3d(${x}px, ${y}vh, 0) rotateX(${mix(58, 5 * (1 - leave), rise)}deg) rotateY(${angle}deg) rotateZ(${lean * enter * -2}deg) scale(${scale})`;
+        phone.style.transform = `perspective(1500px) translate3d(${x}px, ${y}vh, 0) rotateX(${mix(58, tilt, rise)}deg) rotateY(${angle}deg) rotateZ(${lean * enter * -2}deg) scale(${scale})`;
         const face = Math.min(Math.round(spin), faces.length - 1);
         faces.forEach((item, i) => item.classList.toggle("is-on", i === face));
         night.style.visibility = face === faces.length - 1 ? "visible" : "hidden";
@@ -146,11 +151,32 @@ function stageScene(root) {
             const drift = mix(5, 0, ease(span(own, -0.2, 0.1))) - span(own, 0.55, 0.85) * 5;
             show(feature, i === index || i === index + 1 ? seen : 0, narrow() ? `translateY(${drift}vh)` : `translateY(calc(-50% + ${drift}vh))`);
         });
-        curtain.style.opacity = span(leave, 0.72, 0.96);
+        // The phone grows until its night is all there is. Its moon keeps its size and drifts over to the hotel's.
+        const adrift = leave > 0;
+        phoneMoon.style.visibility = adrift ? "hidden" : "";
+        moon.style.visibility = adrift ? "visible" : "hidden";
+        if (adrift) {
+            const near = 1500 / 1490;
+            const [w, h] = [phone.offsetWidth, phone.offsetHeight];
+            const edge = h * 0.0105;
+            const middle = view.h * (narrow() ? 0.41 : 0.5);
+            const size = (w - 2 * edge) * 0.46 * near;
+            const left = view.w / 2 + (w / 2 - edge - (w - 2 * edge) * 0.1) * near - size;
+            const top = middle + (edge + (h - 2 * edge) * 0.12 - h / 2) * near;
+            const way = ease(span(leave, 0.05, 0.72));
+            const across = mix(left, skyMoon.offsetLeft, way);
+            // It never gets ahead of the phone's own edge.
+            const inside = view.w / 2 + (w / 2 - edge) * scale * near - mix(size, skyMoon.offsetWidth, way) * 0.8;
+            moon.style.width = `${skyMoon.offsetWidth}px`;
+            moon.style.transform = `translate(${(leave < 0.02 ? across : Math.min(across, Math.max(left, inside))).toFixed(1)}px, ${mix(top, skyMoon.offsetTop, way).toFixed(1)}px) scale(${mix(size / skyMoon.offsetWidth, 1, way).toFixed(4)})`;
+        }
+        const gone = ease(span(leave, 0.56, 1));
+        pin.style.opacity = gone ? 1 - gone : "";
+        pin.style.visibility = gone === 1 ? "hidden" : "";
     };
 }
 
-/* A dark hotel in the snow. The camera climbs with the lights and steps back once all ten are on. */
+/* A dark hotel in the snow, first seen whole. The camera moves in, climbs with the lights and steps back once all ten are on. */
 function innScene(root) {
     const hotel = find(".hotel", root);
     const hills = find(".inn-hills", root);
@@ -161,7 +187,7 @@ function innScene(root) {
     const text = find(".inn-text", root);
     const tag = find(".tale-tag", root);
     const middles = [[0.28, 0.89], [0.72, 0.89], [0.72, 0.734], [0.28, 0.734], [0.28, 0.576], [0.72, 0.576], [0.72, 0.42], [0.28, 0.42], [0.5, 0.274], [0.5, 0.14]];
-    const first = 0.55;
+    const first = 1.42;
     const each = 0.27;
     let measured = "";
     let crowded = false;
@@ -183,24 +209,27 @@ function innScene(root) {
         const [ax, ay] = middles[from];
         const [bx, by] = middles[Math.min(from + 1, rooms.length - 1)];
         const out = ease(span(t, first + each * 10, first + each * 10 + 0.75));
+        const wide = Math.max(1 - ease(span(t, 0.92, first + 0.06)), out);
         // Room for the bar at the top and for the weathervane, which stands above the roof.
         const fit = (view.h * (small ? 0.6 : 0.93) - (small ? 0 : 76)) / (height * 1.04);
-        const scale = mix(1, fit, out);
-        const focusX = mix(small ? mix(ax, bx, share) : mix(0.5, mix(ax, bx, share), 0.35), 0.5, out);
+        const scale = mix(1, fit, wide);
+        const focusX = mix(small ? mix(ax, bx, share) : mix(0.5, mix(ax, bx, share), 0.35), 0.5, wide);
         const centre = small ? 0.5 : 0.69;
         const ground = view.h * 0.93;
         const h = height * scale;
         const x = view.w * centre - focusX * width * scale;
         const y = Math.max(view.h * (small ? 0.62 : 0.52) - mix(ay, by, share) * h, ground - h);
-        hotel.style.transform = `translate(${x.toFixed(1)}px, ${mix(y, ground - h, out).toFixed(1)}px) scale(${scale.toFixed(4)})`;
-        hills.style.transform = `translateY(${mix((y - (ground - h)) * 0.07, 0, out).toFixed(1)}px)`;
+        hotel.style.transform = `translate(${x.toFixed(1)}px, ${mix(y, ground - h, wide).toFixed(1)}px) scale(${scale.toFixed(4)})`;
+        // On a phone the words sit above the hotel, and only need a dark backing once it comes close.
+        root.style.setProperty("--close", (1 - wide).toFixed(3));
+        hills.style.transform = `translateY(${mix((y - (ground - h)) * 0.07, 0, wide).toFixed(1)}px)`;
 
         const lit = clamp(Math.floor((t - first) / each) + 1, 0, rooms.length);
         rooms.forEach((room, i) => room.classList.toggle("is-lit", i < lit));
         names.forEach((name, i) => name.classList.toggle("is-now", i === lit - 1 && !out));
         if (count.textContent !== String(lit)) count.textContent = lit;
         const told = crowded ? 1 - span(t, first - 0.17, first - 0.05) : 1;
-        show(text, span(t, -0.2, 0.05) * told);
+        show(text, span(t, 0.62, 0.86) * told);
         show(counter, span(t, first - 0.05, first + 0.08));
         show(tag, span(out, 0.6, 1));
     };

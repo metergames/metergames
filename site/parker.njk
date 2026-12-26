@@ -19,7 +19,7 @@ eleventyComputed:
 {% set outside = 'target="_blank" rel="noopener"' | safe %}
 
 <header class="pk-top">
-    <img src="{{ images }}{{ project.cover }}" alt="{{ project.coverAlt }}" width="{{ project.width }}" height="{{ project.height }}" fetchpriority="high">
+    <div class="pk-shot"><img src="{{ images }}{{ project.cover }}" alt="{{ project.coverAlt }}" width="{{ project.width }}" height="{{ project.height }}" fetchpriority="high"></div>
     <div class="shell">
         <h1>Parker</h1>
         <p>{{ t.text }}</p>
@@ -54,9 +54,19 @@ eleventyComputed:
     </figure>
 </section>
 
+{% macro shot(picture, width, height) %}
+    <figure>
+        <a class="shot gallery-link" href="{{ images }}{{ picture.image }}" aria-label="{{ ui.enlarge }} · {{ picture.alt }}"><img src="{{ images }}{{ picture.image }}" alt="{{ picture.alt }}" width="{{ width }}" height="{{ height }}" loading="lazy" decoding="async"></a>
+        <figcaption>{{ picture.caption }}</figcaption>
+    </figure>
+{% endmacro %}
 <section class="play" aria-labelledby="play-title">
     <div class="shell">
         <h2 id="play-title">{{ t.play.title }}</h2>
+        <div class="play-shots">
+            {{ shot(t.play.shots[0], 1920, 1080) }}
+            {% for picture in t.play.shots.slice(1) %}{{ shot(picture, 1600, 900) }}{% endfor %}
+        </div>
         <dl>
             {% for item in t.play["items"] %}<div><dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd></div>{% endfor %}
         </dl>

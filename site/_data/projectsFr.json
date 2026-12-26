@@ -139,15 +139,10 @@
   "parker": {
     "category": "Jeu et outils Unity",
     "summary": "Un jeu de stationnement sur PC avec une conduite propre à chaque véhicule et un outil Unity qui génère la disposition des niveaux.",
-    "coverAlt": "Une voiture bleue s’approche d’un espace de stationnement dans Parker",
+    "coverAlt": "Des dizaines de voitures de Parker garées dans un stationnement la nuit, avec une place libre marquée en vert",
     "actionLabel": "Télécharger pour Windows",
     "contribution": "Conduite des véhicules, conception des niveaux et outils",
     "context": "Jeu indépendant sur PC",
-    "slides": [
-      { "title": "Réussir son stationnement", "text": "Parker transforme une place de stationnement en défi de conduite. Négociez un virage serré, vérifiez vos rétroviseurs et garez-vous sans collision.", "alt": "Une voiture bleue entre dans une zone de stationnement dans Parker" },
-      { "title": "Une conduite propre à chaque voiture", "text": "J’ai réglé la conduite de dizaines de voitures et ajouté d’autres angles de caméra pour les espaces étroits.", "alt": "Une voiture rouge négocie un virage serré dans un niveau de Parker" },
-      { "title": "Créer des niveaux dans Unity", "text": "J’ai créé un outil dans l’éditeur Unity pour placer les voitures stationnées, les espaces libres et les points de départ. Il a réduit mon temps de conception des niveaux d’environ 90 %.", "alt": "Le générateur de niveaux de Parker dans l’éditeur Unity" }
-    ],
     "notes": [
       { "id": "behind-the-scenes", "title": "Dans les coulisses", "text": "Pour créer plus de 200 niveaux, j’ai développé un outil dans l’éditeur Unity. Il place les véhicules stationnés, réserve des espaces libres et configure les points de départ et d’arrivée, y compris pour les places où il faut se garer en marche arrière. L’outil a réduit mon temps de conception d’environ 90 %. Les données de jeu recueillies avec le consentement des joueurs aident à ajuster la difficulté.", "linkLabel": "Lire la présentation de l’outil sur LinkedIn" }
     ]

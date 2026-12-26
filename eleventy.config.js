@@ -15,6 +15,10 @@ module.exports = function (eleventyConfig) {
         const route = url.replace(/^\/(?:fr\/)?/, "").replace(/(?:^|\/)index\.html$|\.html$/g, "");
         return `/${prefix}${route}`;
     });
+    // 19809 becomes 19.8k in English and 19,8 k in French.
+    eleventyConfig.addFilter("shortCount", (count, language) =>
+        new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 1 }).format(count).replace("K", "k"));
+    eleventyConfig.addFilter("localCount", (count, language) => count.toLocaleString(language));
     eleventyConfig.addFilter("localDate", (date, language) => {
         return new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(date));
     });

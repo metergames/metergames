@@ -166,19 +166,14 @@
     "name": "Parker",
     "category": "Unity game & editor tools",
     "summary": "A PC parking sim with distinct vehicle handling and a custom Unity tool that generates level layouts.",
-    "cover": "parker-banner.webp",
-    "coverAlt": "A blue car approaching parking spots in Parker",
-    "width": 1909,
-    "height": 847,
+    "cover": "parker-46-cars.webp",
+    "coverAlt": "Dozens of Parker’s cars parked in a lot at night, with one free space marked in green",
+    "width": 2400,
+    "height": 1058,
     "action": { "label": "Download for Windows", "url": "https://metergames.itch.io/parker" },
     "stack": ["C#", "Unity", "Unity Editor"],
     "contribution": "Vehicle systems, level design, and tooling",
     "context": "Independent PC game",
-    "slides": [
-      { "title": "Make the perfect park", "text": "Parker turns a parking space into a driving challenge. Make a tight turn, check your mirrors, and get into the space without a collision.", "image": "parker-banner.webp", "alt": "A blue car entering a marked parking area in Parker", "width": 1909, "height": 847 },
-      { "title": "Different cars, different handling", "text": "I tuned the handling across dozens of cars and added alternate camera views for tight spots.", "image": "parker-banner-2.webp", "alt": "A red car taking a tight turn in a Parker level", "width": 1919, "height": 839 },
-      { "title": "Build levels in Unity", "text": "I built a Unity editor tool to set up parked cars, open spaces, and start positions. It cut level design time by about 90 percent.", "image": "parker-tooling-screenshot.webp", "alt": "The Parker level generator running in the Unity Editor", "width": 1619, "height": 881 }
-    ],
     "notes": [
       { "id": "behind-the-scenes", "title": "Behind the scenes", "text": "To build more than 200 levels, I wrote a Unity Editor tool that places parked vehicles, reserves empty spots, and configures start and finish points, including spaces that require reversing. It cut my level design time by about 90%. Opt-in gameplay analytics help balance difficulty.", "link": {"label": "Read the tooling write-up", "url": "https://www.linkedin.com/posts/ryan-morov_%F0%9D%97%95%F0%9D%98%82%F0%9D%97%B6%F0%9D%97%B9%F0%9D%97%B1%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%97%B0%F0%9D%98%82%F0%9D%98%80%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%BA-%F0%9D%97%BD%F0%9D%97%B6%F0%9D%97%BD%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B2%F0%9D%98%80-activity-7413429429395165184-LWlc"} }
     ],
