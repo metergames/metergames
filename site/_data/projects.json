@@ -1,12 +1,9 @@
 [
   {
     "slug": "tightbay",
-    "kind": "games",
     "name": "Tightbay",
     "category": "Daily driving game",
     "summary": "Back a trailer into one tight spot. There’s a new one every day, the same for everybody, and it runs right in your browser.",
-    "featured": true,
-    "showcaseOrder": 1,
     "cover": "tightbay/slipway.webp",
     "socialImage": "tightbay/social.jpg",
     "coverAlt": "An orange pickup backs a small boat down a slipway between two wooden pontoons in a marina",
@@ -78,7 +75,7 @@
           },
           {
             "label": "Level lab",
-            "text": "A test driver parks every daily level before it goes out, then drives it with shaky hands to see how hard it is. It drew the forty lines at the top of this page."
+            "text": "A test driver parks every daily level before it goes out, then drives it with shaky hands to see how hard it is. It drew the forty lines on this page."
           },
           {
             "label": "Phones first",
@@ -88,18 +85,15 @@
       },
       {
         "title": "Checked before every update",
-        "text": "More than 2,000 unit and server tests, and about 500 checks in Chromium, Firefox and WebKit, run before anything goes live. The whole game is in English and French."
+        "text": "More than 1,000 unit and server tests, and about 500 checks in Chromium, Firefox and WebKit, run before anything goes live. The whole game is in English and French."
       }
     ]
   },
   {
     "slug": "cipher",
-    "kind": "games",
     "name": "Cipher",
     "category": "Android puzzle game",
     "summary": "Crack a daily code or follow a trail of clues through 38 puzzles in four free story packs. Play offline on Android, with no account required.",
-    "featured": true,
-    "showcaseOrder": 3,
     "cover": "cipher/dark/main-screen.webp",
     "socialImage": "cipher/cipher-app-icon.webp",
     "coverAlt": "Home showing the daily challenge, streak and weekly goal",
@@ -165,13 +159,10 @@
         "text": "For The Lost Line, I check the possible routes and switch positions before reading the letters. That way, a player can deduce the solution from the clues without having to guess the word."
       }
     ],
-    "galleryTitle": "Inside Cipher",
     "changelog": "cipher-changelog.njk"
   },
   {
     "slug": "parker",
-    "kind": "games",
-    "showcaseOrder": 2,
     "name": "Parker",
     "category": "Unity game & editor tools",
     "summary": "A PC parking sim with distinct vehicle handling and a custom Unity tool that generates level layouts.",
@@ -189,57 +180,28 @@
       { "title": "Build levels in Unity", "text": "I built a Unity editor tool to set up parked cars, open spaces, and start positions. It cut level design time by about 90 percent.", "image": "parker-tooling-screenshot.webp", "alt": "The Parker level generator running in the Unity Editor", "width": 1619, "height": 881 }
     ],
     "notes": [
-      {
-        "title": "Core gameplay",
-        "items": [
-          { "label": "Progression", "text": "Earn money, buy cars, and unlock the test drive area." },
-          { "label": "Timed runs", "text": "Start with three hearts. Collisions reduce your reward." },
-          { "label": "Camera modes", "text": "Switch between an orthographic main view, first-person view, and four side cameras." },
-          { "label": "Parking assists", "text": "Follow navigation arrows and use the Mini Camera window to check blind spots." }
-        ]
-      },
-      {
-        "title": "Vehicle physics",
-        "items": [
-          { "label": "46 drivable cars", "text": "Each car handles differently." },
-          { "label": "Vehicle controls", "text": "Headlights, brake lights, reverse lights, and horns. The police car also has toggleable sirens." },
-          { "label": "Drifting", "text": "Skid marks and audio help you judge what the car is doing." }
-        ]
-      },
-      {
-        "id": "behind-the-scenes",
-        "title": "Behind the scenes",
-        "text": "To build more than 200 levels, I wrote a Unity Editor tool that places parked vehicles, reserves empty spots, and configures start and finish points, including spaces that require reversing. It cut my level design time by about 90%. Opt-in gameplay analytics help balance difficulty.",
-        "link": {
-          "label": "Read the tooling write-up",
-          "url": "https://www.linkedin.com/posts/ryan-morov_%F0%9D%97%95%F0%9D%98%82%F0%9D%97%B6%F0%9D%97%B9%F0%9D%97%B1%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%97%B0%F0%9D%98%82%F0%9D%98%80%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%BA-%F0%9D%97%BD%F0%9D%97%B6%F0%9D%97%BD%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B2%F0%9D%98%80-activity-7413429429395165184-LWlc"
-        }
-      }
+      { "id": "behind-the-scenes", "title": "Behind the scenes", "text": "To build more than 200 levels, I wrote a Unity Editor tool that places parked vehicles, reserves empty spots, and configures start and finish points, including spaces that require reversing. It cut my level design time by about 90%. Opt-in gameplay analytics help balance difficulty.", "link": {"label": "Read the tooling write-up", "url": "https://www.linkedin.com/posts/ryan-morov_%F0%9D%97%95%F0%9D%98%82%F0%9D%97%B6%F0%9D%97%B9%F0%9D%97%B1%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B4-%F0%9D%97%B0%F0%9D%98%82%F0%9D%98%80%F0%9D%98%81%F0%9D%97%BC%F0%9D%97%BA-%F0%9D%97%BD%F0%9D%97%B6%F0%9D%97%BD%F0%9D%97%B2%F0%9D%97%B9%F0%9D%97%B6%F0%9D%97%BB%F0%9D%97%B2%F0%9D%98%80-activity-7413429429395165184-LWlc"} }
     ],
     "changelog": "parker-changelog.njk"
   },
   {
     "slug": "pitwall",
-    "kind": "apps",
-    "showcaseOrder": 4,
     "name": "Pit Wall",
     "category": "React web app",
-    "summary": "A React dashboard I built to explore Formula 1 race results, driver standings, and past seasons.",
-    "availability": { "title": "Live data unavailable", "description": "Pit Wall previously loaded live Formula 1 data from f1api.dev. The API’s deployment is paused, and there’s no confirmed date for its return." },
+    "summary": "A Formula 1 dashboard with race results, standings and driver pages, for this season and past ones.",
     "cover": "pitwall-dashboard.webp",
     "coverAlt": "Pit Wall dashboard with Formula 1 standings and a race countdown",
     "width": 1248,
     "height": 638,
     "repository": "https://github.com/metergames/f1-pit-wall",
     "action": { "label": "Open demo", "url": "https://metergames.github.io/f1-pit-wall/" },
-    "stack": ["TypeScript", "React", "Vite", "REST APIs", "f1api.dev"],
-    "contribution": "Dashboard, data fetching, and responsive layout",
-    "context": "Independent Formula 1 project",
+    "stack": ["TypeScript", "React", "Vite", "f1api.dev"],
+    "contribution": "Design, data fetching and responsive layout",
+    "context": "Independent project",
     "notes": [
-      { "title": "One place for race data", "text": "I built Pit Wall to follow a season without jumping between pages for the schedule, standings, and individual drivers. I designed the responsive React dashboard to support browsing past seasons and race results as well." },
-      { "title": "Data fetching and routing", "text": "Pit Wall fetches data asynchronously from multiple f1api.dev community API endpoints. I modeled seasons, drivers, and races in TypeScript and kept API requests out of the presentation components. Parsing and state management help limit calls and avoid throttling. Loading, empty, and error states handle incomplete responses." }
+      { "title": "One place for race data", "text": "I built Pit Wall to follow a Formula 1 season without jumping between sites for the schedule, the standings and the drivers. You can browse past seasons too, on a computer or a phone." },
+      { "title": "When the data goes missing", "text": "The data comes from f1api.dev, a community API that isn’t always up. When it’s down, Pit Wall shows a saved copy of the 2026 season instead. Requests are kept apart from the interface, everything is typed in TypeScript, and loading, empty and error states cover incomplete answers." }
     ],
-    "galleryTitle": "Interface deep dive",
     "gallery": [
       { "image": "pitwall-schedule.webp", "caption": "Season schedule and results", "width": 1198, "height": 810 },
       { "image": "pitwall-driver.webp", "caption": "Driver profile and statistics", "width": 1286, "height": 976 },
@@ -248,7 +210,6 @@
   },
   {
     "slug": "studysnap",
-    "kind": "apps",
     "name": "StudySnap",
     "category": "C# desktop app",
     "summary": "A Windows app for turning notes into editable flashcards and tracking how well you recall them.",
@@ -264,18 +225,8 @@
     "context": "School project continued independently",
     "notes": [
       { "title": "From notes to active recall", "text": "StudySnap helps students review with flashcards. They can make, edit, search, and filter decks or use the OpenAI API to generate a draft deck from an attached PDF or Word document." },
-      { "title": "Decks and study sessions", "text": "The deck editor makes it easy to review and fix generated cards before studying. Study mode tracks accuracy and session history. I used an object-oriented design, with decks and progress stored locally in JSON." },
-      {
-        "title": "Project status",
-        "text": "StudySnap began as a school assignment and continues as an independent project.",
-        "items": [
-          { "label": "Current focus", "text": "Refining the interface and improving performance." },
-          { "label": "Planned", "text": "Cloud sync, backups, and advanced analytics." }
-        ]
-      }
+      { "title": "Decks and study sessions", "text": "The deck editor makes it easy to review and fix generated cards before studying. Study mode tracks accuracy and session history. I used an object-oriented design, with decks and progress stored locally in JSON." }
     ],
-    "galleryTitle": "Application overview",
-    "galleryIntro": "Follow the flow from creating and editing a deck to reviewing cards in a study session.",
     "gallery": [
       { "image": "studysnap-editor.webp", "caption": "Deck editor and flashcard preview", "width": 986, "height": 786 },
       { "image": "studysnap-session.webp", "caption": "Flashcard review session", "width": 900, "height": 700 },
@@ -284,7 +235,6 @@
   },
   {
     "slug": "slicestack",
-    "kind": "games",
     "name": "Slice Stack",
     "category": "Unity mobile game",
     "summary": "An Android stacking game built around timing, real-time mesh slicing, and haptic feedback.",

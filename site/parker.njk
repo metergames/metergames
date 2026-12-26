@@ -1,0 +1,66 @@
+---
+layout: base.njk
+pagination:
+  data: parkerPages
+  size: 1
+  alias: entry
+permalink: "/{{ entry.ui.prefix }}parker.html"
+pageStyle: parker.css
+pageScript: parker.js
+eleventyComputed:
+  title: "{{ entry.project.name }}"
+  description: "{{ entry.project.summary }}"
+  socialImage: "{{ entry.project.cover }}"
+---
+{% set project = entry.project %}
+{% set ui = entry.ui %}
+{% set t = parkerStory[ui.lang] %}
+{% set images = ui.assets + "images/" %}
+{% set outside = 'target="_blank" rel="noopener"' | safe %}
+
+<header class="pk-top">
+    <img src="{{ images }}{{ project.cover }}" alt="{{ project.coverAlt }}" width="{{ project.width }}" height="{{ project.height }}" fetchpriority="high">
+    <div class="shell">
+        <h1>Parker</h1>
+        <p>{{ t.text }}</p>
+        <p class="actions">
+            <a class="button" href="{{ project.action.url }}" {{ outside }}>{{ t.get }}</a>
+            <a class="button button-quiet" href="#update-log">{{ t.log }}</a>
+        </p>
+    </div>
+</header>
+
+<section class="tool shell" id="level-tool" aria-labelledby="tool-title">
+    <div class="tool-top">
+        <h2 id="tool-title">{{ t.tool.title }}</h2>
+        <p>{{ t.tool.text }}</p>
+    </div>
+    <div class="maker" data-words="{{ t.tool | dump }}" hidden>
+        <p class="maker-try">{{ t.tool.try }}</p>
+        <svg class="maker-lot" role="img" aria-label="{{ t.tool.lot }}"></svg>
+        <div class="maker-panel">
+            <button class="button" type="button" data-make="all">{{ t.tool.all }}</button>
+            <button class="button button-quiet" type="button" data-make="car"><i class="key key-start"></i>{{ t.tool.car }}</button>
+            <button class="button button-quiet" type="button" data-make="space"><i class="key key-target"></i>{{ t.tool.space }}</button>
+            <button class="button button-quiet" type="button" data-make="spots"><i class="key key-taken"></i>{{ t.tool.spots }}</button>
+            <label><input type="checkbox" data-make="reverse">{{ t.tool.reverse }}</label>
+            <label><input type="checkbox" data-make="cars" checked>{{ t.tool.cars }}</label>
+        </div>
+        <p class="maker-status" role="status"></p>
+    </div>
+    <figure id="behind-the-scenes">
+        <a class="shot gallery-link" href="{{ images }}parker-tooling-screenshot.webp" aria-label="{{ ui.enlarge }} · {{ t.real.alt }}"><img src="{{ images }}parker-tooling-screenshot.webp" alt="{{ t.real.alt }}" width="1619" height="881" loading="lazy" decoding="async"></a>
+        <figcaption>{{ t.real.caption }} <a href="{{ project.notes[0].link.url }}" {{ outside }}>{{ t.real.link }}</a></figcaption>
+    </figure>
+</section>
+
+<section class="play" aria-labelledby="play-title">
+    <div class="shell">
+        <h2 id="play-title">{{ t.play.title }}</h2>
+        <dl>
+            {% for item in t.play["items"] %}<div><dt>{{ item[0] }}</dt><dd>{{ item[1] }}</dd></div>{% endfor %}
+        </dl>
+    </div>
+</section>
+
+<div class="shell" lang="en">{% include project.changelog %}</div>

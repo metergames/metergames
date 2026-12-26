@@ -1,0 +1,136 @@
+{
+    "en": {
+        "intro": {
+            "title": ["I’m Ryan Morov.", "I build AI tools, web apps and games."],
+            "text": "I work on AI and computer vision as an intern at CAE, and I study computer science in Montréal.",
+            "looking": "I’m looking for a summer 2027 internship in applied AI, computer vision or developer tools."
+        },
+        "cae": {
+            "title": "At CAE",
+            "role": "Software developer intern, AI and computer vision, since June 2026",
+            "drawings": "Drawings, not real charts or data.",
+            "work": [
+                {
+                    "drawing": "chart",
+                    "title": "What changed in this airport chart?",
+                    "text": "New Jeppesen charts arrive every two weeks. I took over a prototype that compares them, reworked it and put it into production. It’s used every day, and saves one to two hours of checking per airport, every two weeks.",
+                    "more": "For some airports, processing went from about 36 minutes to 3.",
+                    "alt": "Drawing of an airport chart with one new taxiway highlighted"
+                },
+                {
+                    "drawing": "roofs",
+                    "title": "What kind of roof is this?",
+                    "text": "I trained a ResNet50 model in-house that recognizes roof types in satellite images, so generated 3D buildings match the real ones. It gets about 88% of them right.",
+                    "more": "I also built the QGIS plugin for labelling them. The model suggests, and a person confirms.",
+                    "alt": "Drawing of houses seen from above, each with a different roof, and one roof framed"
+                }
+            ],
+            "next": "I’m now starting on AI-generated textures for those buildings."
+        },
+        "projects": "Projects",
+        "tightbay": {
+            "text": "A trailer, a tight spot, and a new one every day. It runs in the browser. The server drives every run again to work out the time itself.",
+            "made": "TypeScript, Three.js and Cloudflare Workers, with more than 1,000 automated tests",
+            "play": "Play free",
+            "more": "See how it works"
+        },
+        "cipher": {
+            "text": "A daily codebreaking game for Android, with a puzzle for every day through the end of 2027 and 23 packs to explore.",
+            "made": "Kotlin, Jetpack Compose and Room",
+            "play": "Get it on Google Play",
+            "more": "Look inside"
+        },
+        "parker": {
+            "text": "A PC parking game with 46 cars and more than 200 levels. Setting up a level took about 15 minutes, so I wrote a Unity tool that does it in less than one.",
+            "made": "C# and Unity",
+            "play": "Get it on itch.io",
+            "more": "Try the level tool"
+        },
+        "also": {
+            "title": "Also made",
+            "items": [
+                { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "A Formula 1 dashboard with race results, standings and driver pages.", "made": "React, TypeScript" },
+                { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "A Windows flashcard app that turns PDF and Word notes into draft cards. It started as a school project.", "made": "C#, WPF" },
+                { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Balance three crates on a tiny truck and see how many survive the switchbacks. My final project for a game programming course.", "made": "C#, Unity" }
+            ]
+        },
+        "open": {
+            "title": "Open source",
+            "after": " of my pull requests have been merged into other people’s projects.",
+            "all": "See all of them",
+            "pulls": ["pull request", "pull requests"]
+        },
+        "end": {
+            "title": "Hiring for summer 2027?",
+            "text": "Message me on LinkedIn, or take my résumé with you.",
+            "linkedin": "Message me on LinkedIn"
+        }
+    },
+    "fr-CA": {
+        "intro": {
+            "title": ["Je suis Ryan Morov.", "Je crée des outils d’IA, des applis Web et des jeux."],
+            "text": "Je travaille en IA et en vision par ordinateur comme stagiaire chez CAE, et j’étudie l’informatique à Montréal.",
+            "looking": "Je cherche un stage pour l’été 2027 en IA appliquée, en vision par ordinateur ou en outils de développement."
+        },
+        "cae": {
+            "title": "Chez CAE",
+            "role": "Stagiaire en développement logiciel, IA et vision par ordinateur, depuis juin 2026",
+            "drawings": "Ce sont des dessins, pas de vraies cartes ni de vraies données.",
+            "work": [
+                {
+                    "drawing": "chart",
+                    "title": "Qu’est-ce qui a changé sur cette carte d’aéroport?",
+                    "text": "De nouvelles cartes Jeppesen arrivent toutes les deux semaines. J’ai repris un prototype qui les compare, je l’ai retravaillé et je l’ai mis en production. Il sert tous les jours et évite une à deux heures de vérification par aéroport, toutes les deux semaines.",
+                    "more": "Pour certains aéroports, le traitement est passé d’environ 36 minutes à 3.",
+                    "alt": "Dessin d’une carte d’aéroport avec une nouvelle voie de circulation mise en évidence"
+                },
+                {
+                    "drawing": "roofs",
+                    "title": "Quel type de toit est-ce?",
+                    "text": "J’ai entraîné à l’interne un modèle ResNet50 qui reconnaît les types de toits sur des images satellites, pour que les bâtiments 3D générés ressemblent aux vrais. Il a raison environ 88 % du temps.",
+                    "more": "J’ai aussi créé l’extension QGIS qui sert à les étiqueter. Le modèle propose, une personne confirme.",
+                    "alt": "Dessin de maisons vues d’en haut, chacune avec un toit différent, dont un est encadré"
+                }
+            ],
+            "next": "Je commence maintenant à travailler sur des textures générées par IA pour ces bâtiments."
+        },
+        "projects": "Projets",
+        "tightbay": {
+            "text": "Une remorque, une place serrée, et ça change chaque jour. Le jeu roule dans le navigateur. Le serveur refait chaque parcours pour calculer le temps lui-même.",
+            "made": "TypeScript, Three.js et Cloudflare Workers, avec plus de 1 000 tests automatisés",
+            "play": "Jouer gratuitement",
+            "more": "Voir comment ça marche"
+        },
+        "cipher": {
+            "text": "Un jeu de codes secrets pour Android, en anglais, avec une énigme par jour jusqu’à la fin de 2027 et 23 séries à explorer.",
+            "made": "Kotlin, Jetpack Compose et Room",
+            "play": "Sur Google Play",
+            "more": "Voir l’intérieur"
+        },
+        "parker": {
+            "text": "Un jeu de stationnement sur PC avec 46 voitures et plus de 200 niveaux. Préparer un niveau prenait environ 15 minutes, alors j’ai créé un outil Unity qui le fait en moins d’une.",
+            "made": "C# et Unity",
+            "play": "Télécharger sur itch.io",
+            "more": "Essayer l’outil de niveaux"
+        },
+        "also": {
+            "title": "Aussi",
+            "items": [
+                { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "Un tableau de bord de Formule 1 avec les résultats, les classements et les fiches des pilotes.", "made": "React, TypeScript" },
+                { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "Une application Windows qui transforme des notes PDF et Word en ébauches de cartes mémoire. Au départ, c’était un projet scolaire.", "made": "C#, WPF" },
+                { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Placez trois caisses sur un tout petit camion et voyez combien survivent aux lacets. Mon projet final pour un cours de programmation de jeux.", "made": "C#, Unity" }
+            ]
+        },
+        "open": {
+            "title": "Logiciels libres",
+            "after": " de mes demandes de tirage ont été fusionnées dans les projets d’autres personnes.",
+            "all": "Les voir toutes",
+            "pulls": ["demande de tirage", "demandes de tirage"]
+        },
+        "end": {
+            "title": "Vous recrutez pour l’été 2027?",
+            "text": "Écrivez-moi sur LinkedIn, ou gardez mon CV.",
+            "linkedin": "M’écrire sur LinkedIn"
+        }
+    }
+}

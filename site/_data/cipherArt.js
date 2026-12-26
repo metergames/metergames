@@ -12,7 +12,7 @@ const path = (d, fill, more = "") => `<path d="${d}" fill="${fill}" ${more}/>`;
 const stroke = (d, color, w = 2, more = "") => `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${more}/>`;
 const svg = (w, h, inner, more = "") => `<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" ${more}>${inner}</svg>`;
 
-/* The Lowest Tide, on a 1600 by 900 world. */
+/* The night sky, 1600 by 900. */
 const stars = svg(1600, 900, list(130, (i) =>
     dot(1600 * scatter(i, 1), 430 * scatter(i, 2) ** 1.3, 0.7 + 1.5 * scatter(i, 3), "#fff", `opacity="${n(0.25 + 0.7 * scatter(i, 4))}"`)));
 
@@ -21,59 +21,6 @@ const moon = svg(220, 220, `
     ${dot(110, 110, 110, "url(#moon-glow)")}${dot(110, 110, 44, "#fdf1cd")}
     ${dot(95, 98, 9, "#e8dab2")}${dot(122, 118, 12, "#e8dab2")}${dot(101, 130, 5, "#e8dab2")}${dot(128, 91, 5, "#e8dab2")}`);
 
-const cliffs = svg(1600, 900, `
-    ${path("M0 560 60 520 140 505 210 462 300 455 372 498 470 516 560 560 700 590 820 600 820 900 0 900Z", "#173450")}
-    ${path("M1600 520 1530 492 1440 500 1370 540 1290 556 1190 590 1080 604 1080 900 1600 900Z", "#1a3a57")}
-    ${path("M0 640 120 610 260 618 420 640 640 650 900 640 1180 648 1400 616 1600 600 1600 900 0 900Z", "#122b44")}
-    ${box(1477, 440, 14, 58, "#2a5073")}${box(1474, 435, 20, 7, "#0f2438")}${dot(1484, 429, 6, "#ffd88a")}`);
-
-function house(x, base, w, h, roof, tone = 0) {
-    const [dark, light, slate] = [["#2c4258", "#5d7a92", "#1b2c40"], ["#34485a", "#6d8495", "#22344a"], ["#253a50", "#4d6a83", "#172739"]][tone];
-    const top = base - h;
-    return `${box(x, top, w, h, dark)}${path(`M${x + w * 0.62} ${top}H${x + w}V${base}H${x + w * 0.7}Z`, light)}
-        ${box(x + w * 0.66, top - roof * 0.86, w * 0.11, roof * 0.7, slate)}
-        ${path(`M${x - 12} ${top + 3} ${x + w / 2} ${top - roof} ${x + w + 12} ${top + 3}Z`, slate)}
-        ${stroke(`M${x + w / 2} ${top - roof} ${x + w + 12} ${top + 3}`, "#7f9fb8", 3)}
-        ${path(`M${x + w * 0.38} ${base}V${base - h * 0.42}q${w * 0.09} -${w * 0.11} ${w * 0.18} 0V${base}Z`, "#0e1b2b")}
-        ${box(x + w * 0.12, top + h * 0.24, w * 0.15, h * 0.2, "#0e1b2b", 2)}${box(x + w * 0.7, top + h * 0.24, w * 0.15, h * 0.2, "#0e1b2b", 2)}
-        ${stroke(`M${x + 4} ${top + 5}q-9 ${h * 0.2} 2 ${h * 0.42}M${x + w * 0.3} ${top + 5}q7 ${h * 0.12} 0 ${h * 0.24}M${x + w - 6} ${top + 5}q8 ${h * 0.18} -1 ${h * 0.34}`, "#2f7d68", 4)}`;
-}
-
-const bellTower = `
-    ${box(930, 330, 150, 400, "#304a62")}${path("M1030 330H1080V730H1040Z", "#6f8ea6")}
-    ${list(9, (r) => list(4, (c) => box(938 + c * 36 + (r % 2) * 12, 478 + r * 27, 24, 11, "#243a50", 2, 'opacity=".55"')))}
-    ${path("M960 470V408a45 45 0 0 1 90 0V470Z", "#0b1726")}
-    ${path("M912 336 1005 178 1098 336Z", "#1a2b40")}${stroke("M1005 178 1098 336", "#8eb0c9", 4)}
-    ${stroke("M1005 178V136M992 152H1018", "#c9a45c", 5)}
-    ${box(918, 330, 174, 12, "#40607a", 3)}${box(922, 470, 166, 11, "#40607a", 3)}
-    ${path("M975 730V646a30 30 0 0 1 60 0V730Z", "#0b1726")}
-    ${stroke("M934 342q-12 60 3 118M1084 342q11 50 -2 92M944 482q-9 44 4 90", "#2f7d68", 6)}`;
-
-const village = svg(1600, 900, `
-    <defs><linearGradient id="sand" x2="0" y2="1"><stop stop-color="#6f7f86"/><stop offset=".45" stop-color="#565f63"/><stop offset="1" stop-color="#2a3138"/></linearGradient></defs>
-    ${path("M0 712Q180 684 360 700T760 694T1180 700T1600 680V900H0Z", "url(#sand)")}
-    ${house(120, 706, 120, 82, 58, 2)}${house(470, 702, 112, 86, 62, 2)}${house(1210, 700, 128, 90, 60, 2)}${house(1440, 694, 120, 84, 60, 2)}
-    ${bellTower}
-    ${house(262, 722, 168, 118, 86, 0)}${house(620, 724, 180, 128, 92, 1)}${house(1124, 726, 116, 96, 70, 1)}${house(1330, 716, 150, 112, 80, 0)}
-    ${oval(400, 812, 190, 22, "#2f6f86", 'opacity=".7"')}${oval(450, 806, 70, 4, "#fdf1cd", 'opacity=".5"')}
-    ${oval(1290, 790, 150, 16, "#2f6f86", 'opacity=".7"')}${oval(1310, 786, 54, 3, "#fdf1cd", 'opacity=".5"')}
-    ${list(5, (i) => `${oval(286 + i * 58, 816 - (i % 2) * 10, 25, 11, "#25384b")}${oval(286 + i * 58, 811 - (i % 2) * 10, 25, 10, "#9fb4c4")}`)}
-    ${path("M96 800q78 26 156 0l-18 34q-60 16 -120 0Z", "#5d3d2a")}${path("M96 800q78 26 156 0l-4 9q-74 22 -148 0Z", "#8a5d3e")}${stroke("M172 806V690M172 700 224 780H172", "#a9866a", 5)}
-    ${path("M1452 806q60 22 122 0l-16 30q-46 12 -90 0Z", "#40544a")}${path("M1452 806q60 22 122 0l-4 8q-58 18 -114 0Z", "#6f8a72")}
-    ${list(34, (i) => stroke(`M${n(1600 * scatter(i, 11))} ${n(752 + 140 * scatter(i, 12))}q${n(12 + 14 * scatter(i, 13))} -7 ${n(30 + 30 * scatter(i, 13))} 0`, "#1f272e", 2, 'opacity=".45"'))}
-    ${list(5, (i) => { const x = 560 + i * 190 * (0.7 + scatter(i, 5) * 0.5), y = 850 - 40 * scatter(i, 6);
-        return `<g transform="translate(${n(x)} ${n(y)})">${list(5, (a) => `<path transform="rotate(${a * 72 + i * 20})" d="M-3 0 0-14 3 0Z" fill="#d0775c"/>`)}</g>`; })}
-    ${stroke("M0 880C300 850 420 872 640 838S900 778 1005 742", "#1c242b", 26, 'opacity=".34"')}`);
-
-// Lanterns along the walk to the tower, as shares of the world, each lit once the water has passed it.
-const lanterns = [[4, 93], [13, 91.5], [22, 90.5], [30.5, 90], [37.5, 88.6], [43.5, 86.6], [49, 84.4], [54, 82.4], [58.5, 80.4], [62.8, 47.6]];
-
-const wave = (y, amp, seg = 160) => `M0 ${y}${list(20, (i) => `q${seg / 4} ${i % 2 ? amp : -amp} ${seg / 2} 0`)}V400H0Z`;
-const waterEdge = svg(1600, 60, `
-    ${path(wave(30, 13, 160).replace("V400", "V60"), "#2d7391")}
-    ${stroke(wave(30, 13, 160).split("V400")[0], "#dff3f7", 5)}${stroke(wave(43, 10, 160).split("V400")[0], "#dff3f7", 2, 'opacity=".4"')}`, 'preserveAspectRatio="none"');
-
-/* Room Thirteen. Every room is a 360 by 230 cutaway, in the order the levels are played. */
 const glowId = (i) => `lamp-${i}`;
 const room = (i, wall, floor, inner, lamp = [180, 40]) => svg(360, 230, `
     <defs><radialGradient id="${glowId(i)}" cx="${lamp[0] / 360}" cy="${lamp[1] / 230}" r=".95"><stop stop-color="#ffdf9c" stop-opacity=".62"/><stop offset=".55" stop-color="#ffb65c" stop-opacity=".16"/><stop offset="1" stop-color="#1c0f0a" stop-opacity=".55"/></radialGradient></defs>
@@ -148,9 +95,6 @@ const roof = svg(860, 330, `
     ${path("M430 0C470 26 500 58 546 88 520 92 512 78 494 84 476 90 472 70 452 74 436 78 430 60 410 72 392 82 384 74 366 84 350 92 340 86 316 88 360 58 390 26 430 0Z", "#eef6fb")}
     ${path("M0 318Q40 296 78 306T170 300T280 306T400 300T520 306T640 299T760 306T860 312V330H0Z", "#eef6fb")}`, 'class="hotel-roof"');
 
-const bell = svg(90, 100, `${path("M37 10H53L58 44Q62 62 76 74H14Q28 62 32 44Z", "#d9a650")}${path("M50 10H53L58 44Q62 62 76 74H60Q50 60 50 10Z", "#ffe3a0", 'opacity=".55"')}
-    ${dot(45, 10, 7, "#d9a650")}${box(11, 72, 68, 7, "#a87c33", 3)}`);
-
 const pine = (x, y, h, tone) => `${box(x - h * 0.03, y - h * 0.12, h * 0.06, h * 0.14, "#141c26")}${list(4, (i) => { const w = h * (0.34 - i * 0.07), top = y - h * (0.42 + i * 0.19);
     return `${path(`M${n(x - w)} ${n(y - h * (0.1 + i * 0.19))}L${n(x)} ${n(top)} ${n(x + w)} ${n(y - h * (0.1 + i * 0.19))}Z`, tone)}${path(`M${n(x - w * 0.42)} ${n(top + h * 0.135)}L${n(x)} ${n(top)} ${n(x + w * 0.42)} ${n(top + h * 0.135)}q${n(-w * 0.2)} -6 ${n(-w * 0.42)} 3t${n(-w * 0.42)} -3Z`, "#d8e8f3", 'opacity=".85"')}`; })}`;
 const mountains = svg(1600, 700, `
@@ -159,4 +103,4 @@ const mountains = svg(1600, 700, `
     ${path("M0 590Q260 500 520 566T1040 560T1600 540V700H0Z", "#2a4a66")}
     ${list(17, (i) => pine(40 + i * 98 + 30 * scatter(i, 2), 610 + 26 * scatter(i, 3), 120 + 70 * scatter(i, 4), i % 2 ? "#17324a" : "#1c3b53"))}`, 'preserveAspectRatio="xMidYMax slice"');
 
-module.exports = { stars, moon, cliffs, village, lanterns, waterEdge, bell, rooms, roof, mountains };
+module.exports = { stars, moon, rooms, roof, mountains };

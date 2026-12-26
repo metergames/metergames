@@ -58,7 +58,7 @@
           },
           {
             "label": "Laboratoire de niveaux",
-            "text": "Un conducteur d’essai stationne chaque niveau du jour avant sa sortie, puis le refait avec les mains qui tremblent pour mesurer la difficulté. C’est lui qui a tracé les quarante lignes en haut de cette page."
+            "text": "Un conducteur d’essai stationne chaque niveau du jour avant sa sortie, puis le refait avec les mains qui tremblent pour mesurer la difficulté. C’est lui qui a tracé les quarante lignes sur cette page."
           },
           {
             "label": "Le téléphone d’abord",
@@ -68,7 +68,7 @@
       },
       {
         "title": "Vérifié avant chaque mise à jour",
-        "text": "Plus de 2 000 tests unitaires et de serveur, et environ 500 vérifications dans Chromium, Firefox et WebKit, passent avant chaque mise en ligne. Tout le jeu est en français et en anglais."
+        "text": "Plus de 1 000 tests unitaires et de serveur, et environ 500 vérifications dans Chromium, Firefox et WebKit, passent avant chaque mise en ligne. Tout le jeu est en français et en anglais."
       }
     ]
   },
@@ -134,8 +134,7 @@
         "title": "Des énigmes sans ambiguïté",
         "text": "Pour The Lost Line, je vérifie les trajets possibles et les positions des leviers avant de lire les lettres. Les indices suffisent pour trouver la solution sans devoir deviner le mot."
       }
-    ],
-    "galleryTitle": "Cipher en images"
+    ]
   },
   "parker": {
     "category": "Jeu et outils Unity",
@@ -150,44 +149,20 @@
       { "title": "Créer des niveaux dans Unity", "text": "J’ai créé un outil dans l’éditeur Unity pour placer les voitures stationnées, les espaces libres et les points de départ. Il a réduit mon temps de conception des niveaux d’environ 90 %.", "alt": "Le générateur de niveaux de Parker dans l’éditeur Unity" }
     ],
     "notes": [
-      {
-        "title": "Déroulement d’une partie",
-        "items": [
-          { "label": "Progression", "text": "Gagnez de l’argent, achetez des voitures et débloquez la zone d’essai." },
-          { "label": "Épreuves chronométrées", "text": "Vous commencez avec trois cœurs. Chaque collision réduit votre récompense." },
-          { "label": "Caméras", "text": "Passez de la vue orthographique à la vue à la première personne, ou choisissez parmi quatre caméras latérales." },
-          { "label": "Aide au stationnement", "text": "Suivez les flèches et utilisez la fenêtre Mini Camera pour vérifier les angles morts." }
-        ]
-      },
-      {
-        "title": "Physique des véhicules",
-        "items": [
-          { "label": "46 voitures à conduire", "text": "Chaque voiture se conduit différemment." },
-          { "label": "Commandes", "text": "Phares, feux de freinage, feux de recul et klaxon. La voiture de police a aussi une sirène activable." },
-          { "label": "Dérapages", "text": "Les traces de pneus et le son aident à comprendre la réaction de la voiture." }
-        ]
-      },
-      {
-        "id": "behind-the-scenes",
-        "title": "Dans les coulisses",
-        "text": "Pour créer plus de 200 niveaux, j’ai développé un outil dans l’éditeur Unity. Il place les véhicules stationnés, réserve des espaces libres et configure les points de départ et d’arrivée, y compris pour les places où il faut se garer en marche arrière. L’outil a réduit mon temps de conception d’environ 90 %. Les données de jeu recueillies avec le consentement des joueurs aident à ajuster la difficulté.",
-        "linkLabel": "Lire la présentation de l’outil sur LinkedIn"
-      }
+      { "id": "behind-the-scenes", "title": "Dans les coulisses", "text": "Pour créer plus de 200 niveaux, j’ai développé un outil dans l’éditeur Unity. Il place les véhicules stationnés, réserve des espaces libres et configure les points de départ et d’arrivée, y compris pour les places où il faut se garer en marche arrière. L’outil a réduit mon temps de conception d’environ 90 %. Les données de jeu recueillies avec le consentement des joueurs aident à ajuster la difficulté.", "linkLabel": "Lire la présentation de l’outil sur LinkedIn" }
     ]
   },
   "pitwall": {
     "category": "Application Web React",
-    "summary": "J’ai créé ce tableau de bord React pour explorer les résultats de Formule 1, le classement des pilotes et les saisons précédentes.",
-    "availability": { "title": "Données en direct indisponibles", "description": "Pit Wall utilisait f1api.dev pour afficher les données de Formule 1 en direct. Le déploiement de l’API est en pause et aucune date de remise en service n’a été confirmée." },
+    "summary": "Un tableau de bord de Formule 1 avec les résultats, les classements et les fiches des pilotes, pour cette saison et les précédentes.",
     "coverAlt": "Tableau de bord Pit Wall avec le classement de Formule 1 et le compte à rebours d’une course",
     "actionLabel": "Ouvrir la démo",
-    "contribution": "Tableau de bord, récupération des données et mise en page adaptative",
-    "context": "Projet indépendant sur la Formule 1",
+    "contribution": "Conception, récupération des données et mise en page adaptative",
+    "context": "Projet indépendant",
     "notes": [
-      { "title": "Toutes les données de course au même endroit", "text": "J’ai créé Pit Wall pour suivre une saison sans changer de site pour consulter le calendrier, le classement ou les fiches des pilotes. J’ai conçu l’interface React pour qu’elle s’adapte aux différentes tailles d’écran et permette de parcourir les saisons et résultats précédents." },
-      { "title": "Récupération et traitement des données", "text": "Pit Wall récupère les données de façon asynchrone auprès de plusieurs points d’accès de l’API communautaire f1api.dev. J’ai modélisé les saisons, les pilotes et les courses avec TypeScript et séparé les requêtes de l’interface. Le traitement des données et la gestion de l’état limitent les appels pour éviter de dépasser les quotas. L’interface gère le chargement, les erreurs et les résultats vides." }
+      { "title": "Toutes les données au même endroit", "text": "J’ai créé Pit Wall pour suivre une saison de Formule 1 sans changer de site pour consulter le calendrier, les classements ou les pilotes. On peut aussi parcourir les saisons précédentes, sur un ordinateur ou un téléphone." },
+      { "title": "Quand les données manquent", "text": "Les données viennent de f1api.dev, une API communautaire qui n’est pas toujours disponible. Quand elle est en panne, Pit Wall affiche une copie enregistrée de la saison 2026. Les requêtes sont séparées de l’interface, tout est typé avec TypeScript, et l’interface gère le chargement, les erreurs et les réponses incomplètes." }
     ],
-    "galleryTitle": "Aperçu de l’interface",
     "gallery": [
       { "caption": "Calendrier de la saison et résultats" },
       { "caption": "Fiche du pilote et statistiques" },
@@ -204,15 +179,8 @@
     "context": "Projet scolaire poursuivi de façon indépendante",
     "notes": [
       { "title": "Des notes aux cartes mémoire", "text": "StudySnap permet de réviser avec des cartes mémoire. Les étudiants peuvent créer, modifier, chercher et filtrer les paquets, ou générer un premier paquet avec l’API OpenAI à partir d’un document PDF ou Word joint." },
-      { "title": "Paquets de cartes et séances de révision", "text": "L’éditeur permet de vérifier et de corriger les cartes générées avant la révision. Le mode Révision enregistre le taux de bonnes réponses et l’historique des séances. L’application suit une conception orientée objet et enregistre les paquets et la progression localement en JSON." },
-      { "title": "État du projet", "text": "StudySnap a commencé comme travail scolaire et se poursuit comme projet indépendant.", "items": [
-          { "label": "Priorités actuelles", "text": "Affiner l’interface et améliorer les performances." },
-          { "label": "À venir", "text": "Synchronisation infonuagique, sauvegardes et statistiques avancées." }
-        ]
-      }
+      { "title": "Paquets de cartes et séances de révision", "text": "L’éditeur permet de vérifier et de corriger les cartes générées avant la révision. Le mode Révision enregistre le taux de bonnes réponses et l’historique des séances. L’application suit une conception orientée objet et enregistre les paquets et la progression localement en JSON." }
     ],
-    "galleryTitle": "Aperçu de l’application",
-    "galleryIntro": "Suivez le parcours de la création d’un paquet de cartes jusqu’à sa révision.",
     "gallery": [
       { "caption": "Éditeur de paquets et aperçu d’une carte mémoire" },
       { "caption": "Séance de révision de cartes mémoire" },

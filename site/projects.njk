@@ -8,78 +8,48 @@ permalink: "/{{ entry.ui.prefix }}{{ entry.project.slug }}.html"
 eleventyComputed:
   title: "{{ entry.project.name }}"
   description: "{{ entry.project.summary }}"
-  socialImage: "{{ entry.project.socialImage or entry.project.cover }}"
+  socialImage: "{{ entry.project.cover }}"
 ---
 {% set project = entry.project %}
 {% set ui = entry.ui %}
-<article class="project-detail detail-{{ project.slug }}">
-    {% if project.availability %}
-    <aside class="project-availability" aria-label="{{ project.availability.title }}">
-        <strong>{{ project.availability.title }}</strong>
-        <p>{{ project.availability.description }}</p>
-    </aside>
-    {% endif %}
-    <header class="page-heading project-heading">
-        <div>
-            <p class="eyebrow">{{ project.category }}</p>
-            <h1>{{ project.name }}</h1>
-        </div>
+{% set images = ui.assets + "images/" %}
+{% set outside = 'target="_blank" rel="noopener"' | safe %}
+<article class="page shell">
+    <header class="page-top">
+        <h1>{{ project.name }}</h1>
         <div>
             <p>{{ project.summary }}</p>
-            <div class="actions">
-                {% if project.action and not project.availability %}<a class="button button-primary" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ project.action.label }}</a>{% endif %}
-                {% if project.repository %}<a class="button {% if project.action and not project.availability %}button-outline{% else %}button-primary{% endif %}" href="{{ project.repository }}" target="_blank" rel="noopener">{{ ui.viewGitHub }}</a>{% endif %}
-                {% if project.action and project.availability %}<a class="button button-outline" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ project.action.label }}</a>{% endif %}
-                {% if project.changelog %}<a class="text-link" href="#update-log">{{ ui.changelog }}</a>{% endif %}
-            </div>
-            {% if project.status %}<p class="project-status">{{ project.status }}</p>{% endif %}
-            {% if project.launch %}<p class="project-status"><strong>{{ ui.launch }}</strong> {{ ui.launchSteps }} <code>{{ project.launch }}</code>.</p>{% endif %}
+            <p class="actions">
+                {% if project.action %}<a class="button" href="{{ project.action.url }}" {{ outside }}>{{ project.action.label }}</a>{% endif %}
+                {% if project.repository %}<a class="button button-quiet" href="{{ project.repository }}" {{ outside }}>{{ ui.sourceCode }}</a>{% endif %}
+            </p>
+            {% if project.status %}<p class="note">{{ project.status }}</p>{% endif %}
+            {% if project.launch %}<p class="note">{{ ui.launchSteps }} <code>{{ project.launch }}</code>.</p>{% endif %}
         </div>
     </header>
 
-    {% if project.slides %}
-    {% include "walkthrough.njk" %}
-    {% elif project.slug == 'slicestack' %}
-    <section class="detail-cover phone-cover" aria-label="{{ ui.gallery }}">
+    {% if project.slug == 'slicestack' %}
+    <div class="phones">
         {% for shot in project.gallery %}
         <figure>
-            <a class="gallery-link" href="{{ ui.assets }}images/{{ shot.image }}" aria-label="{{ ui.enlarge }} · {{ shot.caption }}">
-                <img src="{{ ui.assets }}images/{{ shot.image }}" alt="{{ shot.caption }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async">
-            </a>
-            <figcaption>{{ shot.caption }}</figcaption>
+            <a class="shot gallery-link" href="{{ images }}{{ shot.image }}" aria-label="{{ ui.enlarge }} · {{ shot.caption }}"><img src="{{ images }}{{ shot.image }}" alt="{{ shot.caption }}" width="{{ shot.width }}" height="{{ shot.height }}" decoding="async"></a>
         </figure>
         {% endfor %}
-    </section>
-    {% else %}
-    <div class="detail-cover">
-        <a class="detail-cover-link gallery-link" href="{{ ui.assets }}images/{{ project.cover }}" aria-label="{{ ui.enlarge }} · {{ project.name }} {{ ui.overview }}">
-            <img src="{{ ui.assets }}images/{{ project.cover }}" alt="{{ project.coverAlt }}" width="{{ project.width }}" height="{{ project.height }}">
-        </a>
     </div>
+    {% else %}
+    <a class="shot gallery-link" href="{{ images }}{{ project.cover }}" aria-label="{{ ui.enlarge }} · {{ project.name }} {{ ui.overview }}"><img src="{{ images }}{{ project.cover }}" alt="{{ project.coverAlt }}" width="{{ project.width }}" height="{{ project.height }}" fetchpriority="high"></a>
     {% endif %}
 
     {% include "project-notes.njk" %}
 
     {% if project.gallery and project.slug != 'slicestack' %}
-    <section class="gallery-section" aria-labelledby="gallery-title">
-        <div class="section-heading">
-            <h2 id="gallery-title">{{ project.galleryTitle or ui.gallery }}</h2>
-        </div>
-        {% if project.galleryIntro %}<p class="gallery-intro">{{ project.galleryIntro }}</p>{% endif %}
-        <div class="gallery">
-            {% for shot in project.gallery %}
-            <figure>
-                <a class="gallery-link" href="{{ ui.assets }}images/{{ shot.image }}" aria-label="{{ ui.enlarge }} · {{ shot.caption }}">
-                    <img src="{{ ui.assets }}images/{{ shot.image }}" alt="{{ shot.caption }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async">
-                </a>
-                <figcaption>{{ shot.caption }}</figcaption>
-            </figure>
-            {% endfor %}
-        </div>
+    <section class="gallery" aria-label="{{ ui.gallery }}">
+        {% for shot in project.gallery %}
+        <figure>
+            <a class="shot gallery-link" href="{{ images }}{{ shot.image }}" aria-label="{{ ui.enlarge }} · {{ shot.caption }}"><img src="{{ images }}{{ shot.image }}" alt="{{ shot.caption }}" width="{{ shot.width }}" height="{{ shot.height }}" loading="lazy" decoding="async"></a>
+            <figcaption>{{ shot.caption }}</figcaption>
+        </figure>
+        {% endfor %}
     </section>
-    {% endif %}
-
-    {% if project.changelog %}
-    <div lang="en">{% include project.changelog %}</div>
     {% endif %}
 </article>

@@ -6,6 +6,8 @@ pagination:
   alias: entry
 permalink: "/{{ entry.ui.prefix }}cipher.html"
 story: true
+alwaysDark: true
+pageStyle: cipher.css
 pageScript: cipher.js
 eleventyComputed:
   title: "{{ entry.project.name }}"
@@ -16,7 +18,7 @@ eleventyComputed:
 {% set ui = entry.ui %}
 {% set tale = cipherStory[ui.lang] %}
 {% set shots = ui.assets + "images/cipher/dark/" %}
-{% macro playButton(more) %}<a class="button button-primary {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
+{% macro playButton(more) %}<a class="button {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
 
 <div class="story-bar">
     <div class="shell">
@@ -56,27 +58,6 @@ eleventyComputed:
     </div>
 </section>
 
-<section class="track tide" data-track="tide" aria-labelledby="tide-title">
-    <div class="pin">
-        <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="sky-moon">{{ cipherArt.moon | safe }}</div></div>
-        <div class="world" aria-hidden="true">
-            {{ cipherArt.cliffs | safe }}
-            {{ cipherArt.village | safe }}
-            <div class="bell">{{ cipherArt.bell | safe }}</div>
-            {% for spot in cipherArt.lanterns %}<i class="lantern" style="left:{{ spot[0] }}%;top:{{ spot[1] }}%"></i>{% endfor %}
-            <div class="sea"><div class="sea-edge">{{ cipherArt.waterEdge | safe }}{{ cipherArt.waterEdge | safe }}</div></div>
-        </div>
-        <div class="tale shell">
-            <h2 id="tide-title">{{ tale.tide.title }}</h2>
-            <div class="tale-lines">
-                {% for line in tale.tide.lines %}<p>{{ line }}</p>{% endfor %}
-            </div>
-            <p class="tale-tag">{{ tale.tide.tag }}</p>
-        </div>
-        <div class="curtain" aria-hidden="true"></div>
-    </div>
-</section>
-
 <section class="track inn" data-track="inn" aria-labelledby="inn-title">
     <div class="pin">
         <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="inn-hills">{{ cipherArt.mountains | safe }}</div></div>
@@ -97,31 +78,28 @@ eleventyComputed:
     </div>
 </section>
 
-<section class="track cipher-gallery" id="pitch" data-track="gallery" aria-labelledby="pitch-title">
-    <div class="pin">
-        <div class="shell gallery-top">
-            <h2 id="pitch-title">{{ tale.shots }}</h2>
-            <div class="gallery-themes" role="group" aria-label="{{ ui.galleryThemes }}" hidden>
-                <button type="button" data-gallery-theme="light" aria-pressed="false">{{ ui.light }}</button>
-                <button type="button" data-gallery-theme="dark" aria-pressed="true">{{ ui.dark }}</button>
-                <button type="button" data-gallery-theme="hacker" aria-pressed="false">Hacker</button>
-            </div>
+<section class="cipher-gallery" id="pitch" aria-labelledby="pitch-title">
+    <div class="shell gallery-top">
+        <h2 id="pitch-title">{{ tale.shots }}</h2>
+        <div class="gallery-themes" role="group" aria-label="{{ ui.galleryThemes }}" hidden>
+            <button type="button" data-gallery-theme="light" aria-pressed="false">{{ ui.light }}</button>
+            <button type="button" data-gallery-theme="dark" aria-pressed="true">{{ ui.dark }}</button>
+            <button type="button" data-gallery-theme="hacker" aria-pressed="false">Hacker</button>
         </div>
-        <div class="cipher-shots">
-            {% for slide in project.slides %}
-            {% set image = shots + slide.themeImage + ".webp" %}
-            <figure>
-                <a class="gallery-link" href="{{ image }}" aria-label="{{ ui.enlarge }} · {{ slide.title }}">
-                    <img data-cipher-image="{{ slide.themeImage }}" src="{{ image }}" alt="{{ slide.alt }}" width="{{ slide.width }}" height="{{ slide.height }}" loading="lazy" decoding="async">
-                </a>
-                <figcaption>
-                    <h3>{{ slide.title }}</h3>
-                    <p>{{ slide.text }}</p>
-                </figcaption>
-            </figure>
-            {% endfor %}
-        </div>
-        <div class="shell gallery-foot" aria-hidden="true"><i><b></b></i></div>
+    </div>
+    <div class="cipher-shots">
+        {% for slide in project.slides %}
+        {% set image = shots + slide.themeImage + ".webp" %}
+        <figure>
+            <a class="gallery-link" href="{{ image }}" aria-label="{{ ui.enlarge }} · {{ slide.title }}">
+                <img data-cipher-image="{{ slide.themeImage }}" src="{{ image }}" alt="{{ slide.alt }}" width="{{ slide.width }}" height="{{ slide.height }}" loading="lazy" decoding="async">
+            </a>
+            <figcaption>
+                <h3>{{ slide.title }}</h3>
+                <p>{{ slide.text }}</p>
+            </figcaption>
+        </figure>
+        {% endfor %}
     </div>
 </section>
 
@@ -139,7 +117,7 @@ eleventyComputed:
     </div>
 </section>
 
-<section class="shell story-details project-detail detail-cipher" aria-labelledby="details-title">
+<section class="shell story-details" aria-labelledby="details-title">
     <h2 id="details-title">{{ tale.details }}</h2>
     {% include "project-notes.njk" %}
     <div lang="en">{% include project.changelog %}</div>

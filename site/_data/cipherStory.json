@@ -24,15 +24,6 @@
                 "alt": "Four versions of the Cipher widget with the daily puzzle, a lit streak and a frozen one"
             }
         ],
-        "tide": {
-            "title": "The Lowest Tide",
-            "lines": [
-                "Every sixty years, the sea lets go of a village.",
-                "Your grandmother walked out there last time and left you a trail.",
-                "Ring the bell. Be back before the water is."
-            ],
-            "tag": "Ten puzzles. Free."
-        },
         "hotel": {
             "title": "Room Thirteen",
             "text": "The snow has closed the road and you have the night shift. At two in the morning a bell rings for room 13. The hotel has no room 13.",
@@ -47,18 +38,9 @@
             "label": "Move the letters back",
             "right": "That’s it. The next one is waiting in the app.",
             "facts": [
-                [
-                    "305",
-                    "puzzles in themed packs"
-                ],
-                [
-                    "13",
-                    "packs that are free"
-                ],
-                [
-                    "18",
-                    "ciphers to learn"
-                ]
+                ["305", "puzzles in themed packs"],
+                ["13", "packs that are free"],
+                ["18", "ciphers to learn"]
             ]
         },
         "details": "About the project"
@@ -88,15 +70,6 @@
                 "alt": "Quatre formats du widget Cipher avec l’énigme du jour, une série active et une série gelée"
             }
         ],
-        "tide": {
-            "title": "The Lowest Tide",
-            "lines": [
-                "Tous les soixante ans, la mer rend un village.",
-                "Votre grand-mère y est allée la dernière fois et vous a laissé une piste.",
-                "Sonnez la cloche. Revenez avant l’eau."
-            ],
-            "tag": "Dix énigmes gratuites."
-        },
         "hotel": {
             "title": "Room Thirteen",
             "text": "La neige a fermé la route et vous travaillez de nuit. À deux heures du matin, une sonnette retentit pour la chambre 13. L’hôtel n’a pas de chambre 13.",
@@ -111,18 +84,9 @@
             "label": "Reculer les lettres",
             "right": "C’est ça! Le prochain vous attend dans l’application.",
             "facts": [
-                [
-                    "305",
-                    "énigmes dans les collections"
-                ],
-                [
-                    "13",
-                    "collections gratuites"
-                ],
-                [
-                    "18",
-                    "codes à apprendre"
-                ]
+                ["305", "énigmes dans les collections"],
+                ["13", "collections gratuites"],
+                ["18", "codes à apprendre"]
             ]
         },
         "details": "À propos du projet"
