@@ -51,6 +51,11 @@ img { display: block; max-width: 100%; height: auto; }
 .made { color: var(--muted); font-size: .97rem; }
 
 .site-header { view-transition-name: header; }
+/* Leaves while you read down and slides back as soon as you scroll up. The two story pages have a bar of their own. */
+.site-header[data-follow] { position: sticky; z-index: 6; top: 0; border-bottom: 1px solid transparent; background: var(--paper); }
+.site-header[data-floating] { border-color: var(--line); }
+.site-header[data-away] { translate: 0 -101%; }
+html:has(.site-header[data-follow]) { scroll-padding-top: 5.5rem; }
 .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 72px; }
 .brand { padding-block: .7rem; font-size: 1.12rem; font-weight: 700; letter-spacing: -.02em; text-decoration: none; white-space: nowrap; }
 .main-nav { display: flex; align-items: center; gap: clamp(.1rem, 1vw, .6rem); margin-inline-end: -.7rem; }
@@ -133,4 +138,5 @@ img { display: block; max-width: 100%; height: auto; }
     @view-transition { navigation: auto; }
     ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
     html { scroll-behavior: smooth; }
+    .site-header[data-follow] { transition: translate .32s cubic-bezier(.2, .7, .25, 1), border-color .32s; }
 }

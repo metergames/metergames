@@ -45,7 +45,7 @@
 </head>
 <body>
     <a class="skip-link" href="#main">{{ ui.skip }}</a>
-    <header class="site-header">
+    <header class="site-header"{% if not story %} data-follow{% endif %}>
         <div class="shell header-inner">
             <a class="brand" href="./"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>
             <nav class="main-nav" aria-label="{{ ui.navLabel }}">
