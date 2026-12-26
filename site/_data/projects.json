@@ -179,7 +179,7 @@
     "coverAlt": "A blue car approaching parking spots in Parker",
     "width": 1909,
     "height": 847,
-    "action": { "label": "Download for Windows", "url": "https://meter-g-a-m-e-s.itch.io/parker" },
+    "action": { "label": "Download for Windows", "url": "https://metergames.itch.io/parker" },
     "stack": ["C#", "Unity", "Unity Editor"],
     "contribution": "Vehicle systems, level design, and tooling",
     "context": "Independent PC game",
@@ -201,7 +201,7 @@
       {
         "title": "Vehicle physics",
         "items": [
-          { "label": "45 drivable cars", "text": "Each car handles differently." },
+          { "label": "46 drivable cars", "text": "Each car handles differently." },
           { "label": "Vehicle controls", "text": "Headlights, brake lights, reverse lights, and horns. The police car also has toggleable sirens." },
           { "label": "Drifting", "text": "Skid marks and audio help you judge what the car is doing." }
         ]

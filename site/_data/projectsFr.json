@@ -162,7 +162,7 @@
       {
         "title": "Physique des véhicules",
         "items": [
-          { "label": "45 voitures à conduire", "text": "Chaque voiture se conduit différemment." },
+          { "label": "46 voitures à conduire", "text": "Chaque voiture se conduit différemment." },
           { "label": "Commandes", "text": "Phares, feux de freinage, feux de recul et klaxon. La voiture de police a aussi une sirène activable." },
           { "label": "Dérapages", "text": "Les traces de pneus et le son aident à comprendre la réaction de la voiture." }
         ]
