@@ -1,7 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
-    "stars": 17800,
+    "stars": 17806,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -13,11 +13,14 @@
   },
   {
     "repository": "ersinkoc/phonebox",
-    "stars": 19809,
+    "stars": 19954,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2546, "title": "Preserve keyboard focus and text selection when Settings refreshes the widget inspector", "date": "2026-12-26" },
+      { "number": 2548, "title": "Use a more recognizable Codex icon across sessions, quotas and approval prompts", "date": "2026-12-26" },
+      { "number": 2545, "title": "Fix Device batteries getting stuck on Loading when no devices report a battery level", "date": "2026-12-26" },
       { "number": 2106, "title": "Games widget: fix narrow idle tabs, fractional VRAM and malformed play-time stats", "date": "2026-12-20" },
       { "number": 1784, "title": "Add optional per-device icons to Output selection", "date": "2026-12-15" },
       { "number": 1773, "title": "Speed up ADB reverse and wake tests by shortening the polling interval", "date": "2026-12-15" },
@@ -59,7 +62,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
-    "stars": 28121,
+    "stars": 28125,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
