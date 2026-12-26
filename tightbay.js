@@ -115,22 +115,10 @@ function fit(canvas) {
 }
 
 /* The first section. TIGHT and BAY part, the truck backs its trailer in between, and the letters turn
-   into the street that drive was made on. Forty more drives follow, then each bay opens onto a place. */
-const OPEN = [0.12, 0.72];
-const DRIVE = [0.62, 3];
-const STREET = [3.2, 3.9];
-const SWARM = [4.15, 7.35];
-const LONGEST = 24.4;
-const DOORS = 7.75;
-const EACH = 1.35;
-
-// Where each picture's own bay is, as shares of the picture, wide and tall.
-const MOUTHS = [
-    [[[0.4926, 0.4226], [0.4175, 0.4441], [0.3783, 0.3712], [0.4463, 0.3542]], [[0.5084, 0.4625], [0.4127, 0.4735], [0.363, 0.4258], [0.4543, 0.416]]],
-    [[[0.4621, 0.5446], [0.5481, 0.5181], [0.622, 0.6393], [0.524, 0.6757]], [[0.4529, 0.527], [0.5562, 0.517], [0.6113, 0.5772], [0.502, 0.5885]]],
-    [[[0.5546, 0.4869], [0.4827, 0.4785], [0.5207, 0.2791], [0.5757, 0.2839]], [[0.5643, 0.4922], [0.4782, 0.4888], [0.5162, 0.362], [0.5928, 0.3647]]],
-    [[[0.5409, 0.4528], [0.4787, 0.4399], [0.5287, 0.308], [0.5807, 0.3167]], [[0.5441, 0.4815], [0.4636, 0.4754], [0.5197, 0.3871], [0.5937, 0.3922]]],
-];
+   into the street that drive was made on. */
+const OPEN = [0.08, 0.5];
+const DRIVE = [0.42, 2.05];
+const STREET = [2.2, 2.75];
 
 /* Every piece of the picture is a layer of its own that only moves, turns and fades, which a graphics card
    does without drawing anything again. A layer's size is in metres, at this many pixels each. */
@@ -169,22 +157,12 @@ const shape = (markup, viewBox) => {
     return svg;
 };
 
-// The part of the street the forty drive on, in metres.
-const LANE = { from: -21.5, to: 24.5, low: -7.4, high: 10.4 };
-
 async function stageScene(root) {
     const lot = find(".lot", root);
-    const [wear, paints, drives] = await Promise.all([load("wear"), load("paints"), fetch(`${pictures}drives.bin`).then((answer) => answer.arrayBuffer()).then(readDrives)]);
+    const wear = await load("wear");
     await document.fonts.load('100px "Saira Stencil One"');
     const words = [painted("TIGHT", wear), painted("BAY", wear)];
-    const [below, hud] = [find(".hero-below", root), find(".hud", root)];
-    const [time, inside, outside] = [find(".hud-time", root), find(".hud-in", root), find(".hud-out", root)];
-    const beats = find(".beats", root);
-    const texts = all(".beat", root);
-    const places = all(".place", root).map((place) => ({ place, image: find("img", place), caption: find("figcaption", place) }));
-    const mouth = find(".mouth", root);
-    const outline = find("polygon", mouth);
-    const best = drives.filter((drive) => drive.how === 1).reduce((a, b) => (b.seconds < a.seconds ? b : a));
+    const [below, time, text] = [find(".hero-below", root), find(".stage-time", root), find(".beat", root)];
     const show = (element, opacity) => {
         element.style.opacity = opacity.toFixed(3);
         element.style.visibility = opacity > 0.001 ? "inherit" : "hidden";
@@ -195,15 +173,10 @@ async function stageScene(root) {
     const letters = words.map((word) => layer(lot, word.image, -word.pad, word.w + word.pad, BAY.length / 2 + word.pad));
     lot.prepend(ground);
     ground.className = "ground";
-    const streetImage = find(".street", root);
-    streetImage.loading = "eager";
-    streetImage.alt = "";
+    const streetImage = picture("street");
     const streetLayer = layer(lot, streetImage, -36, 36, 22);
     const bayShape = shape('<rect class="bay-fill" x="-1.4" y="-2.3" width="2.8" height="4.6"/><path class="bay-line" pathLength="1" d="M-1.4 2.3H1.4V-2.3H-1.4Z"/><path class="bay-mark" d="M0 1.69L.54 .79H.27L0 1.285-.27 .79H-.54Z"/>', "-2.4 -2.4 4.8 4.8");
     const bayLayer = layer(lot, bayShape, -2.4, 2.4, 2.4);
-    const swarmCanvas = document.createElement("canvas");
-    const swarmLayer = layer(lot, swarmCanvas, LANE.from, LANE.to, (LANE.high - LANE.low) / 2);
-    const swarmPaint = swarmCanvas.getContext("2d");
     const rigPictures = ["trailer-shadow", "truck-shadow", "trailer", "truck"].map(picture);
     const [trailerShadow, truckShadow] = [layer(lot, rigPictures[0], -5.15, 0.64, 1.52), layer(lot, rigPictures[1], -1.92, 5.12, 1.53)];
     const lamps = document.createElement("div");
@@ -226,7 +199,6 @@ async function stageScene(root) {
     const between = (a, b, share) => ({ x: mix(a.x, b.x, share), y: mix(a.y, b.y, share), sx: mix(a.sx, b.sx, share), sy: mix(a.sy, b.sy, share), m: a.m * (b.m / a.m) ** share, turn: mix(a.turn, b.turn, share) });
 
     const view = { w: 0, h: 0 };
-    let sharp = 0;
     const size = () => {
         view.w = lot.clientWidth;
         view.h = lot.clientHeight;
@@ -236,10 +208,6 @@ async function stageScene(root) {
         // The ground is a little more than a screenful, with the word at its middle.
         ground.style.width = `${((view.w * 1.2) / word.m) * UNIT}px`;
         ground.style.height = `${((view.h * 1.5) / word.m) * UNIT}px`;
-        const [across, along] = [LANE.to - LANE.from, LANE.high - LANE.low];
-        sharp = Math.min(street.m * Math.min(devicePixelRatio || 1, 2), Math.sqrt(1.1e6 / (across * along)));
-        swarmCanvas.width = Math.round(across * sharp);
-        swarmCanvas.height = Math.round(along * sharp);
     };
     size();
     addEventListener("resize", size);
@@ -252,183 +220,47 @@ async function stageScene(root) {
         letters.forEach((put, i) => put(camera, edges[i] + (1 - come) * (i ? 5 : -5), BAY.y + (tall && !i ? 5.5 : 0), 0, arrive));
     };
 
-    let swarmDrawn = -1;
-    const drawSwarm = (seconds) => {
-        if (seconds === swarmDrawn) return;
-        swarmDrawn = seconds;
-        const ctx = swarmPaint;
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, swarmCanvas.width, swarmCanvas.height);
-        ctx.setTransform(sharp, 0, 0, -sharp, -LANE.from * sharp, LANE.high * sharp);
-        // On the sheet of paints a truck is 250 across, a trailer 200, and a row is 90 high.
-        const [tw, rw, high] = [250, 200, 90];
-        let [parked, failed] = [0, 0];
-        ctx.lineJoin = "round";
-        for (const drive of drives) {
-            const now = Math.min(seconds, drive.seconds);
-            const over = seconds - drive.seconds;
-            const good = drive.how === 1;
-            if (over >= 0) good ? parked++ : failed++;
-            ctx.beginPath();
-            const upto = now * 5;
-            for (let i = 0; i <= Math.min(upto, drive.track.length - 1); i++) {
-                const p = drive.track[i];
-                ctx.lineTo(p[0] * 0.01 - (RIG.hitch * Math.cos(p[2] * 0.001) + RIG.trailerAxle * Math.cos(p[3] * 0.001)), p[1] * 0.01 - (RIG.hitch * Math.sin(p[2] * 0.001) + RIG.trailerAxle * Math.sin(p[3] * 0.001)));
-            }
-            ctx.lineWidth = drive === best && over > 0 ? 0.22 : 0.09;
-            ctx.strokeStyle = over < 0 ? "#ffffff" : good ? "#6fe48c" : "#ff8a6b";
-            ctx.globalAlpha = (over < 0 ? 0.3 : drive === best ? 0.95 : good ? 0.5 : 0.3);
-            ctx.stroke();
-        }
-        drives.forEach((drive, n) => {
-            const over = seconds - drive.seconds;
-            const left = drive === best ? 1 : 1 - span(over, 0.7, 1.7);
-            const pose = poseAt(drive.track, Math.min(seconds, drive.seconds) * 5);
-            const [hx, hy] = hitchOf(pose);
-            if (left > 0) {
-                const row = (n % 6) * high;
-                ctx.globalAlpha = left * (drive === best && over > 0 ? 1 : 0.94);
-                ctx.save();
-                ctx.translate(hx, hy);
-                ctx.rotate(pose.t);
-                ctx.scale(1, -1);
-                ctx.drawImage(paints, tw, row, rw, high, -4.75, -1.12, 4.99, 2.24);
-                ctx.restore();
-                ctx.save();
-                ctx.translate(pose.x, pose.y);
-                ctx.rotate(pose.h);
-                ctx.scale(1, -1);
-                ctx.drawImage(paints, 0, row, tw, high, -1.52, -1.13, 6.24, 2.26);
-                ctx.restore();
-            }
-            if (over > 0 && over < 1.2) {
-                ctx.globalAlpha = 1 - over / 1.2;
-                ctx.strokeStyle = drive.how === 1 ? "#6fe48c" : "#ff6a48";
-                ctx.lineWidth = 0.3;
-                ctx.beginPath();
-                ctx.arc(hx - 2.9 * Math.cos(pose.t), hy - 2.9 * Math.sin(pose.t), 1 + over * 2.2, 0, Math.PI * 2);
-                ctx.stroke();
-            }
-        });
-        ctx.globalAlpha = 1;
-        find("b", inside).textContent = parked;
-        find("b", outside).textContent = failed;
-    };
-
-    let warm = false;
-    const draw = (t, arrived) => {
-        const { w, h } = view;
+    return (t, arrived) => {
+        const { h } = view;
         const { tall, word, street } = cameras(view);
-        const doors = places.map((_, i) => span(t, DOORS + i * EACH, DOORS + 0.82 + i * EACH));
-        if (!warm && t > 2) {
-            warm = true;
-            for (const { image } of places) image.loading = "eager";
-        }
-
         const seconds = mix(-2.4, run.seconds + 0.6, span(t, ...DRIVE));
         const parked = seconds >= run.seconds;
         const closer = tall ? 0 : ease(span(seconds, 7, 13.5)) * (1 - ease(span(t, STREET[0], STREET[1] + 0.2)));
         const near = { ...word, x: 3.4, y: 4, sy: h * 0.46, m: word.m * 1.3 };
-        let camera = between(between(word, near, closer), street, ease(span(t, STREET[0] + 0.15, STREET[1] + 0.25)));
-        // Into the first bay: the street comes closer round it.
-        const bay = onScreen(camera, BAY.x, BAY.y);
-        if (doors[0] > 0) camera = { ...camera, x: BAY.x, y: BAY.y, sx: bay[0], sy: bay[1], m: camera.m * (1 + ease(doors[0]) * 1.3) };
+        const camera = between(between(word, near, closer), street, ease(span(t, STREET[0] + 0.15, STREET[1] + 0.25)));
+        const city = ease(span(t, ...STREET));
+        const [gx, gy] = onScreen(camera, word.x, BAY.y);
+        ground.style.visibility = city < 1 ? "inherit" : "hidden";
+        ground.style.transform = `translate(${gx}px, ${gy}px) rotate(${-camera.turn}rad) scale(${camera.m / UNIT}) translate(-50%, -50%)`;
+        placeWords(camera, tall, ease(span(t, ...OPEN)), city < 1 ? arrived : 0);
+        streetLayer(camera, 0, 0, 0, city);
+        const share = span(t, 0.42, 0.8);
+        bayShape.style.setProperty("--share", share);
+        bayShape.classList.toggle("is-in", parked);
+        bayLayer(camera, BAY.x, BAY.y, 0, share > 0 ? 1 : 0);
 
-        lot.style.visibility = doors[0] < 1 ? "visible" : "hidden";
-        if (doors[0] < 1) {
-            const city = ease(span(t, ...STREET));
-            const [gx, gy] = onScreen(camera, word.x, BAY.y);
-            ground.style.visibility = city < 1 ? "inherit" : "hidden";
-            ground.style.transform = `translate(${gx}px, ${gy}px) rotate(${-camera.turn}rad) scale(${camera.m / UNIT}) translate(-50%, -50%)`;
-            placeWords(camera, tall, ease(span(t, ...OPEN)), city < 1 ? arrived : 0);
-            streetLayer(camera, 0, 0, 0, city);
-            const racing = span(t, SWARM[0] - 0.25, SWARM[0]);
-            const stay = 1 - racing;
-            const share = span(t, 0.5, 0.95);
-            bayShape.style.setProperty("--share", share);
-            bayShape.classList.toggle("is-in", parked);
-            bayLayer(camera, BAY.x, BAY.y, 0, share > 0 ? stay : 0);
+        const pose = seconds < 0 ? { ...poseAt(run.track, 0), x: run.track[0][0] / 100 + seconds * 3.6 } : poseAt(run.track, seconds * 10);
+        const [hx, hy] = hitchOf(pose);
+        const here = seconds > -2.4 ? 1 : 0;
+        trailerShadow(camera, hx + 0.32, hy - 0.28, pose.t, here * 0.5);
+        truckShadow(camera, pose.x + 0.38, pose.y - 0.34, pose.h, here * 0.5);
+        lampLayer(camera, hx, hy, pose.t, seconds > 6.7 && !parked ? here : 0);
+        trailer(camera, hx, hy, pose.t, here);
+        truck(camera, pose.x, pose.y, pose.h, here);
+        // A ring as the trailer comes to rest.
+        const ring = span(t, DRIVE[1] - 0.08, DRIVE[1] + 0.35);
+        ringLayer(camera, BAY.x, BAY.y, 0, ring < 1 && ring > 0 ? 1 - ring : 0, 0.3 + ring * 0.75);
 
-            const pose = seconds < 0 ? { ...poseAt(run.track, 0), x: run.track[0][0] / 100 + seconds * 3.6 } : poseAt(run.track, seconds * 10);
-            const [hx, hy] = hitchOf(pose);
-            const here = seconds > -2.4 ? stay : 0;
-            trailerShadow(camera, hx + 0.32, hy - 0.28, pose.t, here * 0.5);
-            truckShadow(camera, pose.x + 0.38, pose.y - 0.34, pose.h, here * 0.5);
-            lampLayer(camera, hx, hy, pose.t, seconds > 6.7 && !parked ? here : 0);
-            trailer(camera, hx, hy, pose.t, here);
-            truck(camera, pose.x, pose.y, pose.h, here);
-            // A ring as the trailer comes to rest.
-            const ring = span(t, DRIVE[1] - 0.08, DRIVE[1] + 0.35);
-            ringLayer(camera, BAY.x, BAY.y, 0, ring < 1 && ring > 0 ? 1 - ring : 0, 0.3 + ring * 0.75);
+        const clock = clamp(seconds, 0, run.seconds).toFixed(1);
+        if (time.textContent !== clock) time.textContent = clock;
+        time.classList.toggle("is-in", parked);
 
-            const swarm = mix(0, LONGEST, span(t, ...SWARM));
-            if (racing > 0) drawSwarm(swarm);
-            swarmLayer(camera, 0, (LANE.high + LANE.low) / 2, 0, racing);
-            const clock = (racing ? swarm : clamp(seconds, 0, run.seconds)).toFixed(1);
-            if (time.textContent !== clock) time.textContent = clock;
-            time.classList.toggle("is-in", !racing && parked);
-            inside.hidden = outside.hidden = !racing;
-        }
-
-        show(below, 1 - span(t, 0.18, 0.55));
-        show(hud, span(t, 0.95, 1.15) * (1 - span(t, DOORS - 0.25, DOORS)));
-        const from = [STREET[1] - 0.1, 5.05, 6.3, DOORS - 0.1];
-        texts.forEach((text, i) => {
-            const seen = span(t, from[i], from[i] + 0.22) * (1 - span(t, from[i + 1] - 0.22, from[i + 1]));
-            show(text, seen);
-            text.style.transform = `translateY(${mix(4, 0, ease(span(t, from[i], from[i] + 0.3))) - span(t, from[i + 1] - 0.25, from[i + 1]) * 3}vh)`;
-        });
-        beats.style.setProperty("--shade", (span(t, from[0], from[0] + 0.22) * (1 - span(t, from[3] - 0.22, from[3]))).toFixed(3));
-
-        // The places. Each one shows through the bay of the one before it.
-        let glow = 0;
-        places.forEach(({ place, image, caption }, i) => {
-            const open = doors[i];
-            const next = doors[i + 1] ?? 0;
-            const seen = open > 0 && next < 1;
-            place.style.visibility = seen ? "visible" : "hidden";
-            if (!seen) return;
-            const corners = i ? mouthOf(i - 1, w, h, doors[i]) : bayCorners(camera);
-            const [cx, cy] = middle(corners);
-            const grow = open < 1 ? Math.exp(ease(open) * Math.log(70)) : 0;
-            const points = corners.map(([x, y]) => [cx + (x - cx) * grow, cy + (y - cy) * grow]);
-            place.style.clipPath = open < 1 ? `polygon(${points.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(",")})` : "none";
-            if (open > 0 && open < 1) {
-                outline.setAttribute("points", points.map((point) => point.map((value) => value.toFixed(1)).join()).join(" "));
-                glow = 1 - span(open, 0.55, 0.9);
-            }
-            if (i < places.length - 1) {
-                const [mx, my] = middle(mouthOf(i, w, h, 0));
-                const zoom = 1 + ease(next) * 1.3;
-                image.style.transform = `translate(${mx * (1 - zoom)}px, ${my * (1 - zoom)}px) scale(${zoom})`;
-            }
-            show(caption, span(open, 0.62, 0.92) * (1 - span(next, 0, 0.3)));
-            caption.style.transform = `translateY(${mix(4, 0, ease(span(open, 0.6, 0.95))) - span(next, 0, 0.3) * 3}vh)`;
-        });
-        show(mouth, glow);
+        show(below, 1 - span(t, 0.14, 0.42));
+        show(time, span(t, 0.8, 1));
+        const told = span(t, STREET[1] - 0.15, STREET[1] + 0.15);
+        show(text, told);
+        text.firstElementChild.style.transform = `translateY(${mix(4, 0, ease(told))}vh)`;
     };
-    return (t, arrived, changed) => {
-        if (changed) swarmDrawn = -1;
-        draw(t, arrived);
-    };
-
-    function middle(points) {
-        return [0, 1].map((k) => points.reduce((sum, point) => sum + point[k], 0) / points.length);
-    }
-    function bayCorners(camera) {
-        const [a, b] = [BAY.width / 2, BAY.length / 2];
-        return [[-a, -b], [a, -b], [a, b], [-a, b]].map(([x, y]) => onScreen(camera, BAY.x + x, BAY.y + y));
-    }
-    // A picture fills the screen and is cut at its sides, so its bay moves with the shape of the screen.
-    function mouthOf(i, w, h, zoomed) {
-        const high = w <= h;
-        const [iw, ih] = high ? [1000, 1700] : [2000, 1250];
-        const scale = Math.max(w / iw, h / ih);
-        const corners = MOUTHS[i][high ? 1 : 0].map(([x, y]) => [w / 2 + (x - 0.5) * iw * scale, h / 2 + (y - 0.5) * ih * scale]);
-        const [cx, cy] = middle(corners);
-        const zoom = 1 + ease(zoomed) * 1.3;
-        return corners.map(([x, y]) => [cx + (x - cx) * zoom, cy + (y - cy) * zoom]);
-    }
 }
 
 /* The word in paint that years of tyres went over. */
@@ -488,7 +320,7 @@ if (moving) {
             const next = Math.abs(gap) < 0.0006 || Math.abs(gap) > 3 ? goal : now + gap * (1 - Math.exp(-elapsed / 85));
             const arrived = ease(span(stamp - born, 60, 760));
             const seen = root.getBoundingClientRect().bottom > 0;
-            if (seen && (next !== now || stale || arrived < 1)) draw(next, arrived, stale);
+            if (seen && (next !== now || stale || arrived < 1)) draw(next, arrived);
             now = next;
             stale = false;
             bar.classList.toggle("is-shown", goal > 1.2 && last.getBoundingClientRect().top > high * 0.5);
@@ -507,6 +339,106 @@ if (moving) {
         wake();
     });
 }
+
+/* Forty drives into the same gap, three times as fast as they were driven. */
+async function drivesScene(root) {
+    const canvas = find(".drives", root);
+    const ctx = canvas.getContext("2d");
+    const again = find("button", root);
+    const [inside, outside] = [find(".count-in b", root), find(".count-out b", root)];
+    const [images, paints, drives] = await Promise.all([loadArt(), load("paints"), fetch(`${pictures}drives.bin`).then((answer) => answer.arrayBuffer()).then(readDrives)]);
+    const best = drives.filter((drive) => drive.how === 1).reduce((a, b) => (b.seconds < a.seconds ? b : a));
+    const longest = Math.max(...drives.map((drive) => drive.seconds)) + 1.8;
+    let seconds = moving ? 0 : longest;
+    let [frame, before] = [0, 0];
+
+    const draw = () => {
+        const { w, h, density } = fit(canvas);
+        if (!w) return;
+        const small = w < h * 1.6;
+        aim(ctx, density, { x: small ? 4 : 1.5, y: 1.2, sx: w / 2, sy: h / 2, m: Math.max(w / (small ? 25 : 46), h / 19), turn: 0 });
+        ctx.globalAlpha = 1;
+        drawStreet(ctx, images);
+        // On the sheet of paints a truck is 250 across, a trailer 200, and a row is 90 high.
+        const [tw, rw, high] = [250, 200, 90];
+        let [parked, failed] = [0, 0];
+        ctx.lineJoin = "round";
+        for (const drive of drives) {
+            const now = Math.min(seconds, drive.seconds);
+            const over = seconds - drive.seconds;
+            const good = drive.how === 1;
+            if (over >= 0) good ? parked++ : failed++;
+            ctx.beginPath();
+            const upto = now * 5;
+            for (let i = 0; i <= Math.min(upto, drive.track.length - 1); i++) {
+                const p = drive.track[i];
+                ctx.lineTo(p[0] * 0.01 - (RIG.hitch * Math.cos(p[2] * 0.001) + RIG.trailerAxle * Math.cos(p[3] * 0.001)), p[1] * 0.01 - (RIG.hitch * Math.sin(p[2] * 0.001) + RIG.trailerAxle * Math.sin(p[3] * 0.001)));
+            }
+            ctx.lineWidth = drive === best && over > 0 ? 0.22 : 0.09;
+            ctx.strokeStyle = over < 0 ? "#ffffff" : good ? "#6fe48c" : "#ff8a6b";
+            ctx.globalAlpha = (over < 0 ? 0.3 : drive === best ? 0.95 : good ? 0.5 : 0.3);
+            ctx.stroke();
+        }
+        drives.forEach((drive, n) => {
+            const over = seconds - drive.seconds;
+            const left = drive === best ? 1 : 1 - span(over, 0.7, 1.7);
+            const pose = poseAt(drive.track, Math.min(seconds, drive.seconds) * 5);
+            const [hx, hy] = hitchOf(pose);
+            if (left > 0) {
+                const row = (n % 6) * high;
+                ctx.globalAlpha = left * (drive === best && over > 0 ? 1 : 0.94);
+                ctx.save();
+                ctx.translate(hx, hy);
+                ctx.rotate(pose.t);
+                ctx.scale(1, -1);
+                ctx.drawImage(paints, tw, row, rw, high, -4.75, -1.12, 4.99, 2.24);
+                ctx.restore();
+                ctx.save();
+                ctx.translate(pose.x, pose.y);
+                ctx.rotate(pose.h);
+                ctx.scale(1, -1);
+                ctx.drawImage(paints, 0, row, tw, high, -1.52, -1.13, 6.24, 2.26);
+                ctx.restore();
+            }
+            if (over > 0 && over < 1.2) {
+                ctx.globalAlpha = 1 - over / 1.2;
+                ctx.strokeStyle = drive.how === 1 ? "#6fe48c" : "#ff6a48";
+                ctx.lineWidth = 0.3;
+                ctx.beginPath();
+                ctx.arc(hx - 2.9 * Math.cos(pose.t), hy - 2.9 * Math.sin(pose.t), 1 + over * 2.2, 0, Math.PI * 2);
+                ctx.stroke();
+            }
+        });
+        ctx.globalAlpha = 1;
+        inside.textContent = parked;
+        outside.textContent = failed;
+    };
+    const tick = (stamp) => {
+        seconds = Math.min(longest, seconds + (Math.min(stamp - before, 60) / 1000) * 3);
+        before = stamp;
+        draw();
+        frame = seconds < longest ? requestAnimationFrame(tick) : 0;
+        again.hidden = frame !== 0;
+    };
+    const play = () => {
+        if (frame || seconds >= longest) return;
+        before = performance.now();
+        frame = requestAnimationFrame(tick);
+    };
+    again.addEventListener("click", () => {
+        seconds = 0;
+        play();
+    });
+    again.hidden = seconds < longest;
+    draw();
+    new ResizeObserver(draw).observe(canvas);
+    new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting) return play();
+        cancelAnimationFrame(frame);
+        frame = 0;
+    }, { threshold: 0.4 }).observe(canvas);
+}
+drivesScene(find(".proof"));
 
 /* The street to try: the game's own way of moving a truck with a trailer, on the page's street. */
 function yardGame(root) {

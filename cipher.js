@@ -42,7 +42,7 @@ class Reels {
         this.draw(this.shifts, this.ghost ?? 0);
     }
 
-    // The letters above and below show through while a reel is turning.
+    // The letters above and below show through while a reel is turning. Those below stay faint: there is text under them.
     draw(shifts, ghost = 0) {
         this.shifts = shifts;
         this.ghost = ghost;
@@ -59,7 +59,7 @@ class Reels {
                 const letter = letterAt(base + k - 1);
                 if (face.textContent !== letter) face.textContent = letter;
                 const flat = clamp(1 - Math.abs(away) * 1.04);
-                face.style.opacity = Math.max(flat, ghost * clamp(1.6 - Math.abs(away)) * 0.2).toFixed(3);
+                face.style.opacity = Math.max(flat, ghost * clamp(1.6 - Math.abs(away)) * (away > 0 ? 0.05 : 0.2)).toFixed(3);
                 face.style.transform = `translate(-50%, ${(away * 0.86).toFixed(3)}em) scaleY(${(1 - Math.abs(away) * 0.24).toFixed(3)})`;
             });
         });
@@ -88,7 +88,7 @@ const show = (element, opacity, transform) => {
 const arrival = { now: 0, length: 1.35 };
 const landing = (i, from, to) => span(arrival.now, from + i * 0.07, to + i * 0.07);
 
-/* First the word turns into place, then the phone rises, spins from screen to screen and opens onto the sea. */
+/* First the word turns into place, then the phone rises, spins from screen to screen and opens onto the night. */
 function stageScene(root) {
     const hero = find(".hero", root);
     const word = find("h1", root);
@@ -104,7 +104,7 @@ function stageScene(root) {
     // Decoded ahead of time, so the first spin doesn't stutter.
     for (const screen of screens) screen.decode().catch(() => {});
     const faces = [...screens, night];
-    const slot = 0.92;
+    const slot = 0.84;
     const begin = 1.95;
     const end = begin + slot * features.length;
 
@@ -113,7 +113,7 @@ function stageScene(root) {
         const solved = span(t, 0.85, 1);
         title.draw(turns.map((turn, i) => turn + 1.4 * (1 - landing(i, 0.18, 0.88)) ** 3), (1 - solved) * span(arrival.now, 0.75, 1.35));
         title.reels.forEach((reel, i) => (reel.style.opacity = landing(i, 0.18, 0.6)));
-        word.style.color = `color-mix(in srgb, var(--ink) ${Math.round(solved * 100)}%, var(--accent-text))`;
+        word.style.color = `color-mix(in srgb, var(--ink) ${Math.round(solved * 100)}%, var(--accent))`;
         shift.textContent = Math.ceil(turns.reduce((sum, turn) => sum + turn, 0) / turns.length - 0.05);
         const rise = ease(span(t, 1.05, 1.9));
         show(below, 1 - span(t, 0.95, 1.2), `translateY(${span(t, 0.95, 1.4) * -8}vh)`);
@@ -148,62 +148,6 @@ function stageScene(root) {
         });
         curtain.style.opacity = span(leave, 0.72, 0.96);
     };
-}
-
-/* The water falls and leaves a village behind. The camera follows the lanterns to the bell, then the sea comes back. */
-function tideScene(root) {
-    const pin = find(".pin", root);
-    const world = find(".world", root);
-    const sea = find(".sea", root);
-    const bell = find(".bell", root);
-    const lanterns = all(".lantern", root);
-    const spots = lanterns.map((lantern) => [parseFloat(lantern.style.left) / 100, parseFloat(lantern.style.top) / 100]);
-    const heading = find("h2", root);
-    const lines = all(".tale-lines p", root);
-    const tag = find(".tale-tag", root);
-    const moon = find(".sky-moon", root);
-    const tale = find(".tale", root);
-    const curtain = find(".curtain", root);
-    const zoom = 1.4;
-    let width = 0;
-
-    const size = () => {
-        const height = view.h * (narrow() ? 0.72 : 1);
-        width = Math.max(view.w, (height * 16) / 9) * zoom;
-        world.style.width = `${width}px`;
-        return height;
-    };
-    const draw = (t) => {
-        const area = size();
-        const walk = clamp((t - 1.5) / 0.115, 0, spots.length - 1);
-        const from = Math.floor(walk);
-        const [ax, ay] = spots[from];
-        const [bx, by] = spots[Math.min(from + 1, spots.length - 1)];
-        const follow = ease(span(t, 1.2, 1.6));
-        const fx = mix(narrow() ? 0.56 : 0.5, mix(ax, bx, walk - from), follow);
-        const fy = mix(0.5, mix(ay, by, walk - from) - 0.12, follow);
-        const scale = mix(1 / zoom, 1, ease(span(t, 1.35, 2.6)));
-        const w = width * scale;
-        const h = (w * 9) / 16;
-        const tx = clamp(view.w * (narrow() ? 0.5 : 0.62) - fx * w, view.w - w, 0);
-        const ty = clamp((1 - fy) * h - area * 0.5, 0, h - area);
-        world.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-        moon.style.transform = `translate(${tx * 0.03}px, ${ty * 0.05}px)`;
-
-        const back = span(t, 3.05, 3.65);
-        const level = back ? mix(1.0, -0.15, back ** 1.6) : mix(0.3, 1.0, ease(span(t, 0.3, 1.75)));
-        sea.style.transform = `translateY(${((level * width * 9) / 16).toFixed(1)}px)`;
-        lanterns.forEach((lantern, i) => lantern.classList.toggle("is-lit", t > 1.5 + i * 0.115 && spots[i][1] < level));
-        bell.style.transform = `rotate(${(Math.sin((t - 2.55) * 15) * 24 * span(t, 2.5, 2.62) * (1 - span(t, 3.1, 3.4))).toFixed(2)}deg)`;
-
-        show(heading, span(t, -0.45, 0), `translateY(${mix(10, 0, ease(span(t, -0.5, 0.05)))}vh)`);
-        [[0.1, 1.15], [1.2, 2.2], [2.25, 9]].forEach(([start, stop], i) => show(lines[i], span(t, start, start + 0.14) * (1 - span(t, stop - 0.12, stop))));
-        show(tag, span(t, 2.55, 2.7));
-        tale.style.opacity = 1 - span(t, 3.25, 3.5);
-        curtain.style.opacity = span(t, 3.5, 3.68);
-    };
-    draw.pin = pin;
-    return draw;
 }
 
 /* A dark hotel in the snow. The camera climbs with the lights and steps back once all ten are on. */
@@ -294,83 +238,6 @@ function snowfall(root) {
     }).observe(canvas);
 }
 
-/* The screenshots. Moving down the page moves them sideways, and dragging them moves the page. */
-function galleryScene(root) {
-    const row = find(".cipher-shots", root);
-    const cards = Array.from(row.children);
-    const bar = find(".gallery-foot b", root);
-    // The row moves a little further than the page, so ten pictures don't take long to pass.
-    const glideBy = narrow() ? 1.4 : 1.6;
-    let travel = 0;
-    let shift = 0;
-    const size = () => {
-        travel = Math.max(0, row.scrollWidth - view.w);
-        root.style.height = `${view.h + travel / glideBy}px`;
-    };
-    const top = () => root.getBoundingClientRect().top + scrollY;
-    const goTo = (left, behavior = "smooth") => scrollTo({ top: top() + clamp(left, 0, travel) / glideBy, behavior });
-    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
-    size();
-    addEventListener("resize", size);
-    new ResizeObserver(size).observe(row);
-
-    // The row is wider than the page, so all of its pictures load together shortly before it arrives.
-    new IntersectionObserver(([entry], watcher) => {
-        if (!entry.isIntersecting) return;
-        watcher.disconnect();
-        for (const picture of all("img", row)) picture.loading = "eager";
-    }, { rootMargin: "200% 0px" }).observe(root);
-
-    cards.forEach((card, i) => card.addEventListener("focusin", () => {
-        if (card.matches(":has(:focus-visible)")) goTo(cards[i].offsetLeft - (view.w - cards[i].offsetWidth) / 2);
-    }));
-
-    let hold = null;
-    row.addEventListener("dragstart", (event) => event.preventDefault());
-    row.addEventListener("pointerdown", (event) => {
-        if (event.button !== 0) return;
-        hold = { id: event.pointerId, x: event.clientX, from: scrollY, last: event.clientX, at: event.timeStamp, speed: 0, moved: false };
-    });
-    addEventListener("pointermove", (event) => {
-        if (!hold || event.pointerId !== hold.id) return;
-        if (!hold.moved && Math.abs(event.clientX - hold.x) < 7) return;
-        hold.moved = true;
-        row.classList.add("is-held");
-        const pace = (event.clientX - hold.last) / Math.max(1, event.timeStamp - hold.at);
-        Object.assign(hold, { speed: hold.speed * 0.6 + pace * 0.4, last: event.clientX, at: event.timeStamp });
-        goTo((hold.from - top()) * glideBy - (event.clientX - hold.x), "instant");
-    });
-    const drop = (event) => {
-        if (!hold || event.pointerId !== hold.id) return;
-        const { moved, speed, at } = hold;
-        hold = null;
-        row.classList.remove("is-held");
-        if (!moved) return;
-        // Letting go of a screenshot must not open it.
-        addEventListener("click", (click) => {
-            click.preventDefault();
-            click.stopPropagation();
-        }, { capture: true, once: true, signal: AbortSignal.timeout(80) });
-        const glide = event.timeStamp - at < 80 ? speed * 260 : 0;
-        goTo(Math.round(((scrollY - top()) * glideBy - glide) / step()) * step());
-    };
-    addEventListener("pointerup", drop);
-    addEventListener("pointercancel", drop);
-
-    return (t) => {
-        shift = clamp(t * view.h * glideBy, 0, travel);
-        row.style.transform = `translate3d(${-shift}px, 0, 0)`;
-        bar.style.transform = `scaleX(${travel ? shift / travel : 1})`;
-        const middle = view.w / 2 + shift;
-        const arrive = 1 - ease(span(t, -0.75, 0));
-        cards.forEach((card, i) => {
-            const away = clamp((card.offsetLeft + card.offsetWidth / 2 - middle) / view.w, -1.2, 1.2);
-            const picture = card.firstElementChild;
-            picture.style.transform = `perspective(1100px) translateY(${arrive * (8 + i * 7)}vh) rotateY(${(-away * 34).toFixed(2)}deg) scale(${(1 - Math.abs(away) * 0.1).toFixed(3)})`;
-        });
-    };
-}
-
 /* Your turn */
 const lastCode = find(".last-code");
 const dial = find("#last-dial");
@@ -399,9 +266,9 @@ dial.addEventListener("input", () => {
 
 /* Every scene gets its scroll position in screen heights, slightly smoothed so a mouse wheel doesn't jerk it. */
 if (moving) {
-    const scenes = { stage: stageScene, tide: tideScene, inn: innScene, gallery: galleryScene };
+    const scenes = { stage: stageScene, inn: innScene };
     // How many screen heights of scrolling one unit of a scene takes.
-    const paces = { stage: 0.74, tide: 0.68, inn: 0.62, gallery: 1 };
+    const paces = { stage: 0.64, inn: 0.52 };
     const tracks = all("[data-track]").map((element) => ({ element, draw: scenes[element.dataset.track](element), pace: paces[element.dataset.track], now: null }));
     snowfall(find(".inn"));
     const bar = find(".story-bar");
@@ -425,8 +292,8 @@ if (moving) {
             const goal = clamp(-box.top / view.h, -1.2, box.height / view.h) / track.pace;
             const near = box.bottom > -view.h * 0.3 && box.top < view.h * 1.2;
             const gap = goal - (track.now ?? goal);
-            // A long jump lands at once. Holding a screenshot must not lag behind the hand.
-            const direct = track.now === null || !near || Math.abs(gap) > 1.5 || find(".is-held", track.element);
+            // A long jump lands at once.
+            const direct = track.now === null || !near || Math.abs(gap) > 1.5;
             const next = direct || Math.abs(gap) < 0.0006 ? goal : track.now + gap * (1 - Math.exp(-elapsed / 85));
             if (next === track.now && !track.stale) continue;
             track.now = next;
@@ -450,7 +317,6 @@ if (moving) {
     // The letters wait for their font, or they would change shape on the way in.
     Promise.race([document.fonts.ready, new Promise((done) => setTimeout(done, 1200))]).then(() => {
         document.documentElement.classList.add("arrives");
-        new ResizeObserver(wake).observe(find(".cipher-shots"));
         wake();
     });
 }

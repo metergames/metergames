@@ -3,21 +3,10 @@
         "play": "Play free",
         "start": "Scroll to park it",
         "intro": "One tight spot, one trailer, a new one every day.",
-        "beats": [
-            { "title": "One spot a day", "text": "Everyone gets the same street, the same truck and the same gap. Bumps cost seconds, and the fastest run tops the board." },
-            { "title": "Forty goes at one gap", "text": "Forty drives by the game’s own test driver, each with its own line and shaky hands. Ten got in without touching a thing." },
-            { "title": "No made-up times", "text": "The server drives every run on the board again from the same steering and pedals. If it ends any other way, it doesn’t count." }
-        ],
-        "in": "in clean",
-        "out": "not this time",
-        "places": "A few of the places",
-        "stops": [
-            { "image": "slipway", "title": "Down the slipway", "text": "A boat on the trailer and water on both sides.", "alt": "An orange pickup backs a small boat down a slipway between two wooden pontoons in a marina" },
-            { "image": "hay-run", "title": "The hay run", "text": "Two loads to drop, with sheep watching.", "alt": "A pickup backs a trailer of hay bales between two sheep pens at sunset" },
-            { "image": "ferry-lanes", "title": "Last one on the ferry", "text": "A full-size semi, one lane left, and a forklift that’s still working.", "alt": "A semi truck lines its long trailer up with the last free lane between rows of trailers in the rain" },
-            { "image": "across-the-tracks", "title": "Across the tracks", "text": "Reverse a tanker over the rails. Mind the wagon.", "alt": "A tanker backs over a railway line towards a gap between stacks of containers" },
-            { "image": "christmas-market", "title": "Christmas market", "text": "Trees for two pitches, and one very big tree in the way.", "alt": "A pickup with a trailer of Christmas trees backs towards a ring of market stalls on a snowy night" }
-        ],
+        "beat": {
+            "title": "One spot a day",
+            "text": "Everyone gets the same street, the same truck and the same gap. Bumps cost seconds, and the fastest run tops the board."
+        },
         "yard": {
             "title": "Have a go",
             "text": "You’ve pulled past the gap. Hold reverse and steer gently. The trailer goes the opposite way.",
@@ -35,10 +24,38 @@
             "folded": "The trailer folded.",
             "away": "That’s out of the street."
         },
+        "proof": {
+            "title": "No made-up times",
+            "text": "The server drives every run on the board again from the same steering and pedals. If it ends any other way, it doesn’t count.",
+            "drives": "Forty drives by the game’s own test driver, each with its own line and shaky hands. Ten got in without touching a thing.",
+            "label": "Forty goes at one gap",
+            "in": "in clean",
+            "out": "not this time",
+            "again": "Watch again"
+        },
+        "places": "Two of the places",
+        "stops": [
+            {
+                "image": "slipway",
+                "title": "Down the slipway",
+                "text": "A boat on the trailer and water on both sides.",
+                "alt": "An orange pickup backs a small boat down a slipway between two wooden pontoons in a marina"
+            },
+            {
+                "image": "ferry-lanes",
+                "title": "Last one on the ferry",
+                "text": "A full-size semi, one lane left, and a forklift that’s still working.",
+                "alt": "A semi truck lines its long trailer up with the last free lane between rows of trailers in the rain"
+            }
+        ],
         "last": {
             "title": "Today’s spot is waiting",
             "text": "It runs in your browser, on a phone or a computer. No account needed to play.",
-            "facts": [["1", "new level a day"], ["5", "trucks with trailers"], ["0", "things to install"]]
+            "facts": [
+                ["1", "new level a day"],
+                ["5", "trucks with trailers"],
+                ["0", "things to install"]
+            ]
         },
         "details": "About the project"
     },
@@ -46,21 +63,10 @@
         "play": "Jouer gratuitement",
         "start": "Faites défiler pour la stationner",
         "intro": "Une place serrée, une remorque, et ça change chaque jour.",
-        "beats": [
-            { "title": "Une place par jour", "text": "Tout le monde a la même rue, le même camion et le même espace. Chaque contact coûte des secondes. Le parcours le plus rapide prend la tête du classement." },
-            { "title": "Quarante essais, un seul espace", "text": "Quarante parcours du conducteur d’essai du jeu, chacun avec sa trajectoire et les mains qui tremblent. Dix sont entrés sans rien toucher." },
-            { "title": "Pas de temps inventés", "text": "Le serveur refait chaque parcours du classement avec le même volant et les mêmes pédales. S’il ne finit pas de la même façon, il ne compte pas." }
-        ],
-        "in": "sans rien toucher",
-        "out": "pas cette fois",
-        "places": "Quelques-uns des lieux",
-        "stops": [
-            { "image": "slipway", "title": "Sur la cale", "text": "Un bateau sur la remorque et de l’eau des deux côtés.", "alt": "Une camionnette orange descend un petit bateau en marche arrière entre deux pontons de bois dans une marina" },
-            { "image": "hay-run", "title": "La tournée du foin", "text": "Deux chargements à livrer, sous l’œil des moutons.", "alt": "Une camionnette recule une remorque de foin entre deux enclos de moutons au coucher du soleil" },
-            { "image": "ferry-lanes", "title": "Dernier à bord", "text": "Un semi-remorque, une seule voie libre et un chariot élévateur qui travaille encore.", "alt": "Un semi-remorque aligne sa longue remorque avec la dernière voie libre entre des rangées de remorques sous la pluie" },
-            { "image": "across-the-tracks", "title": "De l’autre côté des rails", "text": "Reculez une citerne par-dessus la voie ferrée. Attention au wagon.", "alt": "Un camion-citerne recule par-dessus une voie ferrée vers un espace entre des piles de conteneurs" },
-            { "image": "christmas-market", "title": "Marché de Noël", "text": "Des sapins pour deux emplacements, et un très gros sapin dans le chemin.", "alt": "Une camionnette avec une remorque de sapins recule vers un cercle de kiosques par une nuit de neige" }
-        ],
+        "beat": {
+            "title": "Une place par jour",
+            "text": "Tout le monde a la même rue, le même camion et le même espace. Chaque contact coûte des secondes. Le parcours le plus rapide prend la tête du classement."
+        },
         "yard": {
             "title": "À vous d’essayer",
             "text": "Vous avez dépassé l’espace. Maintenez la marche arrière et tournez doucement. La remorque part du côté opposé.",
@@ -78,10 +84,38 @@
             "folded": "La remorque s’est mise en portefeuille.",
             "away": "Vous êtes sorti de la rue."
         },
+        "proof": {
+            "title": "Pas de temps inventés",
+            "text": "Le serveur refait chaque parcours du classement avec le même volant et les mêmes pédales. S’il ne finit pas de la même façon, il ne compte pas.",
+            "drives": "Quarante parcours du conducteur d’essai du jeu, chacun avec sa trajectoire et les mains qui tremblent. Dix sont entrés sans rien toucher.",
+            "label": "Quarante essais, un seul espace",
+            "in": "sans rien toucher",
+            "out": "pas cette fois",
+            "again": "Revoir"
+        },
+        "places": "Deux des lieux",
+        "stops": [
+            {
+                "image": "slipway",
+                "title": "Sur la cale",
+                "text": "Un bateau sur la remorque et de l’eau des deux côtés.",
+                "alt": "Une camionnette orange descend un petit bateau en marche arrière entre deux pontons de bois dans une marina"
+            },
+            {
+                "image": "ferry-lanes",
+                "title": "Dernier à bord",
+                "text": "Un semi-remorque, une seule voie libre et un chariot élévateur qui travaille encore.",
+                "alt": "Un semi-remorque aligne sa longue remorque avec la dernière voie libre entre des rangées de remorques sous la pluie"
+            }
+        ],
         "last": {
             "title": "La place d’aujourd’hui vous attend",
             "text": "Le jeu s’ouvre dans votre navigateur, sur téléphone ou ordinateur. Aucun compte requis pour jouer.",
-            "facts": [["1", "nouveau niveau par jour"], ["5", "camions avec remorque"], ["0", "chose à installer"]]
+            "facts": [
+                ["1", "nouveau niveau par jour"],
+                ["5", "camions avec remorque"],
+                ["0", "chose à installer"]
+            ]
         },
         "details": "À propos du projet"
     }

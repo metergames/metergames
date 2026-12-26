@@ -1,0 +1,117 @@
+@font-face { font-family: "Saira Stencil One"; src: url("fonts/saira-stencil-one.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+.intro { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 1.6rem clamp(2rem, 6vw, 6rem); align-items: end; padding-block: clamp(2.2rem, 8vh, 5.5rem) clamp(2.4rem, 8vh, 5rem); }
+.intro h1 span { display: block; }
+.intro-text { display: grid; gap: .9rem; font-size: 1.16rem; line-height: 1.5; }
+.intro-text strong { font-weight: 640; }
+.intro-text .actions { margin-top: .5rem; font-size: 1.0625rem; }
+
+/* CAE, drawn like a chart. */
+.cae { --field: light-dark(#0e5e63, #0b4649); --deep: light-dark(#0a4a4f, #08373a); --mark: #ffcb52; padding-block: clamp(2.6rem, 6vw, 4.5rem); background: var(--field); color: #fff; }
+.cae-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .2rem 1.4rem; margin-bottom: clamp(1.4rem, 3vw, 2.2rem); }
+.cae-top p { color: #d5eaea; }
+.cae-work { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2.4rem clamp(1.5rem, 4vw, 3.5rem); }
+.cae-work h3 { margin-top: 1.2rem; font-size: clamp(1.25rem, 1.9vw, 1.55rem); }
+.cae-work p { margin-top: .6rem; color: #e9f4f4; }
+.cae-next { margin-top: clamp(1.8rem, 4vw, 2.6rem); padding-top: 1.2rem; border-top: 1px solid #ffffff3d; }
+.cae-next small { color: #cfe5e5; font-size: .94rem; }
+.drawing { overflow: hidden; border-radius: 10px; background: var(--deep); color: #cfe9e9; }
+.drawing svg { display: block; width: 100%; }
+.drawing .ground { fill: #ffffff12; }
+.drawing .solid { fill: #ffffff2e; }
+.drawing .way { stroke: #7fb4b6; stroke-linecap: butt; }
+.drawing .runway { fill: #eaf6f6; stroke: none; }
+.drawing .paint { stroke: var(--deep); }
+.drawing .old { stroke: #7fb4b6; opacity: .45; stroke-dasharray: 9 8; }
+.drawing .new { stroke: var(--mark); stroke-dasharray: 1; }
+.drawing .ring { stroke: var(--mark); stroke-width: 2.5; stroke-dasharray: 7 7; }
+.drawing .letters { fill: #fff; stroke: none; font: 650 15px var(--font); }
+.drawing .fresh { fill: var(--mark); }
+.drawing .street { fill: #ffffff1a; }
+.drawing .lane { fill: none; stroke: #ffffff5c; stroke-width: 2; stroke-dasharray: 14 12; }
+.drawing .s1 { fill: #b9dada; }
+.drawing .s2 { fill: #8fbcbd; }
+.drawing .s3 { fill: #5d9395; }
+.drawing .s4 { fill: #4a7f82; }
+.drawing .tree { fill: #ffffff24; }
+.drawing .frame { fill: none; stroke: var(--mark); stroke-width: 4; }
+
+.projects > h2 { padding-block: clamp(2.6rem, 6vw, 4.5rem) 1.3rem; }
+.project-text { max-width: 44ch; font-size: 1.16rem; line-height: 1.5; }
+.projects .actions { margin-top: 1.4rem; }
+.projects .made { margin-top: 1.1rem; }
+.tb, .ci, .pk { color-scheme: dark; }
+
+/* Tightbay. The letters are as tall as the bay, so everything is measured in the game's metres (--u). */
+.tb { --accent: #f5c842; --on-accent: #1c1a12; --muted: #dddbd2; overflow: hidden; background: #434241 url("images/tightbay/asphalt.webp") center / 320px; color: #f6f4ec; }
+.tb > .shell { container-type: inline-size; padding-block: clamp(2.2rem, 6vw, 5rem); }
+.tb h3 { font: 400 18.7cqw/1 "Saira Stencil One", var(--font); letter-spacing: 0; }
+.tb-word { --u: calc(.7em / 4.6); position: relative; display: flex; justify-content: space-between; height: .74em; color: #f2f0e6; line-height: .72; text-decoration: none; }
+.tb-word > span { display: block; height: .7em; margin-top: .01em; }
+.tb-word > span:first-child, .tb-word > span:last-child { margin-inline: -.02em; line-height: .82; }
+.tb-bay { position: relative; z-index: 1; width: calc(2.8 * var(--u)); border: calc(.16 * var(--u)) solid #55cf72; background: #55cf7259; }
+.tb-rig { position: absolute; left: 50%; top: calc(50% + 2.95 * var(--u)); rotate: 90deg; }
+.tb-rig img { position: absolute; max-width: none; height: auto; filter: drop-shadow(calc(-.12 * var(--u)) calc(-.2 * var(--u)) calc(.12 * var(--u)) #0007); }
+.tb-trailer { left: calc(-4.75 * var(--u)); top: calc(-1.12 * var(--u)); width: calc(4.99 * var(--u)); }
+.tb-truck { position: absolute; rotate: 8deg; }
+.tb-truck img { left: calc(-.22 * var(--u)); top: calc(-1.13 * var(--u)); width: calc(6.24 * var(--u)); }
+.tb-below { display: grid; grid-template-columns: minmax(0, 1fr) 35.4cqw; gap: 14cqw; align-items: start; margin-top: clamp(1.6rem, 3.4vw, 2.6rem); }
+.tb-below > img { border-radius: 6px; }
+
+/* Cipher, in the app's own colours and lettering. */
+.ci { --accent: #01c0a6; --on-accent: #06211d; --muted: #bbbbbb; overflow: hidden; background: #111111; color: #ececec; }
+.ci > .shell { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.ci-text { padding-block: clamp(2.6rem, 7vw, 6rem); }
+.ci h3 { margin-bottom: 1.3rem; color: var(--accent); font: 800 clamp(3.2rem, 7.4vw, 6.4rem)/1 "JetBrains Mono", monospace; letter-spacing: -.04em; white-space: nowrap; }
+.ci h3 span::after { content: "_"; }
+.ci-phones { display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: clamp(.6rem, 1.4vw, 1.2rem); align-self: end; max-height: 40rem; margin-block: clamp(1.5rem, 5vw, 4rem) -3.5rem; }
+.ci-phones img { width: 100%; border: 3px solid #333; border-radius: clamp(14px, 2.2vw, 30px); }
+.ci-phones img:nth-child(odd) { margin-top: 26%; }
+
+.pk { --accent: #93e01c; --on-accent: #17230a; --muted: #c9c8dc; background: #2a2a42; color: #f7f6ff; }
+.pk > img { width: 100%; max-height: 70vh; object-fit: cover; object-position: 50% 30%; }
+.pk > .shell { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(2.6rem, 6vw, 4.5rem); }
+.pk h3 { font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 860; line-height: .85; letter-spacing: -.055em; }
+.pk .actions { flex-direction: column; align-items: stretch; margin-top: 0; }
+
+.also, .open { padding-top: clamp(3.5rem, 8vw, 6rem); }
+.also ul, .open ul { margin-top: 1.4rem; list-style: none; }
+.also li { position: relative; display: grid; grid-template-columns: 152px minmax(0, 1fr) 11rem; gap: 1.6rem; align-items: center; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+.also li img { width: 152px; aspect-ratio: 8 / 5; border-radius: 6px; object-fit: cover; object-position: 50% 0; }
+.also li p { max-width: 58ch; }
+.also h3 a::after { content: ""; position: absolute; inset: 0; }
+.also li:hover h3 a { text-decoration-color: currentColor; }
+.open-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1.6rem; }
+.open li { display: grid; grid-template-columns: 13rem minmax(0, 1fr) auto; gap: .2rem 1.6rem; align-items: baseline; padding-block: 1.05rem; border-top: 1px solid var(--line); }
+.open li p { max-width: 62ch; }
+.open-count { white-space: nowrap; }
+
+.end { padding-block: clamp(4rem, 10vw, 7.5rem); }
+.end h2 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); letter-spacing: -.035em; }
+.end p { margin-top: .8rem; font-size: 1.16rem; }
+.end .actions { margin-top: 1.5rem; font-size: 1.0625rem; }
+
+@media (max-width: 860px) {
+    .intro { grid-template-columns: 1fr; align-items: start; }
+    .cae-work { grid-template-columns: 1fr; }
+    .tb-below { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 19cqw; }
+    .ci > .shell { grid-template-columns: 1fr; gap: 0; }
+    .ci-text { padding-bottom: 0; }
+    .ci-phones { max-height: 26rem; }
+    .pk > img { min-height: 15rem; }
+    .pk > .shell { grid-template-columns: 1fr; }
+    .pk .actions { flex-direction: row; margin-top: .6rem; }
+    .also li { grid-template-columns: 96px minmax(0, 1fr); gap: 0 1rem; align-items: start; }
+    .also li img { width: 96px; grid-row: 1 / 3; margin-top: .25rem; }
+    .also .made { grid-column: 2; }
+    .open li { grid-template-columns: minmax(0, 1fr) auto; }
+    .open li p { grid-column: 1 / 3; grid-row: 2; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .drawing .new { animation: draw 1.4s .7s cubic-bezier(.5, 0, .2, 1) backwards; }
+    .drawing .ring { animation: appear .5s 1.9s backwards; }
+    @keyframes draw { from { stroke-dashoffset: 1; } }
+    @keyframes appear { from { opacity: 0; } }
+}

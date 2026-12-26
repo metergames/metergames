@@ -1,0 +1,61 @@
+.pk-top { color-scheme: dark; --accent: #93e01c; --on-accent: #17230a; background: #2a2a42; color: #f7f6ff; }
+.pk-top > img { width: 100%; max-height: 62vh; object-fit: cover; object-position: 50% 45%; }
+.pk-top > .shell { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.4fr) auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: start; padding-block: clamp(1.8rem, 4vw, 3.2rem); }
+.pk-top h1 { font-size: clamp(3.4rem, 8vw, 7rem); font-weight: 860; line-height: .82; letter-spacing: -.055em; }
+.pk-top p { font-size: 1.16rem; line-height: 1.5; }
+.pk-top .actions { flex-direction: column; align-items: stretch; font-size: 1.0625rem; }
+
+.tool { padding-top: clamp(3rem, 8vw, 6rem); }
+.tool-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem clamp(1.5rem, 5vw, 5rem); align-items: start; }
+.tool-top h2 { font-size: clamp(2rem, 4.4vw, 3.4rem); letter-spacing: -.035em; }
+.tool-top p { font-size: 1.1rem; }
+
+/* The colours are the ones the tool draws with in Unity. */
+.maker { color-scheme: dark; --accent: #93e01c; --on-accent: #17230a; --start: #5d8dff; --target: #ff5a52; --taken: #57e06a; display: grid; grid-template-columns: minmax(0, 1fr) 15.5rem; gap: 1.2rem 1.6rem; margin-top: clamp(1.8rem, 4vw, 2.8rem); padding: clamp(1rem, 2.4vw, 1.8rem); border-radius: 14px; background: #2a2a42; color: #f7f6ff; }
+.maker-try, .maker-status { grid-column: 1 / 3; }
+.maker-status { min-height: 1.6em; color: #d3d2e4; }
+.maker-lot { display: block; width: 100%; border-radius: 8px; background: #34344e; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+.maker-panel { display: grid; align-content: start; gap: .55rem; }
+.maker-panel .button { justify-content: flex-start; gap: .6rem; }
+.maker-panel .button:first-child { justify-content: center; min-height: 56px; }
+.maker-panel label { display: flex; align-items: center; gap: .6rem; min-height: 44px; cursor: pointer; }
+.maker-panel input { width: 22px; height: 22px; margin: 0; accent-color: var(--accent); }
+.key { flex: none; width: 13px; height: 20px; border: 2.5px solid var(--start); border-radius: 2px; }
+.key-target { border-color: var(--target); }
+.key-taken { border-color: var(--taken); }
+.maker-lot .lines { fill: none; stroke: #c9c7d6; stroke-width: .16; opacity: .55; }
+.maker-lot .bay { fill: #0000; cursor: pointer; }
+.maker-lot .bay:hover { fill: #ffffff1c; }
+.maker-lot .box { fill: none; stroke: var(--taken); stroke-width: .16; }
+.maker-lot .start { stroke: var(--start); stroke-width: .24; }
+.maker-lot .target { stroke: var(--target); stroke-width: .24; }
+.maker-lot .way { fill: var(--accent); }
+.maker-lot .box, .maker-lot .car, .maker-lot .way, .maker-lot .nose { pointer-events: none; }
+.maker-lot .nose { fill: var(--start); }
+.maker-lot .glass { fill: #1c2233; }
+.maker-lot .shade { fill: #0004; }
+.maker-lot.no-cars .car { display: none; }
+.tool figure { margin-top: clamp(2.5rem, 6vw, 4.5rem); }
+.tool figcaption { margin-top: .8rem; color: var(--muted); }
+
+.play { margin-top: clamp(3rem, 8vw, 5.5rem); }
+.play dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.8rem clamp(1.5rem, 5vw, 5rem); margin-top: 1.4rem; }
+.play dt { font-size: 1.2rem; font-weight: 680; letter-spacing: -.015em; }
+.play dd { max-width: 48ch; margin-top: .25rem; }
+.changelog { padding-bottom: clamp(4rem, 9vw, 7rem); }
+
+@media (max-width: 860px) {
+    .pk-top > img { min-height: 14rem; }
+    .pk-top > .shell, .tool-top, .maker { grid-template-columns: minmax(0, 1fr); }
+    .pk-top .actions { flex-direction: row; margin-top: .4rem; }
+    .maker-try, .maker-status { grid-column: 1; }
+    .maker-status { grid-row: 3; }
+    .maker-panel { grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+}
+@media (max-width: 560px) {
+    .play dl { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+    .maker-lot .is-new { animation: drop .28s calc(var(--n) * 9ms) cubic-bezier(.2, .8, .3, 1.2) backwards; transform-box: fill-box; transform-origin: center; }
+    @keyframes drop { from { opacity: 0; scale: 1.5; } }
+}

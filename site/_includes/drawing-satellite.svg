@@ -1,0 +1,12 @@
+<svg viewBox="0 0 640 400" aria-hidden="true">
+    <path class="s2" d="M0 0H174L158 172H0z"/><path class="s1" d="M192 0H640V172H175z"/>
+    <path class="s3" d="M0 230H152L136 400H0z"/><path class="s2" d="M170 230H372L362 400H154z"/><path class="s4" d="M390 230H640V400H380z"/>
+    <g class="rows"><path d="M22 0L20 172M48 0L45 172M74 0L69 172M100 0L93 172M126 0L117 172M152 0L140 172"/><path d="M0 262H149M0 294H146M0 326H143M0 358H140M0 390H137"/></g>
+    <path class="bank" d="M500 -20C462 60 522 110 520 200S430 320 446 420"/><path class="water" d="M500 -20C462 60 522 110 520 200S430 320 446 420"/>
+    <path class="bed" d="M0 172H640V230H0z"/><path class="street" d="M0 180H640V222H0z"/><path class="lane" d="M0 201H640"/>
+    <path class="pond" d="M232 306C226 278 262 268 284 280S322 292 314 322S262 352 246 340S236 322 232 306z"/>
+    <circle class="s4" cx="566" cy="36" r="17"/><circle class="s4" cx="598" cy="58" r="21"/><circle class="s4" cx="564" cy="80" r="15"/><circle class="s4" cx="612" cy="108" r="16"/><circle class="s4" cx="582" cy="126" r="18"/><circle class="s4" cx="622" cy="22" r="14"/>
+    <circle class="s3" cx="548" cy="286" r="16"/><circle class="s3" cx="590" cy="270" r="13"/><circle class="s3" cx="578" cy="330" r="19"/><circle class="s3" cx="616" cy="356" r="15"/><circle class="s3" cx="534" cy="366" r="14"/>
+    <circle class="s3" cx="228" cy="38" r="12"/><circle class="s3" cx="256" cy="26" r="9"/><circle class="s3" cx="418" cy="140" r="12"/><circle class="s3" cx="442" cy="122" r="9"/>
+    <path class="frame" d="M208 286V256H238M308 256H338V286M338 334V364H308M238 364H208V334"/>
+</svg>

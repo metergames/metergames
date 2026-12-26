@@ -6,7 +6,7 @@ pagination:
   alias: entry
 permalink: "/{{ entry.ui.prefix }}tightbay.html"
 story: true
-storyStyle: tightbay.css
+pageStyle: tightbay.css
 pageScript: tightbay.js
 eleventyComputed:
   title: "{{ entry.project.name }}"
@@ -17,7 +17,7 @@ eleventyComputed:
 {% set ui = entry.ui %}
 {% set tale = tightbayStory[ui.lang] %}
 {% set shots = ui.assets + "images/tightbay/" %}
-{% macro playButton(more) %}<a class="button button-primary {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
+{% macro playButton(more) %}<a class="button {{ more }}" href="{{ project.action.url }}" target="_blank" rel="noopener">{{ tale.play }}</a>{% endmacro %}
 
 <div class="story-bar">
     <div class="shell">
@@ -38,38 +38,19 @@ eleventyComputed:
                 <p class="hero-start" aria-hidden="true">{{ tale.start }}<i></i></p>
             </div>
         </div>
-        <img class="street" src="{{ shots }}street.webp" alt="{{ tale.yard.label }}" width="2700" height="1650" loading="lazy" decoding="async">
-        <div class="hud" aria-hidden="true"><b class="hud-time">0.0</b><span class="hud-in"><b>0</b> {{ tale.in }}</span><span class="hud-out"><b>0</b> {{ tale.out }}</span></div>
-        <div class="beats shell">
-            {% for beat in tale.beats %}
-            <article class="beat">
-                <h2>{{ beat.title }}</h2>
-                <p>{{ beat.text }}</p>
-            </article>
-            {% endfor %}
-        </div>
-        <h2 class="places-title shell">{{ tale.places }}</h2>
-        <div class="places">
-            {% for stop in tale.stops %}
-            <figure class="place">
-                <picture>
-                    <source media="(max-aspect-ratio: 1/1)" srcset="{{ shots }}{{ stop.image }}-tall.webp" width="1000" height="1700">
-                    <img src="{{ shots }}{{ stop.image }}.webp" alt="{{ stop.alt }}" width="2000" height="1250" loading="lazy" decoding="async">
-                </picture>
-                <figcaption class="shell">
-                    <h3>{{ stop.title }}</h3>
-                    <p>{{ stop.text }}</p>
-                </figcaption>
-            </figure>
-            {% endfor %}
-        </div>
-        <svg class="mouth" aria-hidden="true"><polygon points="0,0"/></svg>
+        <b class="stage-time" aria-hidden="true">0.0</b>
+        <article class="beat">
+            <div class="shell">
+                <h2>{{ tale.beat.title }}</h2>
+                <p>{{ tale.beat.text }}</p>
+            </div>
+        </article>
     </div>
 </section>
 
 <section class="yard" aria-labelledby="yard-title">
     <div class="shell">
-        <div class="yard-top">
+        <div class="two">
             <h2 id="yard-title">{{ tale.yard.title }}</h2>
             <p>{{ tale.yard.text }}</p>
         </div>
@@ -78,7 +59,7 @@ eleventyComputed:
                 <canvas role="img" aria-label="{{ tale.yard.label }}"></canvas>
                 <p class="yard-say" role="status">{{ tale.yard.ready }}</p>
                 <b class="yard-time" aria-hidden="true">0.0</b>
-                <button class="button button-primary button-large yard-begin" type="button">{{ tale.yard.begin }}</button>
+                <button class="button button-large yard-begin" type="button">{{ tale.yard.begin }}</button>
             </div>
             <div class="yard-controls">
                 <div class="yard-wheel" aria-hidden="true">
@@ -95,6 +76,33 @@ eleventyComputed:
     </div>
 </section>
 
+<section class="proof" aria-labelledby="proof-title">
+    <div class="shell">
+        <div class="two">
+            <h2 id="proof-title">{{ tale.proof.title }}</h2>
+            <p>{{ tale.proof.text }}</p>
+        </div>
+        <canvas class="drives" role="img" aria-label="{{ tale.proof.drives }}"></canvas>
+        <div class="drives-below">
+            <p>{{ tale.proof.drives }}</p>
+            <p class="drives-count" aria-hidden="true"><span class="count-in"><b>10</b> {{ tale.proof.in }}</span><span class="count-out"><b>30</b> {{ tale.proof.out }}</span></p>
+            <button class="button button-quiet" type="button" hidden>{{ tale.proof.again }}</button>
+        </div>
+    </div>
+</section>
+
+<section class="places shell" aria-labelledby="places-title">
+    <h2 id="places-title">{{ tale.places }}</h2>
+    <div class="places-row">
+        {% for stop in tale.stops %}
+        <figure>
+            <img src="{{ shots }}{{ stop.image }}.webp" alt="{{ stop.alt }}" width="2000" height="1250" loading="lazy" decoding="async">
+            <figcaption><h3>{{ stop.title }}</h3><p>{{ stop.text }}</p></figcaption>
+        </figure>
+        {% endfor %}
+    </div>
+</section>
+
 <section class="last" aria-labelledby="last-title">
     <div class="shell">
         <h2 id="last-title">{{ tale.last.title }}</h2>
@@ -106,7 +114,7 @@ eleventyComputed:
     </div>
 </section>
 
-<section class="shell story-details project-detail detail-tightbay" aria-labelledby="details-title">
+<section class="shell story-details" aria-labelledby="details-title">
     <h2 id="details-title">{{ tale.details }}</h2>
     {% include "project-notes.njk" %}
 </section>

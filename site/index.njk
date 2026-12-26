@@ -8,53 +8,147 @@ eleventyComputed:
   title: "{{ ui.homeTitle }}"
   description: "{{ ui.homeDescription }}"
 home: true
+pageStyle: home.css
 permalink: "/{{ ui.prefix }}index.html"
 ---
-<section class="home-hero" aria-labelledby="intro-title">
-    <div class="home-intro">
-        <div>
-            <h1 id="intro-title">Ryan Morov</h1>
-            <p class="hero-role">{{ ui.introRole }}</p>
-        </div>
-        <p class="hero-copy">{{ ui.intro }}</p>
-    </div>
+{% set t = ui.copy %}
+{% set images = ui.assets + "images/" %}
+{% set outside = 'target="_blank" rel="noopener"' | safe %}
 
-    <div class="showcase">
-        {% set featuredProjects = ui.projects | selectattr("showcaseOrder") | sort(false, false, "showcaseOrder") %}
-        {% for item in featuredProjects %}
-        <article class="showcase-panel showcase-{{ item.slug }}" id="showcase-{{ item.slug }}"{% if not loop.first %} hidden{% endif %}>
-            <div class="showcase-art">
-                {% if item.slug == 'tightbay' %}
-                <img class="showcase-cover" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" fetchpriority="high">
-                {% elif item.slug == 'parker' %}
-                <img class="showcase-cover" src="{{ ui.assets }}images/parker-banner-2.webp" alt="{{ item.slides[1].alt }}" width="1919" height="839" loading="lazy">
-                {% elif item.slug == 'cipher' %}
-                <img class="showcase-phone" data-cipher-image="{{ item.slides[0].themeImage }}" src="{{ ui.assets }}images/{{ item.cover }}" alt="{{ item.coverAlt }}" width="{{ item.width }}" height="{{ item.height }}" loading="lazy">
-                <img class="showcase-phone" data-cipher-image="{{ item.slides[1].themeImage }}" src="{{ ui.assets }}images/cipher/dark/{{ item.slides[1].themeImage }}.webp" alt="{{ item.slides[1].alt }}" width="{{ item.slides[1].width }}" height="{{ item.slides[1].height }}" loading="lazy">
-                {% else %}
-                <img class="showcase-dashboard" src="{{ ui.assets }}images/pitwall-schedule.webp" alt="{{ item.gallery[0].caption }}" width="1198" height="810" loading="lazy">
-                {% endif %}
-            </div>
-            <div class="showcase-copy">
-                <p class="eyebrow">{{ item.category }}</p>
-                <h2>{{ item.name }}</h2>
-                <p>{{ item.summary }}</p>
-                <a class="button button-primary" href="{{ item.slug }}" aria-label="{{ ui.viewCaseStudy }} · {{ item.name }}">{{ ui.viewCaseStudy }}</a>
-            </div>
-        </article>
-        {% endfor %}
-        <div class="showcase-controls" data-panel-controls role="group" aria-label="{{ ui.featured }}">
-            {% for item in featuredProjects %}
-            <a href="{{ item.slug }}" aria-controls="showcase-{{ item.slug }}"{% if loop.first %} aria-current="true"{% endif %}>{{ item.name }}</a>
-            {% endfor %}
-        </div>
+<section class="intro shell" aria-labelledby="intro-title">
+    <h1 id="intro-title"><span>{{ t.intro.title[0] }}</span> <span>{{ t.intro.title[1] }}</span></h1>
+    <div class="intro-text">
+        <p>{{ t.intro.text }}</p>
+        <p><strong>{{ t.intro.looking }}</strong></p>
+        <p class="actions">
+            <a class="button" href="{{ ui.assets }}ryan-morov-resume.pdf" {{ outside }} aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+            <a class="button button-quiet" href="https://www.linkedin.com/in/ryan-morov" {{ outside }}>LinkedIn</a>
+            <a class="button button-quiet" href="https://github.com/metergames" {{ outside }}>GitHub</a>
+        </p>
     </div>
 </section>
 
-<section class="work-section" id="work" aria-labelledby="work-title">
-    <div class="section-heading">
-        <h2 id="work-title">{{ ui.work }}</h2>
-        <a class="text-link" href="https://github.com/metergames" target="_blank" rel="noopener">{{ ui.githubProfile }}</a>
+<section class="cae" aria-labelledby="cae-title">
+    <div class="shell">
+        <div class="cae-top">
+            <h2 id="cae-title">{{ t.cae.title }}</h2>
+            <p>{{ t.cae.role }}</p>
+        </div>
+        <div class="cae-work">
+            {% for item in t.cae.work %}
+            <article>
+                <div class="drawing" role="img" aria-label="{{ item.alt }}">{% include "drawing-" + item.drawing + ".svg" %}</div>
+                <h3>{{ item.title }}</h3>
+                <p>{{ item.text }}</p>
+                <p>{{ item.more }}</p>
+            </article>
+            {% endfor %}
+        </div>
+        <p class="cae-next">{{ t.cae.next }} <small>{{ t.cae.drawings }}</small></p>
     </div>
-    {% include "project-list.njk" %}
+</section>
+
+<section class="projects" id="projects" aria-labelledby="projects-title">
+    <h2 class="shell" id="projects-title">{{ t.projects }}</h2>
+
+    <article class="tb" aria-labelledby="tb-title">
+        <div class="shell">
+            <h3 id="tb-title" aria-label="Tightbay">
+                <a class="tb-word" href="tightbay" tabindex="-1" aria-hidden="true">
+                    <span>TIGHT</span><span class="tb-bay"><span class="tb-rig"><img class="tb-trailer" src="{{ images }}tightbay/trailer.webp" alt="" width="499" height="224"><span class="tb-truck"><img src="{{ images }}tightbay/truck.webp" alt="" width="624" height="226"></span></span></span><span>BAY</span>
+                </a>
+            </h3>
+            <div class="tb-below">
+                <div>
+                    <p class="project-text">{{ t.tightbay.text }}</p>
+                    <p class="actions">
+                        <a class="button" href="https://tightbay.com" {{ outside }}>{{ t.tightbay.play }}</a>
+                        <a class="button button-quiet" href="tightbay">{{ t.tightbay.more }}</a>
+                    </p>
+                    <p class="made">{{ t.tightbay.made }}</p>
+                </div>
+                {% set game = ui.projects[0] %}
+                <img src="{{ images }}{{ game.cover }}" alt="{{ game.coverAlt }}" width="{{ game.width }}" height="{{ game.height }}" loading="lazy" decoding="async">
+            </div>
+        </div>
+    </article>
+
+    <article class="ci" aria-labelledby="ci-title">
+        <div class="shell">
+            <div class="ci-text">
+                <h3 id="ci-title" aria-label="Cipher"><span aria-hidden="true" data-decode="CIPHER">CIPHER</span></h3>
+                <p class="project-text">{{ t.cipher.text }}</p>
+                <p class="actions">
+                    <a class="button" href="https://play.google.com/store/apps/details?id=ca.metergames.cipher" {{ outside }}>{{ t.cipher.play }}</a>
+                    <a class="button button-quiet" href="cipher">{{ t.cipher.more }}</a>
+                </p>
+                <p class="made">{{ t.cipher.made }}</p>
+            </div>
+            <div class="ci-phones">
+                {% set slides = ui.projects[1].slides %}
+                {% for slide in [slides[2], slides[0], slides[1]] %}
+                <img src="{{ images }}cipher/dark/{{ slide.themeImage }}.webp" alt="{{ slide.alt }}" width="1080" height="2424" loading="lazy" decoding="async">
+                {% endfor %}
+            </div>
+        </div>
+    </article>
+
+    <article class="pk" aria-labelledby="pk-title">
+        {% set shot = ui.projects[2].slides[1] %}
+        <img src="{{ images }}parker-banner-2.webp" alt="{{ shot.alt }}" width="1919" height="839" loading="lazy" decoding="async">
+        <div class="shell">
+            <h3 id="pk-title">Parker</h3>
+            <div>
+                <p class="project-text">{{ t.parker.text }}</p>
+                <p class="made">{{ t.parker.made }}</p>
+            </div>
+            <p class="actions">
+                <a class="button" href="parker#level-tool">{{ t.parker.more }}</a>
+                <a class="button button-quiet" href="https://metergames.itch.io/parker" {{ outside }}>{{ t.parker.play }}</a>
+            </p>
+        </div>
+    </article>
+</section>
+
+<section class="also shell" aria-labelledby="also-title">
+    <h2 id="also-title">{{ t.also.title }}</h2>
+    <ul>
+        {% for item in t.also.items %}
+        <li>
+            <img src="{{ images }}{{ item.image }}" alt="" width="320" height="200" loading="lazy" decoding="async">
+            <div>
+                <h3><a href="{{ item.page or item.url }}"{% if item.url %} {{ outside }}{% endif %}>{{ item.name }}</a></h3>
+                <p>{{ item.text }}</p>
+            </div>
+            <p class="made">{{ item.made }}</p>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+{% set merged = 0 %}
+{% for repo in contributionList %}{% set merged = merged + repo.pulls.length %}{% endfor %}
+<section class="open shell" aria-labelledby="open-title">
+    <div class="open-top">
+        <h2 id="open-title">{{ t.open.title }}</h2>
+        <p><b>{{ merged }}</b>{{ t.open.after }} <a href="about#contributions-title">{{ t.open.all }}</a></p>
+    </div>
+    <ul>
+        {% for repo in contributionList %}
+        <li>
+            <h3><a href="https://github.com/{{ repo.repository }}" {{ outside }}>{{ repo.name }}</a></h3>
+            <p>{{ repo[ui.lang] }}</p>
+            <a class="open-count" href="https://github.com/{{ repo.repository }}/pulls?q=is%3Apr+is%3Amerged+author%3Ametergames" {{ outside }}>{{ repo.pulls.length }} {{ t.open.pulls[0 if repo.pulls.length == 1 else 1] }}</a>
+        </li>
+        {% endfor %}
+    </ul>
+</section>
+
+<section class="end shell" aria-labelledby="end-title">
+    <h2 id="end-title">{{ t.end.title }}</h2>
+    <p>{{ t.end.text }}</p>
+    <p class="actions">
+        <a class="button" href="https://www.linkedin.com/in/ryan-morov" {{ outside }}>{{ t.end.linkedin }}</a>
+        <a class="button button-quiet" href="{{ ui.assets }}ryan-morov-resume.pdf" {{ outside }} aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+    </p>
 </section>

@@ -1,0 +1,27 @@
+{
+    "ersinkoc/phonebox": {
+        "name": "PhoneBox",
+        "en": "Turns an old phone into a control panel for a computer. I added drag-to-swap layout editing, a music visualizer page and phone vibrations for finished AI sessions, fixed clipped displays, and split the UI tests into six parallel jobs.",
+        "fr-CA": "Transforme un vieux téléphone en panneau de commande pour un ordinateur. J’ai ajouté l’échange de widgets par glisser-déposer, une page de visualisation musicale et des vibrations quand une session d’IA se termine, corrigé des affichages coupés et réparti les tests d’interface en six tâches parallèles."
+    },
+    "backnotprop/plannotator": {
+        "name": "Plannotator",
+        "en": "A workspace for reviewing the plans and code of AI agents. I made notes come back with saved review drafts, and fixed search and launch bugs.",
+        "fr-CA": "Un espace pour réviser les plans et le code des agents d’IA. J’ai fait revenir les notes avec les brouillons enregistrés et corrigé des bogues de recherche et de lancement."
+    },
+    "NickeManarin/ScreenToGif": {
+        "name": "ScreenToGif",
+        "en": "A screen recorder for Windows. I added a setting to hide its taskbar icons.",
+        "fr-CA": "Un enregistreur d’écran pour Windows. J’ai ajouté un réglage pour masquer ses icônes dans la barre des tâches."
+    },
+    "nextcloud/passman-android": {
+        "name": "Passman for Android",
+        "en": "A password manager for Nextcloud. I gave letters, digits and symbols their own colours in revealed passwords.",
+        "fr-CA": "Un gestionnaire de mots de passe pour Nextcloud. J’ai donné des couleurs différentes aux lettres, aux chiffres et aux symboles des mots de passe affichés."
+    },
+    "petertzy/markdown-reader": {
+        "name": "Markdown Reader",
+        "en": "A Markdown editor for the desktop. I added keyboard shortcuts and a shortcut menu.",
+        "fr-CA": "Un éditeur Markdown de bureau. J’ai ajouté des raccourcis clavier et un menu qui les présente."
+    }
+}

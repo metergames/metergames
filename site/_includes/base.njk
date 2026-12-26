@@ -1,6 +1,6 @@
 {% set ui = ui or entry.ui or locales[0] -%}
 <!doctype html>
-<html lang="{{ ui.lang }}"{% if ui.assets %} data-asset-root="{{ ui.assets }}"{% endif %}>
+<html lang="{{ ui.lang }}"{% if ui.assets %} data-asset-root="{{ ui.assets }}"{% endif %}{% if alwaysDark %} data-theme="dark"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,45 +14,31 @@
     <link rel="alternate" hreflang="{{ language.lang }}" href="{{ publishedBase }}{{ page.url | localeRoute(language.prefix) }}">
     {% endfor %}
     <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Ryan Morov">
     <meta property="og:title" content="{{ title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
-    <meta property="og:image" content="https://metergames.github.io/metergames/images/{{ socialImage or 'profile-banner.webp' }}">
+    <meta property="og:image" content="{{ publishedBase }}/images/{{ socialImage or 'social.jpg' }}">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="theme-color" content="#101116">
-    <style>html{background:#101116}html[data-theme=light]{background:#f3f4f7}</style>
+    <meta name="color-scheme" content="{{ 'dark' if alwaysDark else 'light dark' }}">
+    {% if not alwaysDark %}
     <script>
         try {
             const theme = localStorage.getItem("theme");
-            if (theme === "light") {
-                document.documentElement.dataset.theme = theme;
-                document.querySelector('meta[name="theme-color"]').content = "#f3f4f7";
-            }
+            if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
         } catch {}
     </script>
+    {% endif %}
     <link rel="icon" href="{{ ui.assets }}images/favicon-light.ico" sizes="any">
     <link rel="icon" href="{{ ui.assets }}images/favicon-dark.ico" sizes="any" media="(prefers-color-scheme: dark)">
-    <link rel="preload" href="{{ ui.assets }}images/logo.webp" as="image" fetchpriority="high">
-    <link rel="preload" href="{{ ui.assets }}fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="{{ ui.assets }}fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ ui.assets }}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ ui.assets }}style.css?v={{ 'style.css' | assetVersion }}">
+    {% if pageStyle %}<link rel="stylesheet" href="{{ ui.assets }}{{ pageStyle }}?v={{ pageStyle | assetVersion }}">{% endif %}
     {% if story %}
-    {% set storySheet = storyStyle or 'cipher.css' %}<link rel="stylesheet" href="{{ ui.assets }}{{ storySheet }}?v={{ storySheet | assetVersion }}">
     <script>
         // Without this class the page is a plain one: nothing is pinned and every scene is already finished.
         if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("moving");
     </script>
-    {% endif %}
-    {% if (entry.project.slides and not story) or workIndex %}
-    <noscript>
-        <style>
-            {% if entry.project.slides and not story %}
-            .walkthrough-controls { display: none; }
-            .walkthrough-slides { display: grid; gap: .75rem; overflow: visible; }
-            {% endif %}
-            {% if workIndex %}.project-filters { display: none; }{% endif %}
-        </style>
-    </noscript>
     {% endif %}
     <script src="{{ ui.assets }}script.js?v={{ 'script.js' | assetVersion }}" defer></script>
     {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}?v={{ pageScript | assetVersion }}" defer></script>{% endif %}
@@ -61,35 +47,30 @@
     <a class="skip-link" href="#main">{{ ui.skip }}</a>
     <header class="site-header">
         <div class="shell header-inner">
-            <a class="brand" href="./" aria-label="{{ ui.brandLabel }}">
-                <img src="{{ ui.assets }}images/logo.webp" alt="" width="400" height="150" fetchpriority="high">
-            </a>
+            <a class="brand" href="./"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>
             <nav class="main-nav" aria-label="{{ ui.navLabel }}">
-                <a href="./"{% if home %} aria-current="page"{% endif %}>{{ ui.home }}</a>
-                <a href="projects"{% if workIndex %} aria-current="page"{% elif entry.project %} aria-current="location"{% endif %}>{{ ui.work }}</a>
+                <a href="./#projects">{{ ui.work }}</a>
                 <a href="about"{% if aboutPage %} aria-current="page"{% endif %}>{{ ui.about }}</a>
-            </nav>
-            <div class="header-tools">
-                <a class="nav-resume" href="{{ ui.assets }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+                <a href="{{ ui.assets }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
                 {% set relativePage = (page.url | localeRoute).slice(1) %}
                 <a class="language-switch" href="{{ ('../' if ui.fr else 'fr/') + relativePage }}" hreflang="{{ 'en' if ui.fr else 'fr-CA' }}" lang="{{ 'en' if ui.fr else 'fr-CA' }}" aria-label="{{ ui.switchLabel }}">{{ 'EN' if ui.fr else 'FR' }}</a>
-            </div>
+            </nav>
         </div>
     </header>
 
-    <main id="main" class="{% if story %}story{% else %}shell{% if not home %} page-entrance{% endif %}{% endif %}" tabindex="-1">
+    <main id="main"{% if story %} class="story"{% endif %} tabindex="-1">
         {{ content | safe }}
     </main>
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <div class="footer-name"><strong>Ryan Morov</strong><span>Meter Games</span></div>
+            <p>{{ ui.studio }}</p>
             <nav aria-label="{{ ui.footerLabel }}">
-                <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
                 <a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
+                <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
                 <a href="privacy">{{ ui.privacy }}</a>
                 <a href="terms">{{ ui.terms }}</a>
-                <button class="theme-toggle" type="button" data-switch-to-light="{{ ui.switchToLight }}" data-switch-to-dark="{{ ui.switchToDark }}" hidden>{{ ui.switchToLight }}</button>
+                {% if not alwaysDark %}<button class="theme-toggle" type="button" data-light="{{ ui.switchToLight }}" data-dark="{{ ui.switchToDark }}" hidden></button>{% endif %}
             </nav>
         </div>
     </footer>

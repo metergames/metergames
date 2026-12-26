@@ -1,0 +1,18 @@
+<svg viewBox="0 0 640 400" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+    <g opacity=".22" stroke-width="1"><path d="M0 100H640M0 200H640M0 300H640M128 0V400M256 0V400M384 0V400M512 0V400"/></g>
+    <g transform="rotate(-14 320 200)">
+        <path class="ground" d="M176 92h258v34H176z"/>
+        <path d="M196 92v-15M222 92v-15M248 92v-15M274 92v-15M300 92v-15M326 92v-15M352 92v-15M378 92v-15M404 92v-15"/>
+        <path d="M250 77V54h116v23" class="solid"/>
+        <path d="M70 146H556M96 146v43M556 146v43M214 146v43M430 146v43M236 126v20M396 126v20" stroke-width="7" class="way"/>
+        <path d="M46 188H594v24H46z" class="runway"/>
+        <path d="M52 191h16M52 194.5h16M52 198h16M52 202h16M52 205.5h16M52 209h16M572 191h16M572 194.5h16M572 198h16M572 202h16M572 205.5h16M572 209h16" class="paint" stroke-width="1.6"/>
+        <path d="M118 200H524" class="paint" stroke-dasharray="16 13"/>
+        <path class="old" d="M214 212v58h212" stroke-width="7"/>
+        <path class="new" pathLength="1" d="M300 212C300 252 322 270 362 270H470V212" stroke-width="8"/>
+        <path d="M206 270h-52v44h160v-44z" class="ground"/>
+        <g class="letters"><text x="140" y="139">A</text><text x="222" y="173">B</text><text x="438" y="173">C</text><text class="fresh" x="440" y="255">D</text></g>
+    </g>
+    <g transform="translate(578 66)"><circle r="24" opacity=".6"/><path d="M0 -36V22M-7 -24L0 -36L7 -24"/></g>
+    <circle class="ring" cx="404" cy="238" r="84"/>
+</svg>

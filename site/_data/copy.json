@@ -1,0 +1,136 @@
+{
+    "en": {
+        "intro": {
+            "title": ["I’m Ryan Morov.", "I build AI tools, web apps and games."],
+            "text": "I work on AI and computer vision as an intern at CAE, and I study computer science in Montréal.",
+            "looking": "I’m looking for a summer 2027 internship in applied AI, computer vision or developer tools."
+        },
+        "cae": {
+            "title": "At CAE",
+            "role": "Software developer intern, AI and computer vision, since June 2026",
+            "drawings": "Drawings, not real charts or data.",
+            "work": [
+                {
+                    "drawing": "chart",
+                    "title": "What changed in this airport chart?",
+                    "text": "I took over an early prototype that compares airport charts, reworked it and put it into production, with a web app where people review and correct the results.",
+                    "more": "It’s used every day, and saves hours of manual checking.",
+                    "alt": "Drawing of an airport chart with one new taxiway highlighted"
+                },
+                {
+                    "drawing": "satellite",
+                    "title": "What’s in this satellite image?",
+                    "text": "I trained, tested and documented a model that classifies satellite images.",
+                    "more": "I also built a labelling tool for it. The model suggests an answer, and a person confirms or corrects it.",
+                    "alt": "Drawing of fields, a river, a road and a pond seen from above, with the pond framed"
+                }
+            ],
+            "next": ""
+        },
+        "projects": "Projects",
+        "tightbay": {
+            "text": "A trailer, a tight spot, and a new one every day. It runs in the browser. The server drives every run again to work out the time itself.",
+            "made": "TypeScript, Three.js and Cloudflare Workers, with more than 1,000 automated tests",
+            "play": "Play free",
+            "more": "See how it works"
+        },
+        "cipher": {
+            "text": "A daily codebreaking game for Android, with a puzzle for every day through the end of 2027 and 23 packs to explore.",
+            "made": "Kotlin, Jetpack Compose and Room",
+            "play": "Get it on Google Play",
+            "more": "Look inside"
+        },
+        "parker": {
+            "text": "A PC parking game with 46 cars and more than 200 levels. Setting up a level took about 15 minutes, so I wrote a Unity tool that does it in less than one.",
+            "made": "C# and Unity",
+            "play": "Get it on itch.io",
+            "more": "Try the level tool"
+        },
+        "also": {
+            "title": "Also made",
+            "items": [
+                { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "A Formula 1 dashboard with race results, standings and driver pages.", "made": "React, TypeScript" },
+                { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "A Windows flashcard app that turns PDF and Word notes into draft cards. It started as a school project.", "made": "C#, WPF" },
+                { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Balance three crates on a tiny truck and see how many survive the switchbacks. My final project for a game programming course.", "made": "C#, Unity" }
+            ]
+        },
+        "open": {
+            "title": "Open source",
+            "after": " of my pull requests have been merged into other people’s projects.",
+            "all": "See all of them",
+            "pulls": ["pull request", "pull requests"]
+        },
+        "end": {
+            "title": "Hiring for summer 2027?",
+            "text": "Message me on LinkedIn, or take my résumé with you.",
+            "linkedin": "Message me on LinkedIn"
+        }
+    },
+    "fr-CA": {
+        "intro": {
+            "title": ["Je suis Ryan Morov.", "Je crée des outils d’IA, des applis Web et des jeux."],
+            "text": "Je travaille en IA et en vision par ordinateur comme stagiaire chez CAE, et j’étudie l’informatique à Montréal.",
+            "looking": "Je cherche un stage pour l’été 2027 en IA appliquée, en vision par ordinateur ou en outils de développement."
+        },
+        "cae": {
+            "title": "Chez CAE",
+            "role": "Stagiaire en développement logiciel, IA et vision par ordinateur, depuis juin 2026",
+            "drawings": "Ce sont des dessins, pas de vraies cartes ni de vraies données.",
+            "work": [
+                {
+                    "drawing": "chart",
+                    "title": "Qu’est-ce qui a changé sur cette carte d’aéroport?",
+                    "text": "J’ai repris un premier prototype qui compare des cartes d’aéroport, je l’ai retravaillé et mis en production, avec une application Web où l’on vérifie et corrige les résultats.",
+                    "more": "Il sert tous les jours et évite des heures de vérification à la main.",
+                    "alt": "Dessin d’une carte d’aéroport avec une nouvelle voie de circulation mise en évidence"
+                },
+                {
+                    "drawing": "satellite",
+                    "title": "Que montre cette image satellite?",
+                    "text": "J’ai entraîné, testé et documenté un modèle qui classe des images satellites.",
+                    "more": "J’ai aussi créé un outil d’étiquetage. Le modèle propose une réponse, et une personne la confirme ou la corrige.",
+                    "alt": "Dessin de champs, d’une rivière, d’une route et d’un étang vus d’en haut, avec l’étang encadré"
+                }
+            ],
+            "next": ""
+        },
+        "projects": "Projets",
+        "tightbay": {
+            "text": "Une remorque, une place serrée, et ça change chaque jour. Le jeu roule dans le navigateur. Le serveur refait chaque parcours pour calculer le temps lui-même.",
+            "made": "TypeScript, Three.js et Cloudflare Workers, avec plus de 1 000 tests automatisés",
+            "play": "Jouer gratuitement",
+            "more": "Voir comment ça marche"
+        },
+        "cipher": {
+            "text": "Un jeu de codes secrets pour Android, en anglais, avec une énigme par jour jusqu’à la fin de 2027 et 23 séries à explorer.",
+            "made": "Kotlin, Jetpack Compose et Room",
+            "play": "Sur Google Play",
+            "more": "Voir l’intérieur"
+        },
+        "parker": {
+            "text": "Un jeu de stationnement sur PC avec 46 voitures et plus de 200 niveaux. Préparer un niveau prenait environ 15 minutes, alors j’ai créé un outil Unity qui le fait en moins d’une.",
+            "made": "C# et Unity",
+            "play": "Télécharger sur itch.io",
+            "more": "Essayer l’outil de niveaux"
+        },
+        "also": {
+            "title": "Aussi",
+            "items": [
+                { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "Un tableau de bord de Formule 1 avec les résultats, les classements et les fiches des pilotes.", "made": "React, TypeScript" },
+                { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "Une application Windows qui transforme des notes PDF et Word en ébauches de cartes mémoire. Au départ, c’était un projet scolaire.", "made": "C#, WPF" },
+                { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Placez trois caisses sur un tout petit camion et voyez combien survivent aux lacets. Mon projet final pour un cours de programmation de jeux.", "made": "C#, Unity" }
+            ]
+        },
+        "open": {
+            "title": "Logiciels libres",
+            "after": " de mes demandes de tirage ont été fusionnées dans les projets d’autres personnes.",
+            "all": "Les voir toutes",
+            "pulls": ["demande de tirage", "demandes de tirage"]
+        },
+        "end": {
+            "title": "Vous recrutez pour l’été 2027?",
+            "text": "Écrivez-moi sur LinkedIn, ou gardez mon CV.",
+            "linkedin": "M’écrire sur LinkedIn"
+        }
+    }
+}

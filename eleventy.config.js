@@ -2,11 +2,12 @@ const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 
 module.exports = function (eleventyConfig) {
-    for (const asset of ["images", "style.css", "script.js", "cipher.css", "cipher.js", "tightbay.css", "tightbay.js", "fonts", "contributions.js", "ryan-morov-resume.pdf"]) {
+    const assets = ["style.css", "script.js", "home.css", "tightbay.css", "tightbay.js", "cipher.css", "cipher.js", "parker.css", "parker.js", "about.css", "contributions.js"];
+    for (const asset of ["images", "fonts", "ryan-morov-resume.pdf", ...assets]) {
         eleventyConfig.addPassthroughCopy(asset);
     }
 
-    for (const watched of ["./script.js", "./cipher.css", "./cipher.js", "./tightbay.css", "./tightbay.js"]) eleventyConfig.addWatchTarget(watched);
+    for (const watched of assets) eleventyConfig.addWatchTarget(`./${watched}`);
     eleventyConfig.addFilter("assetVersion", (path) =>
         createHash("sha256").update(readFileSync(path)).digest("hex").slice(0, 12));
 
@@ -18,7 +19,7 @@ module.exports = function (eleventyConfig) {
         return new Intl.DateTimeFormat(language, { dateStyle: "medium", timeZone: "UTC" }).format(new Date(date));
     });
 
-    for (const name of ["inter", "space-grotesk"]) {
+    for (const name of ["mona-sans", "jetbrains-mono"]) {
         const packagePath = `node_modules/@fontsource-variable/${name}`;
         eleventyConfig.addPassthroughCopy({
             [`${packagePath}/files/${name}-latin-wght-normal.woff2`]: `fonts/${name}.woff2`,

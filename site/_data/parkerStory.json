@@ -1,0 +1,76 @@
+{
+    "en": {
+        "text": "A PC parking game I’ve been building since 2021. It has 46 cars that all handle differently, more than 200 levels, and three hearts to spend on bumps.",
+        "get": "Get it on itch.io",
+        "log": "Update log",
+        "tool": {
+            "title": "A level in under a minute",
+            "text": "Placing every parked car by hand took me about 15 minutes a level. So I wrote a tool inside the Unity editor. One click picks where you start, where you park and which spaces are taken. Then I adjust what I don’t like.",
+            "try": "This is a small copy with the same rules. Press All random, then tap spaces to add or remove cars.",
+            "all": "All random",
+            "car": "Move the start",
+            "space": "Move the target",
+            "spots": "Shuffle the cars",
+            "reverse": "Park in reverse",
+            "cars": "Show the cars",
+            "lot": "A small parking lot seen from above",
+            "status": "{cars} parked cars and {free} free spaces.",
+            "backwards": "This one has to be parked in reverse.",
+            "start": "Start",
+            "target": "Target",
+            "taken": "Taken"
+        },
+        "real": {
+            "alt": "The Unity editor with a parking lot full of green outlines, and notes pointing at the tool’s fields",
+            "caption": "The real one works on 3D lots with more than 300 spaces. Another script checks every level for missing settings.",
+            "link": "Read my post about it on LinkedIn"
+        },
+        "play": {
+            "title": "In the game",
+            "items": [
+                ["Timed runs", "You start with three hearts. Every bump costs half a heart and shrinks the reward."],
+                ["46 cars", "Buy them with what you earn. The police car has a siren, and any of them can drift."],
+                ["Six cameras", "Drive from above or from the driver’s seat, and switch between four side views in tight spots."],
+                ["A place to practise", "Unlock the test drive area to try a car without the clock."]
+            ],
+            "alt": "A blue muscle car lines up with a free space between parked vans and cars"
+        }
+    },
+    "fr-CA": {
+        "text": "Un jeu de stationnement sur PC que je développe depuis 2021. Il compte 46 voitures qui se conduisent toutes différemment, plus de 200 niveaux et trois cœurs pour encaisser les accrochages.",
+        "get": "Télécharger sur itch.io",
+        "log": "Notes de version (anglais)",
+        "tool": {
+            "title": "Un niveau en moins d’une minute",
+            "text": "Placer chaque voiture à la main me prenait environ 15 minutes par niveau. J’ai donc créé un outil dans l’éditeur Unity. Un clic choisit le point de départ, la place à viser et les places occupées. Ensuite, je corrige ce qui ne me plaît pas.",
+            "try": "En voici une petite copie, avec les mêmes règles. Appuyez sur Tout au hasard, puis touchez les places pour ajouter ou enlever des voitures.",
+            "all": "Tout au hasard",
+            "car": "Déplacer le départ",
+            "space": "Déplacer la cible",
+            "spots": "Mélanger les voitures",
+            "reverse": "Stationner à reculons",
+            "cars": "Montrer les voitures",
+            "lot": "Un petit stationnement vu d’en haut",
+            "status": "{cars} voitures stationnées et {free} places libres.",
+            "backwards": "Ici, il faut se stationner à reculons.",
+            "start": "Départ",
+            "target": "Cible",
+            "taken": "Occupée"
+        },
+        "real": {
+            "alt": "L’éditeur Unity avec un stationnement rempli de contours verts et des notes sur les champs de l’outil",
+            "caption": "Le vrai outil s’utilise sur des stationnements 3D de plus de 300 places. Un autre script vérifie qu’il ne manque aucun réglage dans les niveaux.",
+            "link": "Lire ma publication sur LinkedIn (en anglais)"
+        },
+        "play": {
+            "title": "Dans le jeu",
+            "items": [
+                ["Contre la montre", "Vous commencez avec trois cœurs. Chaque accrochage coûte un demi-cœur et réduit la récompense."],
+                ["46 voitures", "Achetez-les avec vos gains. La voiture de police a une sirène, et toutes peuvent déraper."],
+                ["Six caméras", "Conduisez vu d’en haut ou depuis le siège du conducteur, avec quatre vues de côté pour les places serrées."],
+                ["Un endroit pour s’exercer", "Débloquez la zone d’essai pour conduire une voiture sans chronomètre."]
+            ],
+            "alt": "Une voiture sport bleue s’aligne avec une place libre entre des fourgonnettes et des voitures"
+        }
+    }
+}
