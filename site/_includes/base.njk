@@ -7,7 +7,7 @@
     <title>{{ title }}{% if not home %} · Ryan Morov{% endif %}</title>
     <meta name="description" content="{{ description }}">
     <meta name="author" content="Ryan Morov">
-    {% set publishedBase = "https://metergames.github.io/metergames" %}
+    {% set publishedBase = "https://ryan.morov.ca" %}
     {% set canonical = publishedBase + (page.url | localeRoute(ui.prefix)) %}
     <link rel="canonical" href="{{ canonical }}">
     {% for language in locales %}

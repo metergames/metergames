@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const output = new URL("../_site/", import.meta.url);
-const publishedBase = "https://metergames.github.io/metergames/";
+const publishedBase = "https://ryan.morov.ca/";
 const home = readFileSync(new URL("index.html", output), "utf8");
 const policies = [
     { route: "privacy", title: "Privacy Policy" },
