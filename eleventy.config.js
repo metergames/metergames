@@ -3,7 +3,7 @@ const { readFileSync } = require("node:fs");
 
 module.exports = function (eleventyConfig) {
     const assets = ["style.css", "script.js", "home.css", "tightbay.css", "tightbay.js", "cipher.css", "cipher.js", "parker.css", "parker.js", "about.css", "contributions.js"];
-    for (const asset of ["images", "fonts", "ryan-morov-resume.pdf", ...assets]) {
+    for (const asset of ["images", "fonts", "ryan-morov-resume.pdf", "app-ads.txt", ...assets]) {
         eleventyConfig.addPassthroughCopy(asset);
     }
 
