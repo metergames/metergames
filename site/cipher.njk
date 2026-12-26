@@ -10,7 +10,7 @@ alwaysDark: true
 pageStyle: cipher.css
 pageScript: cipher.js
 eleventyComputed:
-  title: "{{ entry.project.name }}"
+  title: "{{ entry.project | pageTitle }}"
   description: "{{ entry.project.summary }}"
   shareTitle: "{{ entry.project.name }} · {{ entry.project.tagline }}"
   shareImage: "{{ entry.project.slug }}"

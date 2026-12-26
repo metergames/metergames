@@ -13,6 +13,11 @@
     {% for language in locales %}
     <link rel="alternate" hreflang="{{ language.lang }}" href="{{ publishedBase }}{{ page.url | localeRoute(language.prefix) }}">
     {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ publishedBase }}{{ page.url | localeRoute }}">
+    {% if home and not ui.fr %}
+    <!-- Proves to Google Search Console that this site is mine. It has to stay. -->
+    <meta name="google-site-verification" content="97FOk4T4Whyil_8oCdO90KUNCy-OxA50e84OIft28wI">
+    {% endif %}
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Ryan Morov">
     <meta property="og:title" content="{{ shareTitle or title }}">
@@ -23,6 +28,7 @@
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="{{ shareTitle or 'Ryan Morov' }}">
     <meta name="twitter:card" content="summary_large_image">
+    {% include "structured-data.njk" %}
     <meta name="color-scheme" content="{{ 'dark' if alwaysDark else 'light dark' }}">
     {% if not alwaysDark %}
     <script>

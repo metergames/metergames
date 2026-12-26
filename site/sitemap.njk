@@ -1,0 +1,21 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+{%- set base = "https://ryan.morov.ca/" -%}
+{%- set routes = ["", "about"] -%}
+{#- Slice Stack keeps its page for old links, but the site no longer shows it. -#}
+{%- for project in locales[0].projects %}{% if project.slug != "slicestack" %}{% set routes = (routes.push(project.slug), routes) %}{% endif %}{% endfor -%}
+{%- set routes = routes.concat(["privacy", "terms"]) -%}
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+{%- for route in routes %}{% for page in locales %}
+    <url>
+        <loc>{{ base }}{{ page.prefix }}{{ route }}</loc>
+        {%- for language in locales %}
+        <xhtml:link rel="alternate" hreflang="{{ language.lang }}" href="{{ base }}{{ language.prefix }}{{ route }}"/>
+        {%- endfor %}
+        <xhtml:link rel="alternate" hreflang="x-default" href="{{ base }}{{ route }}"/>
+    </url>
+{%- endfor %}{% endfor %}
+</urlset>

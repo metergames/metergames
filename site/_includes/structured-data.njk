@@ -1,0 +1,19 @@
+{# What the page says, in the form search engines read. Only facts that are on the page. #}
+{% set project = entry.project %}
+{% set author = { "@type": "Person", "@id": publishedBase + "/#ryan", name: "Ryan Morov", url: publishedBase + "/" } %}
+{% if home %}
+{% set job = aboutStory[ui.lang].jobs[0] %}
+{% set facts = { "@context": "https://schema.org", "@graph": [
+    { "@type": "WebSite", "@id": publishedBase + "/#website", name: "Ryan Morov", url: publishedBase + "/", inLanguage: ["en", "fr-CA"] },
+    { "@type": "ProfilePage", "@id": canonical, url: canonical, name: title, inLanguage: ui.lang, isPartOf: { "@id": publishedBase + "/#website" }, mainEntity: {
+        "@type": "Person", "@id": author["@id"], name: author.name, url: author.url,
+        jobTitle: job.role, worksFor: { "@type": "Organization", name: "CAE" },
+        sameAs: ["https://www.linkedin.com/in/ryan-morov", "https://github.com/metergames"]
+    } }
+] } %}
+{% elif project %}
+{% set facts = { "@context": "https://schema.org", "@type": project.schemaType, name: project.name, description: project.summary,
+    url: "https://tightbay.com/" if project.slug == "tightbay" else canonical,
+    image: publishedBase + "/images/social/" + project.slug + ".jpg", operatingSystem: project.platform, author: author } %}
+{% endif %}
+{% if facts %}<script type="application/ld+json">{{ facts | dump | safe }}</script>{% endif %}

@@ -15,6 +15,8 @@ module.exports = function (eleventyConfig) {
         const route = url.replace(/^\/(?:fr\/)?/, "").replace(/(?:^|\/)index\.html$|\.html$/g, "");
         return `/${prefix}${route}`;
     });
+    // "Tightbay, a daily trailer parking game"
+    eleventyConfig.addFilter("pageTitle", ({ name, tagline }) => `${name}, ${tagline[0].toLowerCase()}${tagline.slice(1)}`);
     // 19809 becomes 19.8k in English and 19,8 k in French.
     eleventyConfig.addFilter("shortCount", (count, language) =>
         new Intl.NumberFormat(language, { notation: "compact", maximumFractionDigits: 1 }).format(count).replace("K", "k"));

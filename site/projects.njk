@@ -6,7 +6,7 @@ pagination:
   alias: entry
 permalink: "/{{ entry.ui.prefix }}{{ entry.project.slug }}.html"
 eleventyComputed:
-  title: "{{ entry.project.name }}"
+  title: "{{ entry.project | pageTitle }}"
   description: "{{ entry.project.summary }}"
   shareTitle: "{{ entry.project.name }} · {{ entry.project.tagline }}"
   shareImage: "{{ entry.project.slug }}"
