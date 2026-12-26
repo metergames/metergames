@@ -8,7 +8,7 @@ permalink: "/{{ entry.ui.prefix }}parker.html"
 pageStyle: parker.css
 pageScript: parker.js
 eleventyComputed:
-  title: "{{ entry.project.name }}"
+  title: "{{ entry.project | pageTitle }}"
   description: "{{ entry.project.summary }}"
   shareTitle: "{{ entry.project.name }} · {{ entry.project.tagline }}"
   shareImage: "{{ entry.project.slug }}"
