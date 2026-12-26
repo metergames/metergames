@@ -93,6 +93,7 @@ img { display: block; max-width: 100%; height: auto; }
 .legal ul { padding-inline-start: 1.3rem; }
 .legal-language { margin-bottom: 1.5rem; padding: .8rem 1rem; border: 1px solid var(--line); border-radius: 8px; }
 .legal table { width: 100%; border-collapse: collapse; }
+.legal .wide { overflow-x: auto; }
 .legal th, .legal td { padding: .6rem; border-bottom: 1px solid var(--line); text-align: start; vertical-align: top; }
 
 .changelog { max-width: 46rem; padding-top: clamp(3rem, 8vw, 5rem); }
@@ -100,7 +101,7 @@ img { display: block; max-width: 100%; height: auto; }
 .version-entry { padding-block: 1.4rem; border-top: 1px solid var(--line); }
 .version-entry:first-child { border-top: 0; }
 .version-header { display: flex; align-items: center; gap: .7rem; font-weight: 680; }
-.badge-latest { padding: .1rem .55rem; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: .84rem; font-weight: 620; }
+.badge-latest { padding: .1rem .55rem; border-radius: 99px; background: var(--accent); color: var(--on-accent); font-size: .9rem; font-weight: 620; }
 .feature-list { display: grid; gap: .3rem; margin-top: .6rem; padding-inline-start: 1.15rem; color: var(--muted); }
 .changelog-toggle { margin-top: .6rem; }
 
@@ -121,6 +122,11 @@ img { display: block; max-width: 100%; height: auto; }
     .main-nav { gap: 0; }
     .main-nav a { padding-inline: .5rem; font-size: 1rem; }
     .brand { font-size: 1.05rem; }
+}
+
+@media (max-width: 370px) {
+    .header-inner { flex-wrap: wrap; gap: 0; padding-block: .3rem; }
+    .main-nav { margin-inline-start: -.5rem; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

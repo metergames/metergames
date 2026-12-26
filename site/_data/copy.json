@@ -81,7 +81,7 @@
                     "drawing": "chart",
                     "title": "Qu’est-ce qui a changé sur cette carte d’aéroport?",
                     "text": "De nouvelles cartes Jeppesen arrivent toutes les deux semaines. J’ai repris un prototype qui les compare, je l’ai retravaillé et je l’ai mis en production. Il sert tous les jours et évite une à deux heures de vérification par aéroport, toutes les deux semaines.",
-                    "more": "Pour certains aéroports, le traitement est passé d’environ 36 minutes à 3.",
+                    "more": "Pour certains aéroports, le traitement est passé d’environ 36 minutes à 3.",
                     "alt": "Dessin d’une carte d’aéroport avec une nouvelle voie de circulation mise en évidence"
                 },
                 {
@@ -96,13 +96,13 @@
         },
         "projects": "Projets",
         "tightbay": {
-            "text": "Une remorque, une place serrée, et ça change chaque jour. Le jeu roule dans le navigateur. Le serveur refait chaque parcours pour calculer le temps lui-même.",
+            "text": "Une remorque, une place serrée, et ça change chaque jour. Le jeu s’ouvre dans le navigateur. Le serveur refait chaque parcours pour calculer le temps lui-même.",
             "made": "TypeScript, Three.js et Cloudflare Workers, avec plus de 1 000 tests automatisés",
             "play": "Jouer gratuitement",
             "more": "Voir comment ça marche"
         },
         "cipher": {
-            "text": "Un jeu de codes secrets pour Android, en anglais, avec une énigme par jour jusqu’à la fin de 2027 et 23 séries à explorer.",
+            "text": "Un jeu de codes secrets pour Android, en anglais, avec une énigme par jour jusqu’à la fin de 2027 et 23 collections à explorer.",
             "made": "Kotlin, Jetpack Compose et Room",
             "play": "Sur Google Play",
             "more": "Voir l’intérieur"

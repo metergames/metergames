@@ -4,7 +4,7 @@ const maker = document.querySelector(".maker");
 const words = JSON.parse(maker.dataset.words);
 const lot = maker.querySelector(".maker-lot");
 const status = maker.querySelector(".maker-status");
-const paints = ["#c6402f", "#e08a2c", "#3f9a4a", "#2f8f8a", "#3c62b8", "#7a4aa6", "#d8d5cc", "#2c2d33", "#8a8f99", "#d9b63a"];
+const paints = ["#c6402f", "#e08a2c", "#3f9a4a", "#2f8f8a", "#3c62b8", "#7a4aa6", "#d8d5cc", "#4b4e5c", "#8a8f99", "#d9b63a"];
 const below = (top) => Math.floor(Math.random() * top);
 const level = { start: 0, target: 1, left: false, reverse: false, taken: [], paint: [] };
 let bays = [];

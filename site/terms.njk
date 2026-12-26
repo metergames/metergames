@@ -9,16 +9,15 @@ eleventyComputed:
   description: "{{ 'Conditions d’utilisation des applications Meter Games.' if ui.fr else 'Terms of Use for Meter Games apps.' }}"
 permalink: "/{{ ui.prefix }}terms.html"
 ---
+<div class="page shell"><div class="legal">
 {% if ui.fr %}<p class="legal-language">Texte officiel en anglais.</p><div lang="en">{% endif %}
-<header class="page-heading legal-heading"><h1>Terms of Use</h1><p><em>Last Updated: June 2, 2026</em></p>
+<header><h1>Terms of Use</h1><p><em>Last Updated: June 2, 2026</em></p>
                 <p>
                     <em
                         >Effective for: Parker, Slice Stack, StudySnap, Pit Wall, Cipher, and any future Meter Games
                         applications</em
                     >
                 </p></header>
-<div class="legal-copy">
-<div class="terms-content">
     <p>
         These Terms of Use ("Terms") govern your use of all applications published by Meter Games, operated by Ryan
         Morov ("Meter Games", "we", "us"). By downloading or using any of our apps, you agree to these Terms.
@@ -109,6 +108,5 @@ permalink: "/{{ ui.prefix }}terms.html"
     <h2>8. Contact</h2>
     <p>Email: <a href="mailto:metergames.help@gmail.com">metergames.help@gmail.com</a></p>
     <p>Location: Quebec, Canada</p>
-</div>
-</div>
 {% if ui.fr %}</div>{% endif %}
+</div></div>
