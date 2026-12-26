@@ -10,7 +10,6 @@ async function refreshRepository(section, endpoint) {
         const stars = section.querySelector("[data-repo-stars]");
         const label = isFrench ? (data.stargazers_count === 1 ? "étoile" : "étoiles") : (data.stargazers_count === 1 ? "star" : "stars");
         stars.textContent = `${data.stargazers_count.toLocaleString(document.documentElement.lang)} ${label} · `;
-        stars.hidden = false;
     }
 }
 

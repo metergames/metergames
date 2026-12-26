@@ -124,19 +124,13 @@ if (document.querySelector(".gallery-link") && typeof HTMLDialogElement !== "und
         event.preventDefault();
         if (!dialog.open) open(link);
     });
-    dialog.querySelector("form").addEventListener("submit", (event) => {
-        event.preventDefault();
-        shut();
-    });
+    dialog.querySelector("form").addEventListener("submit", (event) => event.preventDefault());
     dialog.addEventListener("cancel", (event) => {
         event.preventDefault();
         shut();
     });
-    if (document.querySelector(".cipher-shots")) {
-        dialog.addEventListener("click", (event) => {
-            if (event.target === dialog) shut();
-        });
-    }
+    // A click anywhere puts the picture back.
+    dialog.addEventListener("click", shut);
     dialog.addEventListener("close", () => {
         if (source) source.style.visibility = "";
         for (const motion of image.getAnimations()) motion.cancel();

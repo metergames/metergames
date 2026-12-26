@@ -28,6 +28,7 @@ permalink: "/{{ ui.prefix }}index.html"
     </div>
 </section>
 
+<div class="flow">
 <section class="cae" aria-labelledby="cae-title">
     <div class="shell">
         <div class="cae-top">
@@ -49,7 +50,14 @@ permalink: "/{{ ui.prefix }}index.html"
 </section>
 
 <section class="projects" id="projects" aria-labelledby="projects-title">
-    <h2 class="shell" id="projects-title">{{ t.projects }}</h2>
+    <div class="pick shell">
+        <h2 id="projects-title">{{ t.projects }}</h2>
+        <ul>
+            {% for item in t.pick %}
+            <li><a href="{{ item.page or item.url }}"{% if item.url %} {{ outside }}{% endif %}><img src="{{ images }}{{ item.image }}" alt="" width="320" height="240" loading="lazy" decoding="async"><b>{{ item.name }}</b> <span>{{ item.kind }}</span></a></li>
+            {% endfor %}
+        </ul>
+    </div>
 
     <article class="tb" aria-labelledby="tb-title">
         <div class="shell">
@@ -68,7 +76,7 @@ permalink: "/{{ ui.prefix }}index.html"
                     <p class="made">{{ t.tightbay.made }}</p>
                 </div>
                 {% set game = ui.projects[0] %}
-                <img src="{{ images }}{{ game.cover }}" alt="{{ game.coverAlt }}" width="{{ game.width }}" height="{{ game.height }}" loading="lazy" decoding="async">
+                <a class="tb-shot" href="tightbay" tabindex="-1"><img src="{{ images }}{{ game.cover }}" alt="{{ game.coverAlt }}" width="{{ game.width }}" height="{{ game.height }}" loading="lazy" decoding="async"></a>
             </div>
         </div>
     </article>
@@ -76,7 +84,7 @@ permalink: "/{{ ui.prefix }}index.html"
     <article class="ci" aria-labelledby="ci-title">
         <div class="shell">
             <div class="ci-text">
-                <h3 id="ci-title" aria-label="Cipher"><span aria-hidden="true" data-decode="CIPHER">CIPHER</span></h3>
+                <h3 id="ci-title"><a href="cipher" aria-label="Cipher"><span aria-hidden="true" data-decode="CIPHER">CIPHER</span></a></h3>
                 <p class="project-text">{{ t.cipher.text }}</p>
                 <p class="actions">
                     <a class="button" href="https://play.google.com/store/apps/details?id=ca.metergames.cipher" {{ outside }}>{{ t.cipher.play }}</a>
@@ -84,31 +92,31 @@ permalink: "/{{ ui.prefix }}index.html"
                 </p>
                 <p class="made">{{ t.cipher.made }}</p>
             </div>
-            <div class="ci-phones">
+            <a class="ci-phones" href="cipher" tabindex="-1">
                 {% set slides = ui.projects[1].slides %}
                 {% for slide in [slides[2], slides[0], slides[1]] %}
                 <img src="{{ images }}cipher/dark/{{ slide.themeImage }}.webp" alt="{{ slide.alt }}" width="1080" height="2424" loading="lazy" decoding="async">
                 {% endfor %}
-            </div>
+            </a>
         </div>
     </article>
 
     <article class="pk" aria-labelledby="pk-title">
-        {% set shot = ui.projects[2].slides[1] %}
-        <img src="{{ images }}parker-banner-2.webp" alt="{{ shot.alt }}" width="1919" height="839" loading="lazy" decoding="async">
+        <a class="pk-shot" href="parker" tabindex="-1"><img src="{{ images }}parker-reverse.webp" alt="{{ t.parker.alt }}" width="2400" height="1058" loading="lazy" decoding="async"></a>
         <div class="shell">
-            <h3 id="pk-title">Parker</h3>
+            <h3 id="pk-title"><a href="parker">Parker</a></h3>
             <div>
-                <p class="project-text">{{ t.parker.text }}</p>
+                <p class="project-text">{{ t.parker.text }} <a href="parker#level-tool">{{ t.parker.tool }}</a></p>
                 <p class="made">{{ t.parker.made }}</p>
             </div>
             <p class="actions">
-                <a class="button" href="parker#level-tool">{{ t.parker.more }}</a>
-                <a class="button button-quiet" href="https://metergames.itch.io/parker" {{ outside }}>{{ t.parker.play }}</a>
+                <a class="button" href="https://metergames.itch.io/parker" {{ outside }}>{{ t.parker.play }}</a>
+                <a class="button button-quiet" href="parker">{{ t.parker.more }}</a>
             </p>
         </div>
     </article>
 </section>
+</div>
 
 <section class="also shell" aria-labelledby="also-title">
     <h2 id="also-title">{{ t.also.title }}</h2>
@@ -136,7 +144,10 @@ permalink: "/{{ ui.prefix }}index.html"
     <ul>
         {% for repo in contributionList %}
         <li>
-            <h3><a href="https://github.com/{{ repo.repository }}" {{ outside }}>{{ repo.name }}</a></h3>
+            <div>
+                <h3><a href="https://github.com/{{ repo.repository }}" {{ outside }}>{{ repo.name }}</a></h3>
+                <span class="stars">{{ repo.stars | shortCount(ui.lang) }} {{ t.open.stars[0 if repo.stars == 1 else 1] }}</span>
+            </div>
             <p>{{ repo[ui.lang] }}</p>
             <a class="open-count" href="https://github.com/{{ repo.repository }}/pulls?q=is%3Apr+is%3Amerged+author%3Ametergames" {{ outside }}>{{ repo.pulls.length }} {{ t.open.pulls[0 if repo.pulls.length == 1 else 1] }}</a>
         </li>

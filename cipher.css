@@ -12,8 +12,6 @@
 .story .button-large { min-height: 54px; padding-inline: 1.5rem; font-size: 1.05rem; }
 .pin { position: relative; overflow: hidden; overflow: clip; }
 .moving .pin { position: sticky; top: 0; height: 100vh; }
-.curtain { display: none; }
-.moving .curtain { display: block; position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 
 .story-bar { position: fixed; z-index: 5; inset: 0 0 auto; transform: translateY(-110%); visibility: hidden; border-bottom: 1px solid var(--line); background: var(--paper); transition: transform .35s ease, visibility 0s .35s; }
 .story-bar.is-shown { transform: none; visibility: visible; transition: transform .35s ease; }
@@ -32,7 +30,8 @@
 .hero-below { display: grid; justify-items: center; gap: 1.15rem; margin-top: clamp(1.6rem, 5vh, 3.4rem); }
 .hero-intro { max-width: 28ch; font-size: clamp(1.15rem, 2vw, 1.6rem); line-height: 1.35; }
 .hero-start { display: none; }
-.moving .stage { height: 422vh; }
+.moving .stage { position: relative; z-index: 1; height: 436vh; pointer-events: none; }
+.moving .stage .pin { background: var(--paper); pointer-events: auto; }
 .moving .hero { position: absolute; inset: 0; justify-content: center; padding-block: 72px 6vh; }
 .moving .hero-start { display: flex; align-items: center; gap: .9rem; margin-top: 2.5vh; color: var(--muted); font-size: .95rem; }
 .hero-shift { color: var(--accent); font-weight: 650; white-space: nowrap; }
@@ -54,15 +53,17 @@
 .phone { display: none; }
 .moving .phone { --h: min(76vh, 780px); display: block; position: absolute; left: 50%; top: 50%; width: calc(var(--h) * .456); height: var(--h); margin: calc(var(--h) / -2) 0 0 calc(var(--h) * -.228); transform-style: preserve-3d; visibility: hidden; }
 .phone > div { position: absolute; inset: 0; border-radius: calc(var(--h) * .062); }
-.phone-edge { background: #4b5160; border: 1px solid #7c8496; transform: translateZ(var(--z)); }
+.phone-edge { background: #0b4b45; border: 1px solid #14665c; transform: translateZ(var(--z)); }
 .phone-front { overflow: hidden; border: calc(var(--h) * .0105) solid #0b0d12; background: #0b0d12; transform: translateZ(10px); backface-visibility: hidden; }
 .phone-front img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: calc(var(--h) * .05); visibility: hidden; }
 .phone-front .is-on { visibility: visible; }
 .phone-night { position: absolute; inset: 0; visibility: hidden; background: var(--night); }
 .phone-night svg { position: absolute; width: 46%; top: 12%; right: 10%; }
-.phone-back { display: grid; place-items: center; background: linear-gradient(135deg, #2b3140, #171a23 60%); border: 1px solid #596174; transform: rotateY(180deg) translateZ(10px); backface-visibility: hidden; }
-.phone-back img { width: 34%; height: auto; border-radius: 22%; }
-.phone-back i { position: absolute; top: 4.5%; left: 8%; width: 30%; height: 17%; border-radius: 28% / 24%; background: radial-gradient(circle at 32% 28%, #0a0c11 0 17%, #3d4557 17.5% 21%, transparent 21.5%), radial-gradient(circle at 32% 72%, #0a0c11 0 17%, #3d4557 17.5% 21%, transparent 21.5%), radial-gradient(circle at 74% 50%, #f4e7be 0 8%, transparent 9%), #222836; }
+.phone-back { display: grid; place-items: center; overflow: hidden; background: linear-gradient(118deg, #fff0 30%, #ffffff1f 44%, #fff0 58%), linear-gradient(160deg, #12786c, #0a4f48 58%, #083f3a); border: 1px solid #45a89c; transform: rotateY(180deg) translateZ(10px); backface-visibility: hidden; }
+.phone-back img { width: 40%; height: auto; margin-top: 12%; mix-blend-mode: screen; filter: grayscale(1) contrast(4); opacity: .82; }
+/* The camera bar, with two lenses and a flash. */
+.phone-back i { position: absolute; top: 9%; left: 7%; right: 7%; height: 9.6%; display: flex; align-items: center; gap: 5%; padding-left: 5%; border: 1px solid #5fb8ad; border-radius: 99px; background: radial-gradient(circle at 86% 50%, #fff3cf 0 2.6%, #0000 3.2%), linear-gradient(#0a0e10, #161c1f); box-shadow: 0 3px 8px #0005; }
+.phone-back b { height: 74%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 36% 32%, #9fd8ff 0 5%, #0000 9%), radial-gradient(circle, #10243a 0 24%, #05080b 26% 48%, #2b3337 50% 58%, #0b0f11 60%); }
 
 .features { display: grid; gap: clamp(3rem, 8vw, 6rem); padding: 2rem var(--gutter) 5rem; }
 .feature { display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 24rem); justify-content: center; align-items: center; gap: 2rem clamp(1.5rem, 6vw, 5rem); }
@@ -73,7 +74,10 @@
 .moving .feature { position: absolute; top: 50%; width: min(34vw, 30rem); display: block; opacity: 0; visibility: hidden; }
 .moving .feature:nth-child(odd) { left: max(var(--gutter), 50vw - 600px); }
 .moving .feature:nth-child(even) { right: max(var(--gutter), 50vw - 600px); }
-.stage .curtain { background: var(--deep); }
+/* The moon leaves the phone and stops where the hotel's own moon is, so one can fade into the other. */
+.stage-moon { display: none; }
+.moving .stage-moon { display: block; position: absolute; left: 0; top: 0; visibility: hidden; transform-origin: 0 0; pointer-events: none; }
+.stage-moon svg, .inn-moon svg { display: block; width: 100%; }
 
 /* Room Thirteen */
 .inn { color: #eef5fa; }
@@ -86,7 +90,9 @@
 .tale .tale-tag { color: #ffd98a; font-weight: 650; }
 .inn .pin { min-height: 1100px; background: linear-gradient(var(--deep), #143350 38%, #2c5878 72%, #7fa6bf); }
 .moving .inn .pin { min-height: 0; }
-.moving .inn { height: 326vh; }
+/* The hotel is already in place behind the phone when the phone fades away. */
+.moving .inn { height: 372vh; margin-top: -145vh; }
+.sky > .inn-moon { --size: min(26vh, 34vw); inset: 7vh auto auto calc(90vw - var(--size) / 2); width: var(--size); }
 .inn-hills svg { position: absolute; bottom: 0; width: 100%; height: 66%; }
 .hotel { position: absolute; left: 56%; bottom: 7%; width: 520px; aspect-ratio: 860 / 1560; transform-origin: 0 0; }
 .moving .hotel { left: 0; top: 0; bottom: auto; will-change: transform; }
@@ -172,7 +178,8 @@
     .tale h2 { max-width: none; font-size: clamp(2rem, 10vw, 3.4rem); }
     .moving .tale { padding-top: max(10vh, 4.7rem); }
     .inn .tale > * { max-width: 34ch; }
-    .inn .tale::before { inset: 0 -50vw auto; width: auto; height: 62vh; background: linear-gradient(#0a2136 45%, transparent); opacity: .92; }
+    .inn .tale::before { inset: 0 -50vw auto; width: auto; height: 62vh; background: linear-gradient(#0a2136 45%, transparent); opacity: calc(.92 * var(--close, 1)); }
+    .sky > .inn-moon { inset: 25vh auto auto calc(85vw - var(--size) / 2); }
     .inn .pin { min-height: 1250px; }
     .hotel { left: 50%; width: 330px; margin-left: -165px; }
     .moving .hotel { margin-left: 0; }

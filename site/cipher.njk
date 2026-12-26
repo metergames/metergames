@@ -40,7 +40,7 @@ eleventyComputed:
         </div>
         <div class="phone" aria-hidden="true">
             {% for layer in range(0, 7) %}<div class="phone-edge" style="--z:{{ (layer - 3) * 3 }}px"></div>{% endfor %}
-            <div class="phone-back"><img src="{{ ui.assets }}images/cipher/cipher-app-icon.webp" alt="" width="120" height="120"><i></i></div>
+            <div class="phone-back"><img src="{{ ui.assets }}images/cipher/cipher-app-icon.webp" alt="" width="120" height="120"><i><b></b><b></b></i></div>
             <div class="phone-front"><div class="phone-night">{{ cipherArt.moon | safe }}</div></div>
         </div>
         <div class="features">
@@ -54,13 +54,13 @@ eleventyComputed:
             </article>
             {% endfor %}
         </div>
-        <div class="curtain" aria-hidden="true"></div>
+        <div class="stage-moon" aria-hidden="true">{{ cipherArt.moon | replace("moon-glow", "moon-glow-2") | safe }}</div>
     </div>
 </section>
 
 <section class="track inn" data-track="inn" aria-labelledby="inn-title">
     <div class="pin">
-        <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="inn-hills">{{ cipherArt.mountains | safe }}</div></div>
+        <div class="sky" aria-hidden="true"><div class="sky-stars">{{ cipherArt.stars | safe }}</div><div class="inn-moon">{{ cipherArt.moon | replace("moon-glow", "moon-glow-3") | safe }}</div><div class="inn-hills">{{ cipherArt.mountains | safe }}</div></div>
         <div class="hotel" aria-hidden="true">
             <div class="hotel-ground"></div>
             {{ cipherArt.roof | safe }}

@@ -33,7 +33,12 @@
                 ["Six cameras", "Drive from above or from the driver’s seat, and switch between four side views in tight spots."],
                 ["A place to practise", "Unlock the test drive area to try a car without the clock."]
             ],
-            "alt": "A blue muscle car lines up with a free space between parked vans and cars"
+            "shots": [
+                { "image": "parker-drive.webp", "alt": "A red car with white stripes drifts past parked cars, leaving round puffs of smoke. The screen shows three hearts, the time left and a speed of 34 km/h", "caption": "Follow the arrows, watch the clock and keep your hearts." },
+                { "image": "parker-drift.webp", "alt": "A closer view of the red car sliding beside a fence, with puffs of smoke behind its rear wheels", "caption": "Any car can drift." },
+                { "image": "parker-seat.webp", "alt": "The view over a red and white hood toward a row of parked cars and trees", "caption": "The driver’s view, one of six cameras." },
+                { "image": "parker-garage.webp", "alt": "A yellow and blue rally car in a white garage, with its name, Raptor RS, and buttons to pick another car", "caption": "The garage, where you pick your next car." }
+            ]
         }
     },
     "fr-CA": {
@@ -70,7 +75,12 @@
                 ["Six caméras", "Conduisez vu d’en haut ou depuis le siège du conducteur, avec quatre vues de côté pour les places serrées."],
                 ["Un endroit pour s’exercer", "Débloquez la zone d’essai pour conduire une voiture sans chronomètre."]
             ],
-            "alt": "Une voiture sport bleue s’aligne avec une place libre entre des fourgonnettes et des voitures"
+            "shots": [
+                { "image": "parker-drive.webp", "alt": "Une voiture rouge à bandes blanches dérape devant des voitures stationnées et laisse de petites boules de fumée. L’écran montre trois cœurs, le temps restant et une vitesse de 34 km/h", "caption": "Suivez les flèches, surveillez le temps et gardez vos cœurs." },
+                { "image": "parker-drift.webp", "alt": "La voiture rouge vue de plus près, en dérapage le long d’une clôture, avec de la fumée derrière les roues arrière", "caption": "Toutes les voitures peuvent déraper." },
+                { "image": "parker-seat.webp", "alt": "La vue par-dessus un capot rouge et blanc, vers une rangée de voitures stationnées et des arbres", "caption": "La vue du conducteur, l’une des six caméras." },
+                { "image": "parker-garage.webp", "alt": "Une voiture de rallye jaune et bleue dans un garage blanc, avec son nom, Raptor RS, et des boutons pour en choisir une autre", "caption": "Le garage, où l’on choisit sa prochaine voiture." }
+            ]
         }
     }
 }

@@ -1,6 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
+    "stars": 17800,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -12,6 +13,7 @@
   },
   {
     "repository": "ersinkoc/phonebox",
+    "stars": 19809,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
@@ -46,6 +48,7 @@
   },
   {
     "repository": "nextcloud/passman-android",
+    "stars": 104,
     "description": "Android app for Passman.",
     "descriptionFr": "Application Android pour Passman.",
     "languages": ["C++", "Java", "Shell", "CMake"],
@@ -56,6 +59,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
+    "stars": 28121,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
@@ -65,6 +69,7 @@
   },
   {
     "repository": "petertzy/markdown-reader",
+    "stars": 48,
     "description": "Cross-platform Markdown editor with tabs, live preview, document import and export, and AI-assisted tools.",
     "descriptionFr": "Éditeur Markdown multiplateforme avec onglets, aperçu en direct, importation et exportation de documents et outils assistés par l’IA.",
     "languages": ["Python", "TypeScript", "JavaScript", "Shell"],

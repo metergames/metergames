@@ -93,7 +93,7 @@ pageScript: contributions.js
         <section class="contribution" data-contribution-repo="{{ repo.repository }}">
             <div>
                 <h3><a href="https://github.com/{{ repo.repository }}" {{ outside }}>{{ repo.name }}</a></h3>
-                <p class="contribution-meta"><span data-repo-stars hidden></span><span data-contribution-count="{{ repo.pulls.length }}">{{ repo.pulls.length }} {{ "contribution" if repo.pulls.length == 1 else "contributions" }}</span></p>
+                <p class="contribution-meta"><span data-repo-stars>{{ repo.stars | localCount(ui.lang) }} {{ ui.copy.open.stars[0 if repo.stars == 1 else 1] }} · </span><span data-contribution-count="{{ repo.pulls.length }}">{{ repo.pulls.length }} {{ "contribution" if repo.pulls.length == 1 else "contributions" }}</span></p>
                 <p>{{ repo[ui.lang] or repo.descriptionFr if ui.fr else repo.en or repo.description }}</p>
                 <p class="contribution-meta">{{ repo.languages | join(", ") }}</p>
             </div>

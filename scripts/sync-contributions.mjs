@@ -60,6 +60,22 @@ async function findMergedPulls(repository, since) {
     }
 }
 
+// A star count is worth a new version of the site once it has moved by about 5%.
+async function findStars({ repository, stars }) {
+    try {
+        const response = await fetch(`https://api.github.com/repos/${repository}`, {
+            headers: { Accept: "application/vnd.github+json", "User-Agent": "metergames-contribution-sync" },
+            signal: AbortSignal.timeout(15_000),
+        });
+        const { stargazers_count: now } = response.ok ? await response.json() : {};
+        if (Number.isInteger(now)) return { now, moved: !stars || Math.abs(now - stars) >= Math.max(5, stars * 0.05) };
+    } catch {
+        // The saved number stays until the next run.
+    }
+    console.log(`${repository}: no star count this time.`);
+    return { now: stars, moved: false };
+}
+
 let addedCount = 0;
 for (const repo of repositories) {
     // Include the most recent saved day so PRs merged later that day are picked up.
@@ -81,7 +97,10 @@ for (const repo of repositories) {
     console.log(`${repo.repository}: added ${added.map(({ number }) => `#${number}`).join(", ")}`);
 }
 
-if (addedCount) {
+const stars = await Promise.all(repositories.map(findStars));
+const moved = stars.some((count) => count.moved);
+if (addedCount || moved) {
+    repositories.forEach((repo, i) => { repo.stars = stars[i].now; });
     // Keep language arrays and PR entries on one line to match the checked-in data.
     const formatted = JSON.stringify(repositories, null, 2)
         .replace(/^(    "languages": \[)\n([\s\S]*?)^    \]/gm,
@@ -90,4 +109,4 @@ if (addedCount) {
             (_, fields) => `      { ${fields.trim().replace(/\n\s*/g, " ")} }`);
     writeFileSync(contributionFile, `${formatted}\n`);
 }
-console.log(`Added ${addedCount} merged PR${addedCount === 1 ? "" : "s"}.`);
+console.log(`Added ${addedCount} merged PR${addedCount === 1 ? "" : "s"}.${moved ? " Updated the star counts." : ""}`);
