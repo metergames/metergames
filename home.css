@@ -34,11 +34,15 @@
 .drawing .fresh { fill: var(--mark); }
 .drawing .street { fill: #ffffff1a; }
 .drawing .lane { fill: none; stroke: #ffffff5c; stroke-width: 2; stroke-dasharray: 14 12; }
+.drawing .bed { fill: var(--deep); }
+.drawing .bank { fill: none; stroke: var(--deep); stroke-width: 66; }
+.drawing .water { fill: none; stroke: #7fb4b6; stroke-width: 44; }
+.drawing .pond { fill: #eaf6f6; }
+.drawing .rows { fill: none; stroke: #ffffff4d; stroke-width: 2; }
 .drawing .s1 { fill: #b9dada; }
 .drawing .s2 { fill: #8fbcbd; }
 .drawing .s3 { fill: #5d9395; }
 .drawing .s4 { fill: #4a7f82; }
-.drawing .tree { fill: #ffffff24; }
 .drawing .frame { fill: none; stroke: var(--mark); stroke-width: 4; }
 
 .pick { max-width: none; padding-block: clamp(2.6rem, 6vw, 4.5rem) clamp(1rem, 3vw, 2.2rem); background: linear-gradient(in oklab, var(--teal), var(--asphalt)); color: #fff; }
