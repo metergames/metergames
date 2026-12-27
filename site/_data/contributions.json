@@ -1,7 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
-    "stars": 17806,
+    "stars": 17832,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -13,11 +13,16 @@
   },
   {
     "repository": "ersinkoc/phonebox",
-    "stars": 19954,
+    "stars": 20231,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2629, "title": "Settings: scroll to and highlight matching search results", "date": "2026-12-27" },
+      { "number": 2598, "title": "Add a single-device gauge layout to the Device batteries widget", "date": "2026-12-27" },
+      { "number": 2597, "title": "Keep the Playback position slider in sync after seeking", "date": "2026-12-27" },
+      { "number": 2577, "title": "Settings: find settings by their labels and headings", "date": "2026-12-27" },
+      { "number": 2586, "title": "Fix active Codex sessions disappearing when Windows delays file write timestamps", "date": "2026-12-27" },
       { "number": 2546, "title": "Preserve keyboard focus and text selection when Settings refreshes the widget inspector", "date": "2026-12-26" },
       { "number": 2548, "title": "Use a more recognizable Codex icon across sessions, quotas and approval prompts", "date": "2026-12-26" },
       { "number": 2545, "title": "Fix Device batteries getting stuck on Loading when no devices report a battery level", "date": "2026-12-26" },
@@ -62,7 +67,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
-    "stars": 28125,
+    "stars": 28133,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
