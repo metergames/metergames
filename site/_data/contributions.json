@@ -1,7 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
-    "stars": 17872,
+    "stars": 17899,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -13,11 +13,12 @@
   },
   {
     "repository": "ersinkoc/phonebox",
-    "stars": 20646,
+    "stars": 20919,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2713, "title": "Add optional album artwork to Media remote", "date": "2026-12-29" },
       { "number": 2702, "title": "Add optional playback progress and seeking to Media remote", "date": "2026-12-28" },
       { "number": 2697, "title": "Show application icons in the Media remote source picker", "date": "2026-12-28" },
       { "number": 2665, "title": "Show other Android phones in Device batteries through Phone bridge", "date": "2026-12-28" },
@@ -72,7 +73,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
-    "stars": 28137,
+    "stars": 28139,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
