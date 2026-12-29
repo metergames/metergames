@@ -1,7 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
-    "stars": 17832,
+    "stars": 17872,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -13,11 +13,16 @@
   },
   {
     "repository": "ersinkoc/phonebox",
-    "stars": 20231,
+    "stars": 20646,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2702, "title": "Add optional playback progress and seeking to Media remote", "date": "2026-12-28" },
+      { "number": 2697, "title": "Show application icons in the Media remote source picker", "date": "2026-12-28" },
+      { "number": 2665, "title": "Show other Android phones in Device batteries through Phone bridge", "date": "2026-12-28" },
+      { "number": 2660, "title": "Open YouTube videos from Pushed value widgets on Android", "date": "2026-12-28" },
+      { "number": 2647, "title": "Avoid thread pool starvation in the concurrent config cache test", "date": "2026-12-27" },
       { "number": 2629, "title": "Settings: scroll to and highlight matching search results", "date": "2026-12-27" },
       { "number": 2598, "title": "Add a single-device gauge layout to the Device batteries widget", "date": "2026-12-27" },
       { "number": 2597, "title": "Keep the Playback position slider in sync after seeking", "date": "2026-12-27" },
@@ -67,7 +72,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
-    "stars": 28133,
+    "stars": 28137,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
