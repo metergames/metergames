@@ -31,6 +31,7 @@
             { "name": "Tightbay", "page": "tightbay", "image": "tightbay/slipway-tall.webp", "kind": "Browser game" },
             { "name": "Cipher", "page": "cipher", "image": "cipher/cipher-app-icon.webp", "kind": "Android game" },
             { "name": "Parker", "page": "parker", "image": "parker-drift.webp", "kind": "PC game" },
+            { "name": "PasteBounce", "page": "pastebounce/", "image": "pastebounce/tile.webp", "kind": "Android + PC" },
             { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "kind": "Web app" },
             { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "kind": "Windows app" },
             { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "kind": "School project" }
@@ -58,6 +59,7 @@
         "also": {
             "title": "Also made",
             "items": [
+                { "name": "PasteBounce", "page": "pastebounce/", "image": "pastebounce/tile-wide.webp", "text": "Share something on an Android phone, press Ctrl+V on a Windows PC, and it’s there. It works the other way too.", "made": "C#, Kotlin" },
                 { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "A Formula 1 dashboard with race results, standings and driver pages.", "made": "React, TypeScript" },
                 { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "A Windows flashcard app that turns PDF and Word notes into draft cards. It started as a school project.", "made": "C#, WPF" },
                 { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Balance three crates on a tiny truck and see how many survive the switchbacks. My final project for a game programming course.", "made": "C#, Unity" }
@@ -108,6 +110,7 @@
             { "name": "Tightbay", "page": "tightbay", "image": "tightbay/slipway-tall.webp", "kind": "Jeu Web" },
             { "name": "Cipher", "page": "cipher", "image": "cipher/cipher-app-icon.webp", "kind": "Jeu Android" },
             { "name": "Parker", "page": "parker", "image": "parker-drift.webp", "kind": "Jeu sur PC" },
+            { "name": "PasteBounce", "page": "pastebounce/", "image": "pastebounce/tile.webp", "kind": "Android + PC" },
             { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "kind": "Appli Web" },
             { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "kind": "Appli Windows" },
             { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "kind": "Projet scolaire" }
@@ -135,6 +138,7 @@
         "also": {
             "title": "Aussi",
             "items": [
+                { "name": "PasteBounce", "page": "pastebounce/", "image": "pastebounce/tile-wide.webp", "text": "Partagez quelque chose sur un téléphone Android, appuyez sur Ctrl+V sur un PC Windows, et c’est là. Ça marche aussi dans l’autre sens.", "made": "C#, Kotlin" },
                 { "name": "Pit Wall", "page": "pitwall", "image": "pitwall-schedule.webp", "text": "Un tableau de bord de Formule 1 avec les résultats, les classements et les fiches des pilotes.", "made": "React, TypeScript" },
                 { "name": "StudySnap", "page": "studysnap", "image": "studysnap-editor.webp", "text": "Une application Windows qui transforme des notes PDF et Word en ébauches de cartes mémoire. Au départ, c’était un projet scolaire.", "made": "C#, WPF" },
                 { "name": "Tiny Freight", "url": "https://metergames.itch.io/tiny-freight", "image": "tiny-freight.webp", "text": "Placez trois caisses sur un tout petit camion et voyez combien survivent aux lacets. Mon projet final pour un cours de programmation de jeux.", "made": "C#, Unity" }

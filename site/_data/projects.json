@@ -187,6 +187,16 @@
     "changelog": "parker-changelog.njk"
   },
   {
+    "slug": "pastebounce",
+    "route": "pastebounce/",
+    "name": "PasteBounce",
+    "tagline": "Share on your phone, paste on your PC",
+    "schemaType": "SoftwareApplication",
+    "platform": "Windows, Android",
+    "summary": "Share something on your Android phone, press Ctrl+V on your Windows PC, and it’s there. It works from the PC to the phone too. Free and open source.",
+    "notes": []
+  },
+  {
     "slug": "pitwall",
     "name": "Pit Wall",
     "tagline": "A Formula 1 dashboard",

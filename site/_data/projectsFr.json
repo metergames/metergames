@@ -150,6 +150,11 @@
       { "id": "behind-the-scenes", "title": "Dans les coulisses", "text": "Pour créer plus de 200 niveaux, j’ai développé un outil dans l’éditeur Unity. Il place les véhicules stationnés, réserve des espaces libres et configure les points de départ et d’arrivée, y compris pour les places où il faut se garer en marche arrière. L’outil a réduit mon temps de conception d’environ 90 %. Les données de jeu recueillies avec le consentement des joueurs aident à ajuster la difficulté.", "linkLabel": "Lire la présentation de l’outil sur LinkedIn" }
     ]
   },
+  "pastebounce": {
+    "tagline": "Partagez sur votre téléphone, collez sur votre PC",
+    "summary": "Partagez quelque chose sur votre téléphone Android, appuyez sur Ctrl+V sur votre PC Windows, et c’est là. Ça marche aussi du PC vers le téléphone. Gratuit et libre.",
+    "notes": []
+  },
   "pitwall": {
     "tagline": "Un tableau de bord de Formule 1",
     "category": "Application Web React",

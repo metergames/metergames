@@ -1,6 +1,9 @@
 {% set ui = ui or entry.ui or locales[0] -%}
+{# A page that lives in a folder of its own (/pastebounce/) is one level deeper than the others. -#}
+{% set up = '../' if ownFolder else '' -%}
+{% set root = up + ui.assets -%}
 <!doctype html>
-<html lang="{{ ui.lang }}"{% if ui.assets %} data-asset-root="{{ ui.assets }}"{% endif %}{% if alwaysDark %} data-theme="dark"{% endif %}>
+<html lang="{{ ui.lang }}"{% if root %} data-asset-root="{{ root }}"{% endif %}{% if alwaysDark %} data-theme="dark"{% endif %}>
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -38,31 +41,31 @@
         } catch {}
     </script>
     {% endif %}
-    <link rel="icon" href="{{ ui.assets }}images/favicon-light.ico" sizes="any">
-    <link rel="icon" href="{{ ui.assets }}images/favicon-dark.ico" sizes="any" media="(prefers-color-scheme: dark)">
-    <link rel="preload" href="{{ ui.assets }}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="{{ ui.assets }}style.css?v={{ 'style.css' | assetVersion }}">
-    {% if pageStyle %}<link rel="stylesheet" href="{{ ui.assets }}{{ pageStyle }}?v={{ pageStyle | assetVersion }}">{% endif %}
+    <link rel="icon" href="{{ root }}images/favicon-light.ico" sizes="any">
+    <link rel="icon" href="{{ root }}images/favicon-dark.ico" sizes="any" media="(prefers-color-scheme: dark)">
+    <link rel="preload" href="{{ root }}fonts/mona-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="{{ root }}style.css?v={{ 'style.css' | assetVersion }}">
+    {% if pageStyle %}<link rel="stylesheet" href="{{ root }}{{ pageStyle }}?v={{ pageStyle | assetVersion }}">{% endif %}
     {% if story %}
     <script>
         // Without this class the page is a plain one: nothing is pinned and every scene is already finished.
         if (matchMedia("(prefers-reduced-motion: no-preference)").matches) document.documentElement.classList.add("moving");
     </script>
     {% endif %}
-    <script src="{{ ui.assets }}script.js?v={{ 'script.js' | assetVersion }}" defer></script>
-    {% if pageScript %}<script src="{{ ui.assets }}{{ pageScript }}?v={{ pageScript | assetVersion }}" defer></script>{% endif %}
+    <script src="{{ root }}script.js?v={{ 'script.js' | assetVersion }}" defer></script>
+    {% if pageScript %}<script src="{{ root }}{{ pageScript }}?v={{ pageScript | assetVersion }}" defer></script>{% endif %}
 </head>
 <body>
     <a class="skip-link" href="#main">{{ ui.skip }}</a>
     <header class="site-header"{% if not story %} data-follow{% endif %}>
         <div class="shell header-inner">
-            <a class="brand" href="./"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>
+            <a class="brand" href="{{ up or './' }}"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>
             <nav class="main-nav" aria-label="{{ ui.navLabel }}">
-                <a href="./#projects">{{ ui.work }}</a>
-                <a href="about"{% if aboutPage %} aria-current="page"{% endif %}>{{ ui.about }}</a>
-                <a href="{{ ui.assets }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+                <a href="{{ up or './' }}#projects">{{ ui.work }}</a>
+                <a href="{{ up }}about"{% if aboutPage %} aria-current="page"{% endif %}>{{ ui.about }}</a>
+                <a href="{{ root }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
                 {% set relativePage = (page.url | localeRoute).slice(1) %}
-                <a class="language-switch" href="{{ ('../' if ui.fr else 'fr/') + relativePage }}" hreflang="{{ 'en' if ui.fr else 'fr-CA' }}" lang="{{ 'en' if ui.fr else 'fr-CA' }}" aria-label="{{ ui.switchLabel }}">{{ 'EN' if ui.fr else 'FR' }}</a>
+                <a class="language-switch" href="{{ up + ('../' if ui.fr else 'fr/') + relativePage }}" hreflang="{{ 'en' if ui.fr else 'fr-CA' }}" lang="{{ 'en' if ui.fr else 'fr-CA' }}" aria-label="{{ ui.switchLabel }}">{{ 'EN' if ui.fr else 'FR' }}</a>
             </nav>
         </div>
     </header>
@@ -77,8 +80,8 @@
             <nav aria-label="{{ ui.footerLabel }}">
                 <a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
                 <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
-                <a href="privacy">{{ ui.privacy }}</a>
-                <a href="terms">{{ ui.terms }}</a>
+                <a href="{{ up }}privacy">{{ ui.privacy }}</a>
+                <a href="{{ up }}terms">{{ ui.terms }}</a>
                 {% if not alwaysDark %}<button class="theme-toggle" type="button" data-light="{{ ui.switchToLight }}" data-dark="{{ ui.switchToDark }}" hidden></button>{% endif %}
             </nav>
         </div>

@@ -1,0 +1,69 @@
+{
+    "en": {
+        "text": "Share something on your Android phone, press Ctrl+V on your Windows PC, and it’s there. It works from the PC to the phone too.",
+        "get": "Download for Windows",
+        "onPhone": "Open this page on your PC to get the Windows app",
+        "windows": "For Windows 11 and up-to-date Windows 10. Windows will warn you the first time, because the program isn’t signed. Click <b>More info</b>, then <b>Run anyway</b>.",
+        "android": "The Android app is being tested on Google Play. Testers get the link by email.",
+        "demo": "A photo is shared to PasteBounce on a phone, then pasted into a message on a PC with Ctrl+V",
+        "setup": {
+            "title": "Set it up",
+            "steps": [
+                "Open the file on your PC. Keep the port and connection it suggests and click <b>Continue</b>. Click <b>Yes</b> when Windows asks for permission.",
+                "On your phone, open PasteBounce and type in the address, port and pairing code that the PC shows under <b>Phone setup</b>. Both need to be on the same network.",
+                "On your phone, share a photo and choose <b>PasteBounce</b>. Then press Ctrl+V on your PC."
+            ],
+            "alt": "Phone setup on the PC shows an address, a port and a pairing code. The phone has a field for each of them."
+        },
+        "back": {
+            "title": "From the PC to the phone",
+            "text": "Right-click a file and choose <b>Send to</b>, then <b>Phone</b>, or drop it on the PasteBounce window. Your phone collects it when you open the app or tap <b>Get from PC</b>.",
+            "alt": "Three files wait in the PasteBounce window on the PC. The phone shows that three items arrived."
+        },
+        "about": {
+            "title": "About PasteBounce",
+            "facts": [
+                ["Why I made it", "I wanted to paste phone screenshots straight into Claude on my PC."],
+                ["Free and private", "It’s free and open source (MIT). No ads, no account, no cloud. Every transfer is encrypted."],
+                ["Small", "Two apps, about 0.2 MB or less each. The PC app is C#, .NET Framework 4.8 and WinForms. The phone app is Kotlin, with no libraries."],
+                ["Tested", "Automated tests run the phone’s real network code against the real PC app."],
+                ["Up to date", "The PC app updates itself, and only installs signed updates."]
+            ],
+            "code": "Source code"
+        }
+    },
+    "fr-CA": {
+        "text": "Partagez quelque chose sur votre téléphone Android, appuyez sur Ctrl+V sur votre PC Windows, et c’est là. Ça marche aussi du PC vers le téléphone.",
+        "get": "Télécharger pour Windows",
+        "onPhone": "Ouvrez cette page sur votre PC pour obtenir l’application Windows",
+        "windows": "Pour Windows 11 et Windows 10 à jour. Windows affichera un avertissement la première fois, car le programme n’est pas signé. Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.",
+        "android": "L’application Android est en test sur Google Play. Les testeurs reçoivent le lien par courriel.",
+        "demo": "Une photo est partagée vers PasteBounce sur un téléphone, puis collée dans un message sur un PC avec Ctrl+V",
+        "setup": {
+            "title": "Installation",
+            "steps": [
+                "Ouvrez le fichier sur votre PC. Gardez le port et la connexion proposés et cliquez sur <b lang=\"en\">Continue</b>. Cliquez sur <b>Oui</b> quand Windows demande la permission.",
+                "Sur votre téléphone, ouvrez PasteBounce et entrez l’adresse, le port et le code que le PC affiche sous <b lang=\"en\">Phone setup</b>. Les deux appareils doivent être sur le même réseau.",
+                "Sur votre téléphone, partagez une photo et choisissez <b>PasteBounce</b>. Appuyez ensuite sur Ctrl+V sur votre PC."
+            ],
+            "note": "Les deux applications sont en anglais.",
+            "alt": "Sur le PC, Phone setup affiche une adresse, un port et un code. Le téléphone a un champ pour chacun."
+        },
+        "back": {
+            "title": "Du PC vers le téléphone",
+            "text": "Faites un clic droit sur un fichier et choisissez <b>Envoyer vers</b>, puis <b lang=\"en\">Phone</b>, ou déposez-le dans la fenêtre de PasteBounce. Votre téléphone le récupère quand vous ouvrez l’application ou touchez <b lang=\"en\">Get from PC</b>.",
+            "alt": "Trois fichiers attendent dans la fenêtre de PasteBounce sur le PC. Le téléphone indique que trois éléments sont arrivés."
+        },
+        "about": {
+            "title": "À propos de PasteBounce",
+            "facts": [
+                ["Pourquoi je l’ai créé", "Je voulais coller les captures d’écran de mon téléphone directement dans Claude sur mon PC."],
+                ["Gratuit et privé", "Il est gratuit et libre (licence MIT). Pas de publicité, pas de compte, rien dans le nuage. Chaque transfert est chiffré."],
+                ["Petit", "Deux applications d’environ 0,2 Mo ou moins chacune. Celle du PC est en C#, avec .NET Framework 4.8 et WinForms. Celle du téléphone est en Kotlin, sans aucune bibliothèque."],
+                ["Testé", "Des tests automatisés font communiquer le vrai code réseau du téléphone avec la vraie application pour PC."],
+                ["À jour", "L’application pour PC se met à jour toute seule et n’installe que des mises à jour signées."]
+            ],
+            "code": "Code source"
+        }
+    }
+}

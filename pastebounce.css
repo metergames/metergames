@@ -1,0 +1,44 @@
+/* PasteBounce, in the blue and yellow of its icon. */
+.pb { --accent: light-dark(#2563eb, #8db2ff); --on-accent: light-dark(#ffffff, #0b1530); }
+.pb .note { max-width: 52ch; color: var(--muted); font-size: 1rem; }
+.pb .note b { color: var(--ink); font-weight: 640; }
+.pb .shot { align-self: start; }
+
+.pb-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 2rem clamp(1.5rem, 4.5vw, 4.5rem); align-items: center; }
+.pb-top > .shot { align-self: center; }
+.pb-top h1 { display: flex; align-items: center; gap: .28em; font-size: clamp(2.35rem, 4.6vw, 3.9rem); }
+.pb-top h1 img { width: 1.05em; height: 1.05em; }
+.pb-text { max-width: 40ch; margin-top: 1.1rem; font-size: 1.2rem; line-height: 1.5; }
+.pb-get { margin-top: 1.6rem; }
+.pb-get .button { min-height: 64px; padding: .8rem 2rem; border-radius: 12px; font-size: 1.3rem; font-weight: 680; }
+.pb-get + .pb-phone { display: none; margin-top: 1.6rem; padding: 1rem 1.15rem; border-radius: 12px; background: var(--accent); color: var(--on-accent); font-size: 1.15rem; line-height: 1.4; }
+.pb-phone b { display: block; font-weight: 680; }
+.on-phone .pb-get { display: none; }
+.on-phone .pb-get + .pb-phone { display: block; }
+.pb-phone + .note { margin-top: 1.1rem; }
+.pb-top .note + .note { margin-top: .7rem; }
+
+.pb-setup, .pb-back { display: grid; gap: 1.6rem clamp(1.5rem, 4.5vw, 4.5rem); align-items: center; margin-top: clamp(3.2rem, 8vw, 6rem); }
+.pb-setup { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+.pb-setup > .shot, .pb-back > .shot { align-self: center; }
+.pb-setup ol { display: grid; gap: 1.1rem; margin-top: 1.3rem; list-style: none; counter-reset: step; }
+.pb-setup li { position: relative; min-height: 2.2rem; padding-inline-start: 3.1rem; counter-increment: step; }
+.pb-setup li::before { content: counter(step); position: absolute; left: 0; top: -.15rem; display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 680; }
+.pb-setup .note { margin-top: 1.1rem; }
+.pb-back { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.pb-back h2 + p { margin-top: .9rem; }
+
+.pb-about { margin-top: clamp(3.2rem, 8vw, 6rem); }
+.pb-about dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.8rem clamp(1.5rem, 4vw, 3.5rem); margin-top: 1.5rem; }
+.pb-about dt { font-weight: 680; }
+.pb-about dd { margin-top: .25rem; }
+.pb-about .actions { margin-top: 2.2rem; }
+
+@media (max-width: 860px) {
+    .pb-top, .pb-setup, .pb-back { grid-template-columns: 1fr; }
+    .pb-back > .shot { order: 1; }
+    .pb-about dl { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+    .pb-about dl { grid-template-columns: 1fr; }
+}
