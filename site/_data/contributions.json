@@ -1,7 +1,7 @@
 [
   {
     "repository": "backnotprop/plannotator",
-    "stars": 17899,
+    "stars": 17914,
     "description": "Workspace for annotating plans, reviewing code, and sending feedback to coding agents.",
     "descriptionFr": "Espace de travail pour annoter des plans, réviser du code et transmettre des commentaires aux agents de programmation.",
     "languages": ["TypeScript", "CSS", "HTML", "JavaScript"],
@@ -13,11 +13,16 @@
   },
   {
     "repository": "ersinkoc/phonebox",
-    "stars": 20919,
+    "stars": 21235,
     "description": "Turns an Android phone into a customizable control panel for Windows, Linux, and macOS.",
     "descriptionFr": "Transforme un téléphone Android en panneau de commande personnalisable pour Windows, Linux et macOS.",
     "languages": ["C#", "Kotlin", "JavaScript"],
     "pulls": [
+      { "number": 2815, "title": "Custom HTML: upload and cache images per widget", "date": "2026-12-30" },
+      { "number": 2813, "title": "Clock: add Flip clock and Seven-segment looks", "date": "2026-12-30" },
+      { "number": 2814, "title": "USB: recover from failed certificate pin setup on Android 5 and 6", "date": "2026-12-30" },
+      { "number": 2810, "title": "USB: keep the phone connected to the active Windows session", "date": "2026-12-30" },
+      { "number": 2809, "title": "ci: cache the Gradle distribution and retry interrupted downloads on Windows", "date": "2026-12-29" },
       { "number": 2713, "title": "Add optional album artwork to Media remote", "date": "2026-12-29" },
       { "number": 2702, "title": "Add optional playback progress and seeking to Media remote", "date": "2026-12-28" },
       { "number": 2697, "title": "Show application icons in the Media remote source picker", "date": "2026-12-28" },
@@ -73,7 +78,7 @@
   },
   {
     "repository": "NickeManarin/ScreenToGif",
-    "stars": 28139,
+    "stars": 28146,
     "description": "Records a selected area of the screen and saves it as a GIF or video.",
     "descriptionFr": "Enregistre une zone sélectionnée de l’écran et la sauvegarde au format GIF ou vidéo.",
     "languages": ["C#", "XAML"],
