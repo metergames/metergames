@@ -15,7 +15,8 @@ eleventyComputed:
 ---
 {% set ui = entry.ui %}
 {% set t = pastebounceStory[ui.lang] %}
-{% set images = "../" + ui.assets + "images/pastebounce/" %}
+{# The pictures come straight from the PasteBounce site, so they stay up to date. The "Check the PasteBounce page" workflow warns if one goes missing. #}
+{% set shots = "https://metergames.github.io/pastebounce/" %}
 {% set outside = 'target="_blank" rel="noopener"' | safe %}
 
 <script>
@@ -26,7 +27,7 @@ eleventyComputed:
 <div class="pb page shell">
     <header class="pb-top">
         <div>
-            <h1><img src="{{ images }}icon.svg" alt="" width="72" height="72">PasteBounce</h1>
+            <h1><img src="../{{ ui.assets }}images/pastebounce/icon.svg" alt="" width="72" height="72">PasteBounce</h1>
             <p class="pb-text">{{ t.text }}</p>
             <p class="pb-get"><a class="button" href="https://github.com/metergames/pastebounce/releases/latest/download/pastebounce-windows.exe">{{ t.get }}</a></p>
             <p class="pb-phone"><b>{{ t.onPhone }}</b> <span>ryan.morov.ca/{{ ui.prefix }}pastebounce</span></p>
@@ -34,8 +35,8 @@ eleventyComputed:
             <p class="note">{{ t.android }}</p>
         </div>
         <picture class="shot">
-            <source srcset="{{ images }}demo-still.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="{{ images }}demo.gif" alt="{{ t.demo }}" width="1920" height="1200" decoding="async">
+            <source srcset="{{ shots }}demo-still.png" media="(prefers-reduced-motion: reduce)">
+            <img src="{{ shots }}demo.gif" alt="{{ t.demo }}" width="1920" height="1200" decoding="async">
         </picture>
     </header>
 
@@ -48,11 +49,11 @@ eleventyComputed:
             </ol>
             {% if t.setup.note %}<p class="note">{{ t.setup.note }}</p>{% endif %}
         </div>
-        <a class="shot gallery-link" href="{{ images }}setup.webp" aria-label="{{ ui.enlarge }} · {{ t.setup.alt }}"><picture><source srcset="{{ images }}setup-tall.webp" media="(max-width: 560px)" width="1240" height="1320"><img src="{{ images }}setup.webp" alt="{{ t.setup.alt }}" width="1840" height="690" loading="lazy" decoding="async"></picture></a>
+        <a class="shot gallery-link" href="{{ shots }}setup.png" aria-label="{{ ui.enlarge }} · {{ t.setup.alt }}"><img src="{{ shots }}setup.png" alt="{{ t.setup.alt }}" width="1920" height="1200" loading="lazy" decoding="async"></a>
     </section>
 
     <section class="pb-back" aria-labelledby="back">
-        <a class="shot gallery-link" href="{{ images }}to-phone.webp" aria-label="{{ ui.enlarge }} · {{ t.back.alt }}"><img src="{{ images }}to-phone.webp" alt="{{ t.back.alt }}" width="1920" height="1200" loading="lazy" decoding="async"></a>
+        <a class="shot gallery-link" href="{{ shots }}to-phone.png" aria-label="{{ ui.enlarge }} · {{ t.back.alt }}"><img src="{{ shots }}to-phone.png" alt="{{ t.back.alt }}" width="1920" height="1200" loading="lazy" decoding="async"></a>
         <div>
             <h2 id="back">{{ t.back.title }}</h2>
             <p>{{ t.back.text | safe }}</p>
@@ -68,7 +69,3 @@ eleventyComputed:
         <p class="actions"><a class="button button-quiet" href="https://github.com/metergames/pastebounce" {{ outside }}>{{ t.about.code }}</a></p>
     </section>
 </div>
-<script>
-    // On a phone, enlarging the setup picture opens the tall one that's already on the page.
-    if (matchMedia("(max-width: 560px)").matches) document.querySelector(".pb-setup .shot").href = "{{ images }}setup-tall.webp";
-</script>

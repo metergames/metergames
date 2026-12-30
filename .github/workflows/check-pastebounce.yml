@@ -1,0 +1,27 @@
+name: Check the PasteBounce page
+
+# Opens every picture the page uses and the Windows download. GitHub sends an email when this fails.
+on:
+  schedule:
+    - cron: '45 10 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Open the pictures and the download
+        run: node scripts/check-pastebounce.mjs
