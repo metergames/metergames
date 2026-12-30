@@ -77,7 +77,7 @@
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <p>{{ studio[ui.lang].footer if studioPage else ui.studio }}</p>
+            <p>{% if studioPage %}<b>{{ studio.name }} | {{ studio.frenchName }}</b><br>{{ studio[ui.lang].footer }}{% else %}{{ ui.studio }}{% endif %}</p>
             <nav aria-label="{{ ui.footerLabel }}">
                 {% if studioPage %}<a href="{{ studio.play }}" target="_blank" rel="noopener">Google Play</a>{% else %}<a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                 <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>

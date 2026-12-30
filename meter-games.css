@@ -17,6 +17,9 @@
 .mg-list a:hover b { text-decoration: underline; text-underline-offset: .22em; }
 .mg-list small { display: block; color: var(--muted); font-size: .97rem; }
 
+.site-footer p { max-width: 52ch; }
+.site-footer b { color: var(--ink); font-weight: 680; }
+
 @media (max-width: 860px) {
     .mg-top { grid-template-columns: 1fr; }
 }
