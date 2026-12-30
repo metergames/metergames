@@ -6,7 +6,7 @@ eleventyExcludeFromCollections: true
 {%- set routes = ["", "about"] -%}
 {#- Slice Stack keeps its page for old links, but the site no longer shows it. -#}
 {%- for project in locales[0].projects %}{% if project.slug != "slicestack" %}{% set routes = (routes.push(project.route or project.slug), routes) %}{% endif %}{% endfor -%}
-{%- set routes = routes.concat(["privacy", "terms"]) -%}
+{%- set routes = routes.concat(["meter-games/", "privacy", "terms"]) -%}
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 {%- for route in routes %}{% for page in locales %}

@@ -7,7 +7,7 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ title }}{% if not home %} · Ryan Morov{% endif %}</title>
+    <title>{{ title }}{% if not home and not studioPage %} · Ryan Morov{% endif %}</title>
     <meta name="description" content="{{ description }}">
     <meta name="author" content="Ryan Morov">
     {% set publishedBase = "https://ryan.morov.ca" %}
@@ -22,7 +22,7 @@
     <meta name="google-site-verification" content="97FOk4T4Whyil_8oCdO90KUNCy-OxA50e84OIft28wI">
     {% endif %}
     <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Ryan Morov">
+    <meta property="og:site_name" content="{{ 'Meter Games' if studioPage else 'Ryan Morov' }}">
     <meta property="og:title" content="{{ shareTitle or title }}">
     <meta property="og:description" content="{{ description }}">
     <meta property="og:url" content="{{ canonical }}">
@@ -59,11 +59,12 @@
     <a class="skip-link" href="#main">{{ ui.skip }}</a>
     <header class="site-header"{% if not story %} data-follow{% endif %}>
         <div class="shell header-inner">
-            <a class="brand" href="{{ up or './' }}"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>
+            {% if studioPage %}<a class="brand" href="./" aria-current="page">Meter Games</a>{% else %}<a class="brand" href="{{ up or './' }}"{% if home %} aria-current="page"{% endif %}>Ryan Morov</a>{% endif %}
             <nav class="main-nav" aria-label="{{ ui.navLabel }}">
-                <a href="{{ up or './' }}#projects">{{ ui.work }}</a>
+                {% if studioPage %}<a href="#games">{{ studio[ui.lang].games }}</a>
+                <a href="#apps">{{ studio[ui.lang].apps }}</a>{% else %}<a href="{{ up or './' }}#projects">{{ ui.work }}</a>
                 <a href="{{ up }}about"{% if aboutPage %} aria-current="page"{% endif %}>{{ ui.about }}</a>
-                <a href="{{ root }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>
+                <a href="{{ root }}ryan-morov-resume.pdf" target="_blank" rel="noopener" aria-label="{{ ui.resumeLabel }}">{{ ui.resume }}</a>{% endif %}
                 {% set relativePage = (page.url | localeRoute).slice(1) %}
                 <a class="language-switch" href="{{ up + ('../' if ui.fr else 'fr/') + relativePage }}" hreflang="{{ 'en' if ui.fr else 'fr-CA' }}" lang="{{ 'en' if ui.fr else 'fr-CA' }}" aria-label="{{ ui.switchLabel }}">{{ 'EN' if ui.fr else 'FR' }}</a>
             </nav>
@@ -76,9 +77,9 @@
 
     <footer class="site-footer">
         <div class="shell footer-inner">
-            <p>{{ ui.studio }}</p>
+            <p>{{ studio[ui.lang].footer if studioPage else ui.studio }}</p>
             <nav aria-label="{{ ui.footerLabel }}">
-                <a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>
+                {% if studioPage %}<a href="{{ studio.play }}" target="_blank" rel="noopener">Google Play</a>{% else %}<a href="https://www.linkedin.com/in/ryan-morov" target="_blank" rel="noopener">LinkedIn</a>{% endif %}
                 <a href="https://github.com/metergames" target="_blank" rel="noopener">GitHub</a>
                 <a href="{{ up }}privacy">{{ ui.privacy }}</a>
                 <a href="{{ up }}terms">{{ ui.terms }}</a>

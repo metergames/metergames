@@ -1,0 +1,44 @@
+{
+    "name": "Meter Games",
+    "frenchName": "Jeux Meter",
+    "email": "metergames.help@gmail.com",
+    "play": "https://play.google.com/store/apps/dev?id=6176560877583684742",
+    "en": {
+        "title": "Meter Games (Jeux Meter) · Software and game studio in Quebec",
+        "about": "Independent software and game development studio based in Quebec, Canada.",
+        "businessName": "Business name",
+        "owner": "Owner",
+        "contact": "Business contact",
+        "policies": "Policies",
+        "games": "Games",
+        "apps": "Apps",
+        "footer": "Meter Games (Jeux Meter), Quebec, Canada",
+        "where": {
+            "tightbay": "Web browser",
+            "cipher": "Android, on Google Play",
+            "parker": "Windows, on itch.io",
+            "pastebounce": "Windows. The Android app is being tested on Google Play.",
+            "pitwall": "Web browser",
+            "studysnap": "Windows"
+        }
+    },
+    "fr-CA": {
+        "title": "Meter Games (Jeux Meter) · Studio de logiciels et de jeux au Québec",
+        "about": "Studio indépendant de développement de logiciels et de jeux, établi au Québec, au Canada.",
+        "businessName": "Nom de l’entreprise",
+        "owner": "Propriétaire",
+        "contact": "Courriel professionnel",
+        "policies": "Politiques",
+        "games": "Jeux",
+        "apps": "Applications",
+        "footer": "Meter Games (Jeux Meter), Québec, Canada",
+        "where": {
+            "tightbay": "Navigateur Web",
+            "cipher": "Android, sur Google Play",
+            "parker": "Windows, sur itch.io",
+            "pastebounce": "Windows. L’application Android est en test sur Google Play.",
+            "pitwall": "Navigateur Web",
+            "studysnap": "Windows"
+        }
+    }
+}

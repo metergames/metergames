@@ -1,0 +1,49 @@
+---
+layout: base.njk
+pagination:
+  data: locales
+  size: 1
+  alias: ui
+permalink: "/{{ ui.prefix }}meter-games/index.html"
+ownFolder: true
+studioPage: true
+pageStyle: meter-games.css
+shareImage: meter-games
+eleventyComputed:
+  title: "{{ studio[ui.lang].title }}"
+  shareTitle: "{{ studio.name }} ({{ studio.frenchName }})"
+  description: "{{ studio[ui.lang].about }}"
+---
+{# The studio's own page, for business contacts and Google Play. The portfolio doesn't link to it. #}
+{% set t = studio[ui.lang] %}
+{% set images = "../" + ui.assets + "images/" %}
+{% macro list(id, title, slugs) %}
+    <section class="mg-list" aria-labelledby="{{ id }}">
+        <h2 id="{{ id }}">{{ title }}</h2>
+        <ul>
+            {% for slug in slugs %}{% for project in ui.projects %}{% if project.slug == slug %}{% for tile in ui.copy.pick %}{% if tile.name == project.name %}
+            <li><a href="../{{ project.route or project.slug }}"><img src="{{ images }}{{ tile.image }}" alt="" width="640" height="480" loading="lazy" decoding="async"><b>{{ project.name }}</b> <span>{{ project.tagline }}</span> <small>{{ t.where[slug] }}</small></a></li>
+            {% endif %}{% endfor %}{% endif %}{% endfor %}{% endfor %}
+        </ul>
+    </section>
+{% endmacro %}
+<div class="mg page shell">
+    <picture class="mg-banner">
+        <source srcset="{{ images }}meter-games/banner-tall.webp" media="(max-width: 640px)" width="1200" height="675">
+        <img src="{{ images }}meter-games/banner.webp" alt="" width="2400" height="800">
+    </picture>
+    <header class="mg-top">
+        <div>
+            <h1>{{ studio.name }}</h1>
+            <p>{{ t.about }}</p>
+        </div>
+        <dl>
+            <div><dt>{{ t.businessName }}</dt><dd>{{ studio.name }} ({{ studio.frenchName }})</dd></div>
+            <div><dt>{{ t.owner }}</dt><dd>Ryan Morov</dd></div>
+            <div><dt>{{ t.contact }}</dt><dd><a href="mailto:{{ studio.email }}">{{ studio.email }}</a></dd></div>
+            <div><dt>{{ t.policies }}</dt><dd><a href="../privacy">{{ ui.privacy }}</a><br><a href="../terms">{{ ui.terms }}</a></dd></div>
+        </dl>
+    </header>
+{{ list("games", t.games, ["tightbay", "cipher", "parker"]) }}
+{{ list("apps", t.apps, ["pastebounce", "pitwall", "studysnap"]) }}
+</div>

@@ -2,7 +2,7 @@ const { createHash } = require("node:crypto");
 const { readFileSync } = require("node:fs");
 
 module.exports = function (eleventyConfig) {
-    const assets = ["style.css", "script.js", "home.css", "tightbay.css", "tightbay.js", "cipher.css", "cipher.js", "parker.css", "parker.js", "pastebounce.css", "about.css", "contributions.js"];
+    const assets = ["style.css", "script.js", "home.css", "tightbay.css", "tightbay.js", "cipher.css", "cipher.js", "parker.css", "parker.js", "pastebounce.css", "meter-games.css", "about.css", "contributions.js"];
     for (const asset of ["images", "fonts", "ryan-morov-resume.pdf", "app-ads.txt", ...assets]) {
         eleventyConfig.addPassthroughCopy(asset);
     }

@@ -11,6 +11,10 @@
         sameAs: ["https://www.linkedin.com/in/ryan-morov", "https://github.com/metergames"]
     } }
 ] } %}
+{% elif studioPage %}
+{% set facts = { "@context": "https://schema.org", "@type": "Organization", "@id": publishedBase + "/meter-games/#studio", name: studio.name, alternateName: studio.frenchName,
+    url: canonical, description: description, email: studio.email, logo: publishedBase + "/images/logo.webp", image: publishedBase + "/images/social/meter-games.jpg",
+    founder: author, address: { "@type": "PostalAddress", addressRegion: "QC", addressCountry: "CA" }, sameAs: [studio.play] } %}
 {% elif project %}
 {% set facts = { "@context": "https://schema.org", "@type": project.schemaType, name: project.name, description: project.summary,
     url: "https://tightbay.com/" if project.slug == "tightbay" else canonical,
