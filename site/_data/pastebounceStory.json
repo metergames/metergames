@@ -3,7 +3,7 @@
         "text": "Share something on your Android phone, press Ctrl+V on your Windows PC, and it’s there. It works from the PC to the phone too.",
         "get": "Download for Windows",
         "onPhone": "Open this page on your PC to get the Windows app",
-        "windows": "For Windows 11 and up-to-date Windows 10. Windows will warn you the first time, because the program isn’t signed. Click <b>More info</b>, then <b>Run anyway</b>.",
+        "windows": "For Windows 11 and up-to-date Windows 10. Windows will warn you the first time. It doesn’t know who made the program, because that takes a certificate that costs money every year. Click <b>More info</b>, then <b>Run anyway</b>.",
         "android": "The Android app is being tested on Google Play. Testers get the link by email.",
         "demo": "A photo is shared to PasteBounce on a phone, then pasted into a message on a PC with Ctrl+V",
         "setup": {
@@ -27,7 +27,7 @@
                 ["Free and private", "It’s free and open source (MIT). No ads, no account, no cloud. Every transfer is encrypted."],
                 ["Small", "Two apps, about 0.2 MB or less each. The PC app is C#, .NET Framework 4.8 and WinForms. The phone app is Kotlin, with no libraries."],
                 ["Tested", "Automated tests run the phone’s real network code against the real PC app."],
-                ["Up to date", "The PC app updates itself, and only installs signed updates."]
+                ["Up to date", "The PC app updates itself. Before it installs an update, it checks that it really comes from PasteBounce."]
             ],
             "code": "Source code"
         }
@@ -36,7 +36,7 @@
         "text": "Partagez quelque chose sur votre téléphone Android, appuyez sur Ctrl+V sur votre PC Windows, et c’est là. Ça marche aussi du PC vers le téléphone.",
         "get": "Télécharger pour Windows",
         "onPhone": "Ouvrez cette page sur votre PC pour obtenir l’application Windows",
-        "windows": "Pour Windows 11 et Windows 10 à jour. Windows affichera un avertissement la première fois, car le programme n’est pas signé. Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.",
+        "windows": "Pour Windows 11 et Windows 10 à jour. Windows affichera un avertissement la première fois. Il ne sait pas qui a fait le programme, car il faudrait pour cela un certificat payant, à renouveler chaque année. Cliquez sur <b>Informations complémentaires</b>, puis sur <b>Exécuter quand même</b>.",
         "android": "L’application Android est en test sur Google Play. Les testeurs reçoivent le lien par courriel.",
         "demo": "Une photo est partagée vers PasteBounce sur un téléphone, puis collée dans un message sur un PC avec Ctrl+V",
         "setup": {
@@ -61,7 +61,7 @@
                 ["Gratuit et privé", "Il est gratuit et libre (licence MIT). Pas de publicité, pas de compte, rien dans le nuage. Chaque transfert est chiffré."],
                 ["Petit", "Deux applications d’environ 0,2 Mo ou moins chacune. Celle du PC est en C#, avec .NET Framework 4.8 et WinForms. Celle du téléphone est en Kotlin, sans aucune bibliothèque."],
                 ["Testé", "Des tests automatisés font communiquer le vrai code réseau du téléphone avec la vraie application pour PC."],
-                ["À jour", "L’application pour PC se met à jour toute seule et n’installe que des mises à jour signées."]
+                ["À jour", "L’application pour PC se met à jour toute seule. Avant d’installer une mise à jour, elle vérifie qu’elle vient bien de PasteBounce."]
             ],
             "code": "Code source"
         }
